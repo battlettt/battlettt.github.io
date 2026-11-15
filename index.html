@@ -858,7 +858,7 @@ footer a:hover{color:var(--accent)}
       <dl class="ledger">
         <div><dt>28</dt><dd>projects across security, AI/ML, data engineering, applied AI, music, entrepreneurship, money tools, engineering, product, research, and focus</dd></div>
         <div><dt>13</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2430</dt><dd>passing tests across twenty-three of the repositories</dd></div>
+        <div><dt>2481</dt><dd>passing tests across twenty-three of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -888,7 +888,7 @@ footer a:hover{color:var(--accent)}
             <p class="fx-no">Exhibit <b>A</b></p>
             <h3><a href="https://github.com/battlettt/plugin-warden">Plugin Warden</a></h3>
             <p class="fx-med">Python, Claude Agent SDK, static analysis</p>
-            <p class="fx-note">Audits a Claude Code plugin or MCP server before you install it. On a 92-plugin marketplace it found a governance hook that a single <code>./.review-approved</code> file skips.</p>
+            <p class="fx-note">Audits a Claude Code plugin or MCP server before you install it, then gates new ones in CI and flags approved ones that change. On a 92-plugin marketplace it found a governance hook that a single <code>./.review-approved</code> file skips.</p>
             <dl class="fx-figs">
               <div><dt>131</dt><dd>findings triaged by the agent</dd></div>
               <div><dt>$2.11</dt><dd>agent cost across 4 real repos</dd></div>
@@ -1185,15 +1185,18 @@ footer a:hover{color:var(--accent)}
         <div>
           <span class="sx__idx"><b>06</b> / plugin supply chain</span>
           <h3><a href="https://github.com/battlettt/plugin-warden" data-scramble>Plugin Warden</a></h3>
-          <p class="sx__meta">Python &middot; Claude Agent SDK &middot; shipped v0.1</p>
+          <p class="sx__meta">Python &middot; Claude Agent SDK &middot; shipped v0.2</p>
           <p class="desc">
             Audits a Claude Code plugin, skill pack, or MCP server before you install it. It clones
             the repo without running anything, traces every hook, server, and monitor to the files
             that run on their own, and runs 101 checks plus Gitleaks, OSV, and Semgrep. A read-only
             Claude agent then reads the real code, confirms or dismisses each finding with a cited
             line, and reports what the rules missed: on a 92-plugin marketplace it found a governance
-            hook that <em>a single ./.review-approved file skips</em>. A troubleshooting chat says
-            where each problem lives and which settings contain it.
+            hook that <em>a single ./.review-approved file skips</em>. Version 0.2 turns it into a team
+            product: a policy file with pinned approvals, a CI gate that fails a pull request enabling
+            an unapproved plugin, a nightly diff that flags when an approved plugin gains reach, signed
+            audit evidence packs, and a public registry of 62 scanned repositories that publishes no
+            verdict until a review is complete.
           </p>
           <ul class="tags"><li>Python</li><li>Claude Agent SDK</li><li>Static analysis</li><li>Supply chain</li></ul>
         </div>
@@ -1201,15 +1204,16 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: plugin-warden</p>
             <ul>
-              <li><span class="k">tests passing</span><span class="lead"></span><span class="v">75</span></li>
+              <li><span class="k">tests passing</span><span class="lead"></span><span class="v">126</span></li>
               <li><span class="k">findings triaged by the agent</span><span class="lead"></span><span class="v">131</span></li>
               <li><span class="k">agent cost, 4 real repos</span><span class="lead"></span><span class="v">$2.11</span></li>
+              <li><span class="k">repos in the public registry</span><span class="lead"></span><span class="v">62</span></li>
             </ul>
           </div>
           <ul class="go">
             <li><a href="https://github.com/battlettt/plugin-warden">source</a></li>
             <li><a href="https://github.com/battlettt/plugin-warden#results-on-real-plugins">real-runs</a></li>
-            <li><a href="https://github.com/battlettt/plugin-warden/blob/main/src/plugin_warden/agent/guard.py">path-guard</a></li>
+            <li><a href="https://github.com/battlettt/plugin-warden/blob/main/docs/teams.md">team-gate</a></li>
           </ul>
         </div>
       </article>
