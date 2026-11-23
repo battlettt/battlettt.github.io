@@ -858,7 +858,7 @@ footer a:hover{color:var(--accent)}
       <dl class="ledger">
         <div><dt>28</dt><dd>projects across security, AI/ML, data engineering, applied AI, music, entrepreneurship, money tools, engineering, product, research, and focus</dd></div>
         <div><dt>14</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2642</dt><dd>passing tests across twenty-three of the repositories</dd></div>
+        <div><dt>2707</dt><dd>passing tests across twenty-three of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -910,10 +910,10 @@ footer a:hover{color:var(--accent)}
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>B</b></p>
             <h3><a href="https://github.com/battlettt/course-compass">Course Compass</a></h3>
-            <p class="fx-med">Python, retrieval-augmented LLM</p>
-            <p class="fx-note">Turns your own course notes into cited answers, quizzes and a spaced-review plan, and says plainly when the notes do not cover a question.</p>
+            <p class="fx-med">Python, retrieval-augmented LLM, local web app</p>
+            <p class="fx-note">A school hub that syncs Waterloo LEARN into one calendar, grade tracker and study planner, with a tutor that answers only from your own notes and says plainly when they do not cover a question.</p>
             <dl class="fx-figs">
-              <div><dt>226</dt><dd>tests passing</dd></div>
+              <div><dt>291</dt><dd>tests passing</dd></div>
               <div><dt>89%</dt><dd>top-1 retrieval on sample notes</dd></div>
             </dl>
             <ul class="fx-go">
@@ -1417,25 +1417,27 @@ footer a:hover{color:var(--accent)}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">12 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/course-compass">Course Compass</a></h3>
-          <p class="meta">Grounded study companion &middot; shipped v1</p>
+          <p class="meta">School hub and grounded study companion &middot; v0.2</p>
           <p class="desc">
-            Course Compass turns your own course notes into cited answers, quizzes, and a
-            spaced-review plan. Ask a question and it retrieves the relevant chunks first, then
-            an LLM answers <em>only from those chunks</em>, with every claim cited and an honest
-            refusal when nothing matches well enough. Quizzes are generated from the notes too,
-            with wrong options taken from your other notes, never invented, and misses feed a
-            study plan that spends the most time on your weakest topics. With no API key it runs
-            a clearly labelled offline fallback instead of pretending to be the model. It has since grown school features: layered lecture simplifications, real-life examples labelled grounded or illustrative, a due-today digest with calendar export, per-topic progress trends, and a rapid-fire cram mode, with its prompts evaluated against a real model rather than a mock.
+            Course Compass started as a study companion that answers questions <em>only from your own
+            notes</em>, cites every claim, and refuses honestly when the notes do not cover it. Version 0.2
+            makes it a school hub: a local web app that syncs Waterloo LEARN (assignments, quizzes,
+            announcements, files and grades), pulls the grading scheme and exam dates out of each course
+            outline with the line they came from, and shows what-if grades and the mark you need on the
+            final. It fits study blocks into your free hours, tracks focus time, and publishes live feeds
+            that Apple Calendar subscribes to. Its tutor gives hints before answers, checks your working,
+            and scores your own explanations, citing your slides throughout.
           </p>
           <ul class="ai-stats">
-            <li><b>226</b><span>tests passing</span></li>
+            <li><b>291</b><span>tests passing</span></li>
             <li><b>89%</b><span>top-1 retrieval on sample notes</span></li>
             <li><b>0</b><span>keys needed for the offline fallback</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>LLM RAG</li><li>CLI</li><li>Spaced review</li></ul>
+          <ul class="tags"><li>Python</li><li>LLM RAG</li><li>D2L sync</li><li>Web app</li><li>Spaced review</li></ul>
           <ul class="go">
             <li><a href="https://github.com/battlettt/course-compass">Source</a></li>
             <li><a href="https://battlettt.github.io/course-compass/demo/">Live demo</a></li>
+            <li><a href="https://github.com/battlettt/course-compass/blob/main/docs/HUB.md">The school hub</a></li>
             <li><a href="https://github.com/battlettt/course-compass/blob/main/docs/LEARNING.md">What it taught me</a></li>
           </ul>
         </article>
