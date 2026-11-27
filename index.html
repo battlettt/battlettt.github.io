@@ -89,14 +89,21 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .ledger__note{margin:1rem 0 0;font-size:.8125rem;color:var(--ink-3);max-width:28rem}
 
 /* ── archive: the chapters sit behind one quiet toggle under the spotlight ── */
-.archive > summary{list-style:none;cursor:pointer;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.875rem;transition:color .2s}
+.archive > summary{list-style:none;cursor:pointer;border-block:1px solid var(--ink);background:color-mix(in srgb,var(--accent) 7%,var(--paper));transition:background .25s}
 .archive > summary::-webkit-details-marker{display:none}
-.archive > summary .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;min-height:3.75rem;padding-block:.75rem;padding-right:calc(var(--gut) + 2rem)}
-.archive > summary .wrap::after{content:"+";position:absolute;right:var(--gut);top:50%;font-size:1.125rem;line-height:1;transform:translateY(-50%);transition:transform .3s var(--ease)}
-.archive[open] > summary .wrap::after{transform:translateY(-50%) rotate(45deg)}
-.archive__q{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink-2)}
-.archive > summary:hover,.archive > summary:hover .archive__q{color:var(--ink)}
-.archive > summary:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.archive > summary:hover{background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+.archive > summary .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem;padding-block:clamp(1.75rem,4.5vw,2.75rem)}
+.archive__q{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.archive__a{display:block;margin-top:.45rem;max-width:34rem;font-size:clamp(.9375rem,1.6vw,1.0625rem);line-height:1.45;color:var(--ink-2)}
+.archive__btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;background:var(--ink);color:var(--paper);border-radius:999px;font-size:.9375rem;font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),background .2s}
+.archive__btn svg{transition:transform .3s var(--ease)}
+.archive > summary:hover .archive__btn{background:var(--accent);transform:translateY(-2px)}
+.archive > summary:active .archive__btn{transform:translateY(1px) scale(.98)}
+.archive__hide,.archive[open] .archive__show{display:none}
+.archive[open] .archive__hide{display:inline}
+.archive[open] .archive__btn svg{transform:rotate(180deg)}
+.archive > summary:focus-visible{outline:none}
+.archive > summary:focus-visible .archive__btn{outline:2px solid var(--ink);outline-offset:3px}
 
 /* ── chapter bar ─────────────────────────────────────────────────── */
 .chapters{position:sticky;top:0;z-index:1;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--ink)}
@@ -299,7 +306,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .ai-card .meta{margin:0 0 1rem;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--dim)}
 .ai-card .desc{margin:0 0 1.25rem;color:#2c3852;max-width:62ch}
 .ai-card .desc em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#fbe7cf;padding:.05em .3em;color:#7a4205}
-.ai-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#c4cedb;border:1px solid #c4cedb;margin:0 0 1.25rem}
+.ai-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;background:#c4cedb;border:1px solid #c4cedb;margin:0 0 1.25rem}
 .ai-stats li{background:#f8fafc;padding:.8rem .9rem}
 .ai-stats b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:1.5rem;line-height:1.1;color:var(--fg)}
 .ai-stats span{display:block;font-size:.8125rem;color:var(--dim);line-height:1.3;margin-top:.2rem}
@@ -477,7 +484,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #applied-ai .ai-card .tags li::after{content:"]";content:"]" / "";color:var(--pen)}
 #applied-ai .ai-card .go a{color:var(--pen);text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.35em;text-underline-offset:-.12em;text-decoration-skip-ink:none}
 #applied-ai .ai-card .go a:hover{color:var(--fg)}
-@media (max-width:40rem){#applied-ai .ai-stats{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:40rem){#applied-ai .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 
 /* ════════════════════════════════════════════════════════════════════
    06  MUSIC  ·  vinyl on a lit stage, tracklist rhythm
@@ -581,7 +588,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #entrepreneurship .ai-card .tags li{border:1px dashed rgba(255,255,255,.55);font-family:"Ubuntu Mono",var(--mono);font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
 #entrepreneurship .ai-card .go a{color:var(--cy)}
 #entrepreneurship .ai-card .go a:hover{color:#fff}
-@media (max-width:40rem){#entrepreneurship .ai-stats{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:40rem){#entrepreneurship .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 
 /* ════════════════════════════════════════════════════════════════════
    08  MONEY TOOLS  ·  paystub from the vault ledger
@@ -714,7 +721,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .go a{color:var(--tp-route);font-weight:600}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .go a:hover{color:var(--fg)}
 @media (max-width:40rem){
-  #engineering>.wrap>.ai-open:nth-child(1) .ai-stats,#engineering>.wrap>.ai-open:nth-child(2) .ai-stats{grid-template-columns:minmax(0,1fr)}
+  #engineering>.wrap>.ai-open:nth-child(1) .ai-stats,#engineering>.wrap>.ai-open:nth-child(2) .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   #engineering>.wrap>.ai-open:nth-child(2) .ai-stats li{border-right:0;border-bottom:2px solid var(--tp-board)}
   #engineering>.wrap>.ai-open:nth-child(2) .ai-stats li:last-child{border-bottom:0}
 }
@@ -924,7 +931,7 @@ footer a:hover{color:var(--accent)}
             <p class="fx-med">Python, retrieval-augmented LLM, local web app</p>
             <p class="fx-note">A school hub that syncs Waterloo LEARN into one calendar, grade tracker and study planner, with a tutor that answers only from your own notes and says plainly when they do not cover a question.</p>
             <dl class="fx-figs">
-              <div><dt>291</dt><dd>tests passing</dd></div>
+              <div><dt>0/6</dt><dd>made-up answers to off-topic questions, real-model eval</dd></div>
               <div><dt>89%</dt><dd>top-1 retrieval on sample notes</dd></div>
             </dl>
             <ul class="fx-go">
@@ -947,7 +954,7 @@ footer a:hover{color:var(--accent)}
             <p class="fx-note">Realistic, deliberately messy test data for teams building Stripe, QuickBooks and HubSpot integrations. Live keys are refused before a single request is sent.</p>
             <dl class="fx-figs">
               <div><dt>347</dt><dd>records into real Stripe, 0 failed</dd></div>
-              <div><dt>97</dt><dd>tests, including API emulators</dd></div>
+              <div><dt>3</dt><dd>platforms kept in sync: Stripe, QuickBooks, HubSpot</dd></div>
             </dl>
             <ul class="fx-go">
               <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
@@ -970,7 +977,7 @@ footer a:hover{color:var(--accent)}
             <p class="fx-med">JavaScript, live OpenRouter data</p>
             <p class="fx-note">Describe a task and its limits, and it ranks LLMs with a reason and a monthly cost for each, how sure it is of the pick, and what would change it.</p>
             <dl class="fx-figs">
-              <div><dt>274</dt><dd>tests passing</dd></div>
+              <div><dt>300</dt><dd>reruns behind each pick, so you see how sure it is</dd></div>
               <div><dt>36</dt><dd>reviewed models, each sourced and dated</dd></div>
             </dl>
             <ul class="fx-go">
@@ -992,7 +999,7 @@ footer a:hover{color:var(--accent)}
             <p class="fx-med">Python, static browser demo</p>
             <p class="fx-note">Ranks job offers by what you keep after estimated tax, CPP, EI, rent and commuting, so a higher hourly rate in a pricier city cannot hide.</p>
             <dl class="fx-figs">
-              <div><dt>152</dt><dd>tests passing</dd></div>
+              <div><dt>4</dt><dd>provinces of tax and payroll rules: ON, BC, QC, AB</dd></div>
               <div><dt>$963</dt><dd>a month the higher rate hid, synthetic sample</dd></div>
             </dl>
             <ul class="fx-go">
@@ -1006,7 +1013,8 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <details id="work" class="archive">
-  <summary class="archive__toggle"><span class="wrap"><span class="archive__q">Want to dig further?</span> <span class="archive__a">Open the workshop: everything else I have built, by chapter</span></span></summary>
+  <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, music, money tools and more.</span></span>
+    <span class="archive__btn" aria-hidden="true"><span class="archive__show">Open the workshop</span><span class="archive__hide">Close the workshop</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span></span></summary>
   <nav class="chapters" aria-label="Project chapters">
     <div class="wrap">
       <h2>Selected work</h2>
@@ -1051,7 +1059,6 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: sentinelscan</p>
             <ul>
-              <li><span class="k">unit tests passing</span><span class="lead"></span><span class="v">42</span></li>
               <li><span class="k">transmitted anywhere</span><span class="lead"></span><span class="v">0 bytes</span></li>
               <li><span class="k">host permissions</span><span class="lead"></span><span class="v">activeTab</span></li>
             </ul>
@@ -1113,7 +1120,6 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: porthawk</p>
             <ul>
-              <li><span class="k">unit tests passing</span><span class="lead"></span><span class="v">47</span></li>
               <li><span class="k">external dependencies</span><span class="lead"></span><span class="v">0</span></li>
               <li><span class="k">100-port localhost sweep</span><span class="lead"></span><span class="v">7ms</span></li>
             </ul>
@@ -1145,7 +1151,6 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: authlog-sentinel</p>
             <ul>
-              <li><span class="k">unit tests passing</span><span class="lead"></span><span class="v">46</span></li>
               <li><span class="k">external dependencies</span><span class="lead"></span><span class="v">0</span></li>
               <li><span class="k">usernames tried by top offender</span><span class="lead"></span><span class="v">12</span></li>
             </ul>
@@ -1177,7 +1182,6 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: phishlens</p>
             <ul>
-              <li><span class="k">unit tests passing</span><span class="lead"></span><span class="v">79</span></li>
               <li><span class="k">network requests during analysis</span><span class="lead"></span><span class="v">0</span></li>
               <li><span class="k">analyzed content stored</span><span class="lead"></span><span class="v">0 bytes</span></li>
             </ul>
@@ -1213,7 +1217,6 @@ footer a:hover{color:var(--accent)}
           <div class="report">
             <p class="report__h">scan report: plugin-warden</p>
             <ul>
-              <li><span class="k">tests passing</span><span class="lead"></span><span class="v">287</span></li>
               <li><span class="k">findings triaged by the agent</span><span class="lead"></span><span class="v">131</span></li>
               <li><span class="k">agent cost, 4 real repos</span><span class="lead"></span><span class="v">$2.11</span></li>
               <li><span class="k">repos in the live registry</span><span class="lead"></span><span class="v">63</span></li>
@@ -1248,7 +1251,6 @@ footer a:hover{color:var(--accent)}
             flag turns drift or decay into a CI exit code, and everything runs offline.
           </p>
           <ul class="ai-stats">
-            <li><b>124</b><span>tests passing</span></li>
             <li><b>5</b><span>drift metrics</span></li>
             <li><b>0</b><span>external services</span></li>
           </ul>
@@ -1273,7 +1275,6 @@ footer a:hover{color:var(--accent)}
             the page says so.
           </p>
           <ul class="ai-stats">
-            <li><b>45</b><span>tests passing</span></li>
             <li><b>0.96</b><span>test-set F1</span></li>
             <li><b>5,574</b><span>labeled messages</span></li>
           </ul>
@@ -1292,7 +1293,6 @@ footer a:hover{color:var(--accent)}
             Model Scout researches LLMs and recommends one for your task. Describe the task and its limits, or start from a preset, and it returns a ranked, explained shortlist with a monthly cost that counts prompt caching, batch prices and an optional spend limit. Tool calling, JSON output, reasoning mode, zero data retention and a backup host are hard requirements, read from OpenRouter's own lists, and a live check shows how each host is holding up right now. Each pick comes with a 300-rerun confidence check, the exact weight shifts that would change it, what-if levers, the cost of splitting traffic with a cheaper model, and a market watch for new models, price moves and retirements. A test kit runs your own examples through the shortlist, and a ready request with fallbacks puts the pick in your code. Every spec carries its source and date or is flagged unverified, and quality and speed ratings are marked as editorial.
           </p>
           <ul class="ai-stats">
-            <li><b>274</b><span>tests passing</span></li>
             <li><b>36</b><span>models in catalog</span></li>
             <li><b>300</b><span>reruns behind each pick</span></li>
           </ul>
@@ -1316,7 +1316,6 @@ footer a:hover{color:var(--accent)}
             with a concrete hardening suggestion for every broken attack.
           </p>
           <ul class="ai-stats">
-            <li><b>70</b><span>tests passing</span></li>
             <li><b>25</b><span>attacks in library</span></li>
             <li><b>6</b><span>attack categories</span></li>
           </ul>
@@ -1365,7 +1364,6 @@ footer a:hover{color:var(--accent)}
             your data stays on your machine.
           </p>
           <ul class="ai-stats">
-            <li><b>93</b><span>tests passing</span></li>
             <li><b>8</b><span>built-in rules</span></li>
             <li><b>9</b><span>drift metrics tracked</span></li>
           </ul>
@@ -1437,7 +1435,7 @@ footer a:hover{color:var(--accent)}
             and scores your own explanations, citing your slides throughout.
           </p>
           <ul class="ai-stats">
-            <li><b>291</b><span>tests passing</span></li>
+            <li><b>0/6</b><span>made-up answers to off-topic questions, real-model eval</span></li>
             <li><b>89%</b><span>top-1 retrieval on sample notes</span></li>
             <li><b>0</b><span>keys needed for the offline fallback</span></li>
           </ul>
@@ -1457,7 +1455,6 @@ footer a:hover{color:var(--accent)}
             Senior Scam Shield is a multi-channel scam detector built for seniors: paste an SMS, an email, or a phone call transcript and get a plain-English verdict, the reasons behind it, and what to do. A weighted engine combines text signals, URL analysis, impersonation detection, pressure language, and dangerous request types, and it says plainly when it is unsure and suggests a trusted person checks it. Output is senior-first: large print, simple language, a printable report, and a family share sheet. Nothing is ever sent, stored, or logged, and adversarial tests prove legitimate bank messages stay clean while spoofed versions of the same messages are caught.
           </p>
           <ul class="ai-stats">
-            <li><b>93</b><span>tests passing</span></li>
             <li><b>22</b><span>adversarial messages classified correctly</span></li>
             <li><b>0</b><span>network requests during analysis</span></li>
           </ul>
@@ -1474,7 +1471,6 @@ footer a:hover{color:var(--accent)}
             Codebase Atlas is onboarding intelligence for a repo: point it at code and get an architecture map, data flow, dependency graph, and a start-here reading order, plus Q&amp;A grounded in the code with file and line citations, change-impact analysis, a good-first-issue finder, and drift detection. It works across Python, TypeScript, and Go, fully offline, with retrieval first and a language model second, so the map is useful even with no model at all. When the code does not support an answer, it says so instead of inventing architecture.
           </p>
           <ul class="ai-stats">
-            <li><b>85</b><span>tests passing</span></li>
             <li><b>3</b><span>languages supported</span></li>
             <li><b>0</b><span>model required</span></li>
           </ul>
@@ -1491,7 +1487,6 @@ footer a:hover{color:var(--accent)}
             Marketplace Trust is a secondhand marketplace trust toolkit: fair price ranges with reasoning, scam detection, negotiation coaching, meetup safety, and price trends, all from pasted text only. Price estimates show their comparables, condition grading, depreciation, and regional adjustment, and refuse a number when comparables are too thin. Scam verdicts quote the triggering text, negotiation prices stay ordered and never appear for likely scams, and safety warnings sit at the top, never buried. Nothing is scraped and nothing is sent anywhere.
           </p>
           <ul class="ai-stats">
-            <li><b>111</b><span>tests passing</span></li>
             <li><b>5</b><span>tools in one suite</span></li>
             <li><b>0</b><span>marketplace accounts needed</span></li>
           </ul>
@@ -1601,7 +1596,6 @@ footer a:hover{color:var(--accent)}
             and energy arcs, and it says plainly what it cannot do without a streaming API key.
           </p>
           <ul class="ai-stats">
-            <li><b>122</b><span>tests passing</span></li>
             <li><b>25&rarr;70</b><span>flow score, clashing sample reordered</span></li>
             <li><b>0</b><span>keys needed, fully offline demo</span></li>
           </ul>
@@ -1677,7 +1671,6 @@ footer a:hover{color:var(--accent)}
             costs, burn rate, runway, break-even, and contingency.
           </p>
           <ul class="ai-stats">
-            <li><b>139</b><span>tests passing</span></li>
             <li><b>3</b><span>scenarios compared side by side</span></li>
             <li><b>0</b><span>paid services or API keys needed</span></li>
           </ul>
@@ -1749,7 +1742,7 @@ footer a:hover{color:var(--accent)}
             bit-identical math, and every figure is labelled an estimate.
           </p>
           <ul class="ai-stats">
-            <li><b>152</b><span>tests passing</span></li>
+            <li><b>4</b><span>provinces of tax and payroll rules</span></li>
             <li><b>$963</b><span>a month the higher rate hid, synthetic sample</span></li>
             <li><b>0</b><span>paid services or API keys needed</span></li>
           </ul>
@@ -1785,7 +1778,6 @@ footer a:hover{color:var(--accent)}
             internal-only edit, pass silently.
           </p>
           <ul class="ai-stats">
-            <li><b>207</b><span>tests passing</span></li>
             <li><b>6</b><span>breaking-change rules</span></li>
             <li><b>3</b><span>exit codes for CI</span></li>
           </ul>
@@ -1815,7 +1807,6 @@ footer a:hover{color:var(--accent)}
             dashboard that renders with no network.
           </p>
           <ul class="ai-stats">
-            <li><b>64</b><span>tests passing</span></li>
             <li><b>3</b><span>reliability metric families</span></li>
             <li><b>2</b><span>GTFS inputs, static + realtime</span></li>
           </ul>
@@ -1834,7 +1825,6 @@ footer a:hover{color:var(--accent)}
             PagePilot is a local browser automation agent: plain-English tasks become explicit step plans shown before anything runs, with human gates before sign-in, payment, submit, send, or delete, resilient selectors that self-heal, and a full audit trail with screenshots. Plans are separate from the executor so they are testable without a browser, dry-run mode acts on nothing, and recipes cannot fill secret fields. Nothing is stored and nothing is hosted; it runs on your machine against your own browser session.
           </p>
           <ul class="ai-stats">
-            <li><b>76</b><span>tests passing</span></li>
             <li><b>3</b><span>recipes shipped</span></li>
             <li><b>0</b><span>credentials stored</span></li>
           </ul>
@@ -1858,7 +1848,6 @@ footer a:hover{color:var(--accent)}
             its commit sha and line range.
           </p>
           <ul class="ai-stats">
-            <li><b>118</b><span>tests passing</span></li>
             <li><b>6</b><span>languages for function lookup</span></li>
             <li><b>3</b><span>heat verdicts</span></li>
           </ul>
@@ -1894,7 +1883,7 @@ footer a:hover{color:var(--accent)}
           </p>
           <ul class="chips">
             <li><b>347</b><span>records into real Stripe, 0 failed</span></li>
-            <li><b>97</b><span>tests, incl. API emulators</span></li>
+            <li><b>3</b><span>platforms kept in sync</span></li>
             <li><b>Live keys</b><span>refused in code</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Stripe</li><li>OAuth</li></ul>
@@ -2045,7 +2034,6 @@ footer a:hover{color:var(--accent)}
             targets anywhere.
           </p>
           <ul class="ai-stats">
-            <li><b>45</b><span>tests passing</span></li>
             <li><b>0</b><span>network requests or accounts needed</span></li>
             <li><b>0</b><span>streaks, grades, or pressure mechanics</span></li>
           </ul>
