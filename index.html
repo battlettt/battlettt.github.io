@@ -122,7 +122,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
    FEATURED  ·  gallery wall: five framed exhibits in two rows, each row hung
    on one centreline, each lit by its own spotlight, with a wall label underneath.
    These are copies of cards that also live in their chapters (Security,
-   Applied AI, Product, AI/ML, Money Tools). When those cards change, update
+   Applied AI, Product, AI/ML). When those cards change, update
    the label here too.
    ════════════════════════════════════════════════════════════════════ */
 #featured{
@@ -886,21 +886,21 @@ footer a:hover{color:var(--accent)}
   <!-- ═════════ FEATURED ═════════
        Five exhibits copied from their chapter cards (Plugin Warden from Security,
        Course Compass from Applied AI, Fake Company in a Box from Product, Model
-       Scout from AI/ML, Co-op Offer Comparator from Money Tools). The originals
+       Scout and Smishield from AI/ML). The originals
        stay in their chapters; keep the numbers here in step with them. -->
   <section id="featured" aria-labelledby="fx-h">
     <div class="wrap">
       <header class="fx-head">
         <p class="fx-kick">The spotlight</p>
         <h2 id="fx-h">Five I learned the most from.</h2>
-        <p>Each one began with a question I could not answer yet: security, applied AI, a live SaaS product, model research and personal finance. All five are live, so open them and try them.</p>
+        <p>Each one began with a question I could not answer yet: security, applied AI, a live SaaS product, model research and scam detection. All five are live, so open them and try them.</p>
       </header>
 
       <div class="fx-wall">
         <article class="fx-ex anim-rv" data-ex="a">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/plugin-warden/">
-              <img src="featured/plugin-warden.webp" width="1088" height="680" decoding="async" alt="Plugin Warden report for the wshobson/agents marketplace: risk score 14 out of 100, verdict Install with precautions, one medium and nine low findings.">
+              <img src="featured/plugin-warden.webp" width="1280" height="800" decoding="async" alt="Plugin Warden home page styled as a customs inspection bay: a hazard-striped header, the headline Know what a plugin will run before your team installs it, a repository check box, and an x-ray panel of what a real plugin marketplace runs at session start, on each prompt and around tool calls.">
             </a>
           </div>
           <div class="fx-label">
@@ -968,7 +968,7 @@ footer a:hover{color:var(--accent)}
         <article class="fx-ex anim-rv" data-ex="d">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/model-scout/">
-              <img src="featured/model-scout.webp" width="1200" height="750" decoding="async" alt="Model Scout results for the contract review preset: the best pick, Grok 4.7, scored 85 of 100 at an estimated 138 dollars a month, a confidence box showing it stays first in all 300 reruns, the profile's weights on cost, quality, speed, context fit and privacy, and a panel showing that raising the speed weight from 4 to 38 percent would put DeepSeek V4.1 Flash first.">
+              <img src="featured/model-scout.webp" width="1280" height="800" decoding="async" alt="Model Scout results styled as a draft board: Grok 4.7 is the first overall pick for contract review with a score of 85 out of 100 at an estimated 138 dollars a month, beside the team priority weights and a scout\'s note that raising the speed weight from 4 to 38 percent would put DeepSeek V4.1 Flash first.">
             </a>
           </div>
           <div class="fx-label">
@@ -989,22 +989,22 @@ footer a:hover{color:var(--accent)}
 
         <article class="fx-ex anim-rv" data-ex="e">
           <div class="fx-hang">
-            <a class="fx-frame" href="https://battlettt.github.io/coop-offer-comparator/">
-              <img src="featured/coop-offer-comparator.webp" width="1280" height="800" decoding="async" alt="Co-op Offer Comparator ranking two synthetic offers by monthly take-home: Waterloo QA developer at 1,640.89 dollars ahead of Toronto data analyst at 677.93 dollars, with a bar chart and a line-by-line tax breakdown below.">
+            <a class="fx-frame" href="https://battlettt.github.io/smishield/">
+              <img src="featured/smishield.webp" width="1280" height="800" decoding="async" alt="Smishield examining a fake USPS parcel-fee text: a polygraph-style suspicion trace climbs past the 50 percent threshold and settles at 93.7 percent, a stamp reads Deception indicated, and the risky words in the message are circled and numbered.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>E</b></p>
-            <h3><a href="https://github.com/battlettt/coop-offer-comparator">Co-op Offer Comparator</a></h3>
-            <p class="fx-med">Python, static browser demo</p>
-            <p class="fx-note">Ranks job offers by what you keep after estimated tax, CPP, EI, rent and commuting, so a higher hourly rate in a pricier city cannot hide.</p>
+            <h3><a href="https://battlettt.github.io/smishield/">Smishield</a></h3>
+            <p class="fx-med">TypeScript, scikit-learn, in-browser</p>
+            <p class="fx-note">A lie detector for text messages. Paste one in and it traces how suspicious each word makes the model, then circles the words that gave it away. Nothing you paste leaves your device.</p>
             <dl class="fx-figs">
-              <div><dt>4</dt><dd>provinces of tax and payroll rules: ON, BC, QC, AB</dd></div>
-              <div><dt>$963</dt><dd>a month the higher rate hid, synthetic sample</dd></div>
+              <div><dt>0.96</dt><dd>F1 on 1,115 held-out messages</dd></div>
+              <div><dt>3</dt><dd>of 966 normal texts wrongly flagged as scams</dd></div>
             </dl>
             <ul class="fx-go">
-              <li><a href="https://battlettt.github.io/coop-offer-comparator/">Live demo</a></li>
-              <li><a href="https://github.com/battlettt/coop-offer-comparator">Source</a></li>
+              <li><a href="https://battlettt.github.io/smishield/">Live demo</a></li>
+              <li><a href="https://github.com/battlettt/smishield">Source</a></li>
             </ul>
           </div>
         </article>
@@ -1277,6 +1277,7 @@ footer a:hover{color:var(--accent)}
           <ul class="ai-stats">
             <li><b>0.96</b><span>test-set F1</span></li>
             <li><b>5,574</b><span>labeled messages</span></li>
+            <li><b>3</b><span>of 966 normal texts wrongly flagged</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>TF-IDF</li><li>scikit-learn</li><li>In-browser</li></ul>
           <ul class="go">
