@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcel Slowly | Security engineering</title>
-<meta name="description" content="Marcel Slowly: twenty-eight projects across security engineering, AI/ML, data engineering, applied AI, music, entrepreneurship, money tools, software engineering, product, and market research. Build it, then break it.">
+<meta name="description" content="Marcel Slowly: learning as I build, across security engineering, AI/ML, applied AI, product and personal finance tools. Five featured projects with live demos and tested source.">
 <meta property="og:title" content="Marcel Slowly | Security engineering">
-<meta property="og:description" content="Twenty-eight projects across security engineering, AI/ML, data engineering, applied AI, music, entrepreneurship, money tools, software engineering, product, and market research. Every number benchmarked or unit-tested.">
+<meta property="og:description" content="Learning as I build: security, AI/ML, applied AI, product and personal finance projects, each one shipped, tested and honest about what it taught me.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://battlettt.github.io/">
 <meta property="og:image" content="https://battlettt.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Marcel Slowly. Build it, then break it. Portfolio with Security, AI/ML, Data Engineering, Applied AI, Music, Entrepreneurship, Money Tools, Engineering, Product and Research projects.">
+<meta property="og:image:alt" content="Marcel Slowly. Learning as I build. Portfolio with Security, AI/ML, Product and Research projects.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23111'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f6f5f1'>M</text></svg>">
@@ -88,6 +88,16 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .ledger dd{margin:0;color:var(--ink-2);font-size:.9375rem;line-height:1.4}
 .ledger__note{margin:1rem 0 0;font-size:.8125rem;color:var(--ink-3);max-width:28rem}
 
+/* ── archive: the chapters sit behind one quiet toggle under the spotlight ── */
+.archive > summary{list-style:none;cursor:pointer;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.875rem;transition:color .2s}
+.archive > summary::-webkit-details-marker{display:none}
+.archive > summary .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;min-height:3.75rem;padding-block:.75rem;padding-right:calc(var(--gut) + 2rem)}
+.archive > summary .wrap::after{content:"+";position:absolute;right:var(--gut);top:50%;font-size:1.125rem;line-height:1;transform:translateY(-50%);transition:transform .3s var(--ease)}
+.archive[open] > summary .wrap::after{transform:translateY(-50%) rotate(45deg)}
+.archive__q{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink-2)}
+.archive > summary:hover,.archive > summary:hover .archive__q{color:var(--ink)}
+.archive > summary:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+
 /* ── chapter bar ─────────────────────────────────────────────────── */
 .chapters{position:sticky;top:0;z-index:1;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--ink)}
 .chapters .wrap{display:flex;align-items:center;gap:.25rem 1.75rem;min-height:3.5rem;overflow-x:auto;scrollbar-width:none}
@@ -112,16 +122,19 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
   --fx-wall:#cdc9c0; --fx-ink:#141413; --fx-ink-2:#3f3d38; --fx-acc:#9e2f17;
   --fx-light:rgba(255,253,246,.9); --fx-wood:#1b1a17; --fx-mat:#fbfaf6; --fx-shadow:52,44,32;
   position:relative;overflow:clip;box-shadow:inset 0 1px 0 var(--ink);color:var(--fx-ink);
-  padding-block:clamp(3.5rem,7vw,6rem) clamp(4rem,8vw,6.5rem);
+  padding-block:clamp(4rem,9vw,7.5rem) clamp(4.5rem,10vw,8rem);
   background:linear-gradient(to bottom,rgba(255,255,255,.18),transparent 40%),var(--fx-wall);
 }
 @media (prefers-color-scheme:dark){
-  #featured{--fx-wall:#1b1a18; --fx-ink:#ecebe6; --fx-ink-2:#bdbab1; --fx-acc:#ee7a5c; --fx-light:rgba(255,232,190,.2); --fx-wood:#0c0b0a; --fx-mat:#e7e4dc; --fx-shadow:0,0,0;
+  #featured{--fx-wall:#1b1a18; --fx-ink:#ecebe6; --fx-ink-2:#bdbab1; --fx-acc:#ee7a5c; --fx-light:rgba(255,232,190,.26); --fx-wood:#0c0b0a; --fx-mat:#e7e4dc; --fx-shadow:0,0,0;
     background:linear-gradient(to bottom,rgba(255,255,255,.03),transparent 40%),var(--fx-wall)}
 }
 #featured ::selection{background:var(--fx-acc);color:#fff}
-.fx-head{max-width:40rem;margin-bottom:clamp(2.75rem,6vw,4.5rem)}
-.fx-head h2{margin:0 0 1rem;font-family:var(--serif);font-weight:500;font-size:clamp(2.25rem,5.5vw,3.75rem);line-height:1.05;letter-spacing:-.03em}
+#featured > .wrap{max-width:88rem}
+.fx-head{max-width:46rem;margin-bottom:clamp(3rem,7vw,5.5rem)}
+.fx-kick{display:flex;align-items:center;gap:.75rem;margin:0 0 1.25rem !important;font-size:.8125rem !important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-acc) !important}
+.fx-kick::before{content:"";width:2.5rem;height:1px;background:currentColor}
+.fx-head h2{margin:0 0 1.25rem;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-.03em}
 .fx-head p{margin:0 0 1.25rem;font-size:clamp(1.0625rem,1.8vw,1.1875rem);line-height:1.55;color:var(--fx-ink-2);text-wrap:pretty}
 .fx-head a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;border-bottom:1px solid currentColor;line-height:1.2}
 .fx-head a:hover{color:var(--fx-acc)}
@@ -849,18 +862,17 @@ footer a:hover{color:var(--accent)}
     <div>
       <p class="kicker">Management engineering <span>&rarr;</span> security</p>
       <h1 id="name">Marcel Slowly</h1>
-      <p class="lede"><em>Build it, then break it.</em> Twenty-eight projects where every claim was executed and verified, not written and assumed to work.</p>
-      <a class="btn" href="#featured">See the work
+      <p class="lede"><em>Learning as I build.</em> Most of these started as something I did not know how to do yet. I build to find out, test until it holds, and keep notes on what each one taught me.</p>
+      <a class="btn" href="#featured">See what I have built
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
       </a>
     </div>
     <div>
       <dl class="ledger">
-        <div><dt>28</dt><dd>projects across security, AI/ML, data engineering, applied AI, music, entrepreneurship, money tools, engineering, product, research, and focus</dd></div>
         <div><dt>14</dt><dd>live deployments you can open today</dd></div>
         <div><dt>2707</dt><dd>passing tests across twenty-three of the repositories</dd></div>
       </dl>
-      <p class="ledger__note">Where something is simulated rather than captured live, the repository says so.</p>
+      <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
   </section>
 
@@ -872,9 +884,9 @@ footer a:hover{color:var(--accent)}
   <section id="featured" aria-labelledby="fx-h">
     <div class="wrap">
       <header class="fx-head">
-        <h2 id="fx-h">Start with these five.</h2>
-        <p>Short on time? These five cover the range: security, applied AI, a live SaaS product, model research and personal finance.</p>
-        <a href="#work">Or browse all 28 by chapter</a>
+        <p class="fx-kick">The spotlight</p>
+        <h2 id="fx-h">Five I learned the most from.</h2>
+        <p>Each one began with a question I could not answer yet: security, applied AI, a live SaaS product, model research and personal finance. All five are live, so open them and try them.</p>
       </header>
 
       <div class="fx-wall">
@@ -896,7 +908,6 @@ footer a:hover{color:var(--accent)}
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/plugin-warden/">Live site</a></li>
               <li><a href="https://github.com/battlettt/plugin-warden">Source</a></li>
-              <li><a href="#security">Filed in Security</a></li>
             </ul>
           </div>
         </article>
@@ -919,7 +930,6 @@ footer a:hover{color:var(--accent)}
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/course-compass/demo/">Live demo</a></li>
               <li><a href="https://github.com/battlettt/course-compass">Source</a></li>
-              <li><a href="#applied-ai">Filed in Applied AI</a></li>
             </ul>
           </div>
         </article>
@@ -942,7 +952,6 @@ footer a:hover{color:var(--accent)}
             <ul class="fx-go">
               <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
               <li><a href="https://fake-company-in-a-box.vercel.app/docs">Docs</a></li>
-              <li><a href="#product">Filed in Product</a></li>
             </ul>
           </div>
         </article>
@@ -967,7 +976,6 @@ footer a:hover{color:var(--accent)}
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/model-scout/">Live app</a></li>
               <li><a href="https://github.com/battlettt/model-scout">Source</a></li>
-              <li><a href="#ai">Filed in AI/ML</a></li>
             </ul>
           </div>
         </article>
@@ -990,7 +998,6 @@ footer a:hover{color:var(--accent)}
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/coop-offer-comparator/">Live demo</a></li>
               <li><a href="https://github.com/battlettt/coop-offer-comparator">Source</a></li>
-              <li><a href="#money">Filed in Money Tools</a></li>
             </ul>
           </div>
         </article>
@@ -998,7 +1005,8 @@ footer a:hover{color:var(--accent)}
     </div>
   </section>
 
-  <div id="work">
+  <details id="work" class="archive">
+  <summary class="archive__toggle"><span class="wrap"><span class="archive__q">Want to dig further?</span> <span class="archive__a">Open the workshop: everything else I have built, by chapter</span></span></summary>
   <nav class="chapters" aria-label="Project chapters">
     <div class="wrap">
       <h2>Selected work</h2>
@@ -2050,7 +2058,7 @@ footer a:hover{color:var(--accent)}
         </article>
     </div>
   </section>
-  </div>
+  </details>
 </main>
 
 <footer>
@@ -2249,5 +2257,24 @@ footer a:hover{color:var(--accent)}
 })();
 </script>
 <!-- ═════════ end ANIMATION SYSTEM ═════════ -->
+<script>
+/* the chapters live in a closed <details>: open it when a link or URL targets something inside */
+(function () {
+  var box = document.getElementById('work');
+  if (!box) return;
+  function reveal(hash, instant) {
+    if (!hash || hash.length < 2) return;
+    var el; try { el = document.querySelector(hash); } catch (e) { return; }
+    if (!el || !box.contains(el) || el === box) return;
+    if (!box.open) box.open = true;
+    setTimeout(function () { el.scrollIntoView(instant ? { behavior: 'instant' } : undefined); }, 60);
+  }
+  /* canvases inside were sized while hidden: re-measure on open */
+  box.addEventListener('toggle', function () { if (box.open) window.dispatchEvent(new Event('resize')); });
+  if (document.readyState === 'complete') reveal(location.hash, true);
+  else window.addEventListener('load', function () { reveal(location.hash, true); });
+  window.addEventListener('hashchange', function () { reveal(location.hash); });
+})();
+</script>
 </body>
 </html>
