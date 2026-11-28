@@ -828,6 +828,55 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
   #engineering>.wrap>.ai-open:nth-child(2) .ai-stats li:last-child{border-bottom:0}
 }
 
+/* ════════════════════════════════════════════════════════════════════
+   13  ENGINEERING · BROWNOUT  ·  line-printer log, sprocket holes, torn last record
+   fifth panel of #engineering: the write-ahead log printed on green-bar
+   tractor paper, two-colour ribbon, and a bottom edge torn mid-record
+   ════════════════════════════════════════════════════════════════════ */
+#engineering>.wrap>.ai-open:nth-child(5){
+  --bg:#fbfbf4; --fg:#1d221c; --dim:#4b5547; --bo-bar:#dcebd4; --bo-ink:#1d221c; --bo-red:#b3261e; --bo-ok:#1f6b33; --bo-rule:#9fb59a; --bo-feed:clamp(1.75rem,4.5vw,2.5rem);
+  position:relative;margin-top:clamp(2.5rem,5vw,4rem);color:var(--fg);
+  padding:clamp(2.5rem,5vw,3.5rem) calc(var(--bo-feed) + clamp(1rem,3vw,2rem)) clamp(3rem,6vw,4.25rem);
+  background:
+    radial-gradient(circle at 50% 50%,var(--paper) 0 .3rem,transparent .34rem) left top/var(--bo-feed) 1.5rem repeat-y,
+    radial-gradient(circle at 50% 50%,var(--paper) 0 .3rem,transparent .34rem) right top/var(--bo-feed) 1.5rem repeat-y,
+    repeating-linear-gradient(to bottom,var(--bo-rule) 0 3px,transparent 3px 7px) var(--bo-feed) 0/1px 100% no-repeat,
+    repeating-linear-gradient(to bottom,var(--bo-rule) 0 3px,transparent 3px 7px) calc(100% - var(--bo-feed)) 0/1px 100% no-repeat,
+    repeating-linear-gradient(to bottom,var(--bo-bar) 0 3rem,var(--bg) 3rem 6rem);
+  box-shadow:0 1px 0 rgba(29,34,28,.08),0 20px 34px -26px rgba(29,34,28,.5);
+}
+/* the tear: the printout stops partway through a record */
+#engineering>.wrap>.ai-open:nth-child(5)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;pointer-events:none;
+  background:linear-gradient(135deg,var(--paper) 33%,transparent 34%) 0 0/14px 14px repeat-x,linear-gradient(-135deg,var(--paper) 33%,transparent 34%) 0 0/14px 14px repeat-x}
+#engineering>.wrap>.ai-open:nth-child(5) ::selection{background:var(--bo-red);color:#fff}
+#engineering>.wrap>.ai-open:nth-child(5) :focus-visible{outline-color:var(--bo-red)}
+#engineering>.wrap>.ai-open:nth-child(5) .fig{display:flex;flex-wrap:wrap;gap:.15rem .6rem;justify-content:space-between;margin:0 0 1.5rem;padding:0 0 .4rem;border-bottom:1px solid var(--bo-ink);font-family:"Space Mono",monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bo-ink)}
+#engineering>.wrap>.ai-open:nth-child(5) .fig b{color:var(--bo-red);font-weight:700}
+#engineering>.wrap>.ai-open:nth-child(5) h2{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(2rem,5.6vw,4rem);line-height:1.08;letter-spacing:-.045em;color:var(--bo-ink);text-transform:uppercase}
+#engineering>.wrap>.ai-open:nth-child(5) h2 span{color:var(--bo-red)}
+#engineering>.wrap>.ai-open:nth-child(5) .thesis{font-family:"Space Mono",monospace;font-size:.9375rem;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(5) .thesis::before{content:"> ";color:var(--bo-red)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card{position:relative;background:rgba(251,251,244,.86);border:1px dashed var(--bo-ink);border-radius:0;box-shadow:none}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .idx{font-family:"Space Mono",monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card h3{margin-top:.4rem;font-family:"Space Mono",monospace;font-weight:700;letter-spacing:-.02em;color:var(--bo-ink)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card h3 a:hover{color:var(--bo-red)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .meta{font-family:"Space Mono",monospace;font-size:.8125rem;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .desc{color:#2a3027}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .desc em{font-style:normal;font-family:"Space Mono",monospace;font-size:.9em;color:var(--bo-red)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats{gap:0;background:none;border:0;border-top:1px solid var(--bo-ink);border-bottom:1px solid var(--bo-ink)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats li{position:relative;background:none;padding:2rem .9rem .9rem}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats li+li{border-left:1px dashed var(--bo-rule)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats li::before{content:"CRC OK";position:absolute;left:.9rem;top:.75rem;font-family:"Space Mono",monospace;font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:var(--bo-ok)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats b{font-family:"Space Mono",monospace;font-weight:700;color:var(--bo-ink);font-variant-numeric:tabular-nums}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-stats span{color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .tags li{border:1px solid var(--bo-ink);border-radius:0;background:transparent;font-family:"Space Mono",monospace;font-size:.75rem;color:var(--bo-ink)}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .go a{font-family:"Space Mono",monospace;color:var(--bo-red);text-decoration:underline;text-decoration-color:rgba(179,38,30,.45);text-underline-offset:4px}
+#engineering>.wrap>.ai-open:nth-child(5) .ai-card .go a:hover{color:var(--bo-ink);text-decoration-color:currentColor}
+@media (max-width:40rem){
+  #engineering>.wrap>.ai-open:nth-child(5) .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  #engineering>.wrap>.ai-open:nth-child(5) .ai-stats li+li{border-left:0;border-top:1px dashed var(--bo-rule)}
+}
+
 @media (prefers-reduced-motion:reduce){
   #music .mus-open .fig::before{animation:none}
 }
@@ -1036,7 +1085,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <dl class="ledger">
         <div><dt>15</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2831</dt><dd>passing tests across twenty-six of the repositories</dd></div>
+        <div><dt>2858</dt><dd>passing tests across twenty-seven of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1184,7 +1233,7 @@ footer a:hover{color:var(--accent)}
       <a href="#music" style="--sw:var(--c-mus)"><i></i>Music <small>1</small></a>
       <a href="#entrepreneurship" style="--sw:var(--c-ent)"><i></i>Entrepreneurship <small>1</small></a>
       <a href="#money" style="--sw:var(--c-mon)"><i></i>Money Tools <small>1</small></a>
-      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>7</small></a>
+      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>8</small></a>
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
@@ -2109,6 +2158,38 @@ footer a:hover{color:var(--accent)}
         <span class="sc-cursor sc-cursor--a" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M0 0v17l4.5-4 3.5 7 2.5-1-3.5-7H13z"/></svg><b>Quick Otter</b></span>
         <span class="sc-cursor sc-cursor--b" aria-hidden="true"><svg viewBox="0 0 14 20"><path d="M0 0v17l4.5-4 3.5 7 2.5-1-3.5-7H13z"/></svg><b>Bold Heron &middot; offline, still drawing</b></span>
       </div>
+      <div class="ai-open rv">
+        <p class="fig"><span>Fig. 5 <b>&bull;</b> 000412.log</span><span>last record <b>torn</b></span></p>
+        <h2>Pull the plug <span>mid&#8209;write.</span></h2>
+        <p class="thesis">A database written from scratch, then crashed 25,500 times to prove every saved write survives.</p>
+
+        <article class="ai-card anim-rv" data-cat="engineering">
+          <span class="idx">26 / go storage engine</span>
+          <h3><a href="https://github.com/battlettt/brownout">brownout</a></h3>
+          <p class="meta">Key-value database from scratch &middot; LSM tree, Redis protocol</p>
+          <p class="desc">
+            brownout is a small database written from scratch in Go: a write-ahead log with
+            checksums, a lock-free skiplist, sorted table files with bloom filters, and background
+            compaction. When it answers OK the write is on disk, and it stays there if the process
+            is SIGKILLed or the power is cut at any instant. A simulated disk drops, tears and
+            reorders everything that was not fsynced, and a checker compares every key byte for
+            byte afterwards. <em>To prove the checker can fail,</em> CI breaks the engine eight ways
+            on purpose and requires each one to be caught. It speaks the Redis protocol, so
+            redis-cli and redis-benchmark work against it.
+          </p>
+          <ul class="ai-stats">
+            <li><b>0</b><span>saved writes lost across 500 SIGKILLs and 25,000 simulated power cuts (20.2M writes checked)</span></li>
+            <li><b>8 / 8</b><span>deliberately broken builds caught by the crash test</span></li>
+            <li><b>9.6&times;</b><span>bbolt's durable writes per second with 32 writers, from group commit</span></li>
+          </ul>
+          <ul class="tags"><li>Go</li><li>Storage engines</li><li>fsync</li><li>Redis protocol</li><li>GitHub Actions</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/brownout">Source</a></li>
+            <li><a href="https://github.com/battlettt/brownout/blob/main/docs/crash-testing.md">Crash results</a></li>
+            <li><a href="https://github.com/battlettt/brownout/blob/main/docs/benchmarks.md">Benchmarks</a></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -2122,7 +2203,7 @@ footer a:hover{color:var(--accent)}
 
       <div class="bento">
         <article class="bx b-1 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">26</span><span class="badge live">Live beta</span></div>
+          <div class="bx__top"><span class="bx__idx">27</span><span class="badge live">Live beta</span></div>
           <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
           <p class="meta">B2B SaaS on Next.js, Postgres, Stripe</p>
           <p class="desc">
@@ -2146,7 +2227,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-2 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">27</span><span class="badge live">Live</span></div>
+          <div class="bx__top"><span class="bx__idx">28</span><span class="badge live">Live</span></div>
           <h3><a href="https://memory-time.vercel.app">Memory Time</a></h3>
           <p class="meta">React Native, Expo, Supabase</p>
           <p class="desc">
@@ -2169,7 +2250,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-3 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">28</span><span class="badge">In delivery</span></div>
+          <div class="bx__top"><span class="bx__idx">29</span><span class="badge">In delivery</span></div>
           <h3><a href="https://github.com/battlettt/departure-handover">Departure Handover</a></h3>
           <p class="meta">Python knowledge extraction</p>
           <p class="desc">
@@ -2190,7 +2271,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-4 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">29</span><span class="badge">Prototype</span></div>
+          <div class="bx__top"><span class="bx__idx">30</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
           <p class="meta">PostGIS, Expo geofencing</p>
           <p class="desc">
@@ -2220,7 +2301,7 @@ footer a:hover{color:var(--accent)}
 
       <article class="np rv" data-cat="research">
         <div>
-          <p class="kind">30 &middot; Escheatment &middot; Validating</p>
+          <p class="kind">31 &middot; Escheatment &middot; Validating</p>
           <h3><a href="https://github.com/battlettt/unclaimed-property-compliance">Unclaimed Property Compliance</a></h3>
           <p class="deck">Research toward an AI-native service for US state unclaimed property compliance, wedged on Delaware VDA response.</p>
           <div class="body">
@@ -2272,7 +2353,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <article class="ai-card anim-rv" data-cat="focus">
-          <span class="idx">31 / python focus</span>
+          <span class="idx">32 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
           <p class="meta">Timed focus sessions and a weekly review &middot; shipped v1</p>
           <p class="desc">
@@ -2307,7 +2388,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">A plant monitor whose firmware runs on an ESP32 and, unchanged, on a laptop against simulated sensors, a simulated plant and Wi-Fi outages. Every claim is tested before a single part is bought.</p>
 
         <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">32 / c embedded</span>
+          <span class="idx">33 / c embedded</span>
           <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
           <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
           <p class="desc">
