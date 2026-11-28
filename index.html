@@ -1139,8 +1139,8 @@ footer a:hover{color:var(--accent)}
     </div>
     <div>
       <dl class="ledger">
-        <div><dt>16</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2888</dt><dd>passing tests across twenty-eight of the repositories</dd></div>
+        <div><dt>17</dt><dd>live deployments you can open today</dd></div>
+        <div><dt>2920</dt><dd>passing tests across twenty-nine of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1175,6 +1175,26 @@ footer a:hover{color:var(--accent)}
             <ul class="op-go">
               <li><a href="https://battlettt.github.io/lure/">Live arena</a></li>
               <li><a href="https://github.com/battlettt/lure">Source</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="op-item anim-rv">
+          <a class="op-shot" href="https://battlettt.github.io/faultline/">
+            <img src="featured/faultline.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Faultline lab in dark mode: a three-node Raft cluster where node n1 is cut off by a partition, its links drawn as red dashed lines with crosses, beside a red Violation card reporting a linearizability failure and an inspector showing n1 campaigning as a candidate, with a seismograph timeline of node activity and faults below.">
+          </a>
+          <div class="op-spec">
+            <p class="op-no"><b>Build 02</b> <span>Distributed systems</span></p>
+            <h3><a href="https://battlettt.github.io/faultline/">Faultline</a></h3>
+            <p class="op-med">Rust, WebAssembly, GitHub Actions</p>
+            <p class="op-note">A Raft key-value store, a deterministic simulator that owns the network, disks and clocks, and a linearizability checker, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, proves whether every read and write stayed correct, and shrinks any failure to the few faults that caused it. The same seed replays byte for byte.</p>
+            <dl class="op-figs">
+              <div><dt>0 in 60,000</dt><dd>violations in seeded runs of the correct build</dd></div>
+              <div><dt>8 of 8</dt><dd>planted Raft bugs caught, each pinned to a failing seed</dd></div>
+              <div><dt>45&rarr;4</dt><dd>faults left after shrinking a stale-read failure (median)</dd></div>
+            </dl>
+            <ul class="op-go">
+              <li><a href="https://battlettt.github.io/faultline/">Live lab</a></li>
+              <li><a href="https://github.com/battlettt/faultline">Source</a></li>
             </ul>
           </div>
         </li>
