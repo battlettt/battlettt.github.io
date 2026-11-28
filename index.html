@@ -720,8 +720,59 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .tags li::before{content:"";position:absolute;left:.55rem;top:50%;width:.6rem;height:.6rem;margin-top:-.3rem;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid var(--tp-route)}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .go a{color:var(--tp-route);font-weight:600}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .go a:hover{color:var(--fg)}
+/* ════════════════════════════════════════════════════════════════════
+   11  ENGINEERING · NIGHT SHIFT  ·  partition lanes, flowing records, audit checks
+   third panel of #engineering: a control room at 3am, twelve Kafka partitions
+   running behind the copy, every stat a check the audit passed
+   ════════════════════════════════════════════════════════════════════ */
+#engineering>.wrap>.ai-open:nth-child(3){
+  --bg:#0c1220; --fg:#eef2f8; --dim:#a9b4c6; --ns-lane:rgba(148,170,204,.13); --ns-sodium:#ffb547; --ns-ok:#4fd1a1; --ns-kill:#ff5a4f; --ns-card:#131b2d; --ns-edge:#26324a;
+  position:relative;overflow:hidden;margin-top:clamp(2.5rem,5vw,4rem);border-radius:6px;color:var(--fg);
+  padding:clamp(2.5rem,5vw,3.5rem) clamp(1.25rem,4vw,2.5rem) clamp(2rem,4vw,3rem);
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 calc(2.25rem - 1px),var(--ns-lane) calc(2.25rem - 1px) 2.25rem),
+    radial-gradient(60rem 22rem at 85% -10%,rgba(255,181,71,.12),transparent 70%),
+    var(--bg);
+}
+/* records on the lanes: three layers with different spacing and lane strides,
+   so the dots read as uneven traffic rather than a grid; each tile is as tall as
+   its lane stride, so every dot stays centred on a lane */
+#engineering>.wrap>.ai-open:nth-child(3)::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background:
+    radial-gradient(circle at 1rem 1.125rem,var(--ns-sodium) 0 2px,transparent 2.5px) 0 0/13rem 4.5rem,
+    radial-gradient(circle at 6rem 3.375rem,var(--ns-sodium) 0 1.5px,transparent 2px) 0 0/19rem 6.75rem,
+    radial-gradient(circle at 3rem 5.625rem,var(--ns-ok) 0 1.5px,transparent 2px) 0 0/29rem 11.25rem;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+  animation:ns-flow 26s linear infinite}
+@keyframes ns-flow{to{background-position:13rem 0,19rem 0,29rem 0}}
+#engineering>.wrap>.ai-open:nth-child(3)>*{position:relative;z-index:1}
+#engineering>.wrap>.ai-open:nth-child(3) ::selection{background:var(--ns-sodium);color:var(--bg)}
+#engineering>.wrap>.ai-open:nth-child(3) :focus-visible{outline-color:var(--ns-sodium)}
+#engineering>.wrap>.ai-open:nth-child(3) .fig{display:inline-block;padding:.3rem .7rem;border:1px solid var(--ns-edge);border-radius:3px;background:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(3) .fig b{color:var(--ns-sodium);font-weight:500}
+#engineering>.wrap>.ai-open:nth-child(3) h2{font-family:var(--sans);font-weight:600;letter-spacing:-.04em;color:var(--fg)}
+#engineering>.wrap>.ai-open:nth-child(3) h2 span{position:relative;color:var(--ns-sodium);white-space:nowrap}
+#engineering>.wrap>.ai-open:nth-child(3) .thesis{color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card{position:relative;background:var(--ns-card);border:1px solid var(--ns-edge);border-radius:6px;box-shadow:none}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card+.ai-card{margin-top:1.25rem}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card::after{content:"";position:absolute;right:1.25rem;top:-1px;width:3.5rem;height:3px;background:var(--ns-sodium);border-radius:0 0 2px 2px}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .idx{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ns-sodium)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card h3{margin-top:.4rem;font-family:var(--sans);font-weight:600;color:var(--fg)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card h3 a:hover{color:var(--ns-sodium)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .meta{font-family:"IBM Plex Mono",monospace;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .desc{color:#d3dae6}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .desc em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.92em;color:var(--ns-sodium);background:rgba(255,181,71,.1);padding:.05em .3em}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-stats{gap:.6rem;background:none;border:0}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-stats li{position:relative;background:var(--bg);border:1px solid var(--ns-edge);border-radius:4px;padding:2rem .9rem .85rem}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-stats li::before{content:"PASS";position:absolute;left:.9rem;top:.7rem;padding:0 .35rem;border-radius:2px;background:rgba(79,209,161,.14);font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.08em;color:var(--ns-ok)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-stats b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-stats span{color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .tags li{border:1px solid var(--ns-edge);border-radius:3px;background:transparent;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--dim)}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .go a{font-family:"IBM Plex Mono",monospace;color:var(--ns-sodium);text-decoration:underline;text-decoration-color:rgba(255,181,71,.45);text-underline-offset:4px}
+#engineering>.wrap>.ai-open:nth-child(3) .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
+
 @media (max-width:40rem){
-  #engineering>.wrap>.ai-open:nth-child(1) .ai-stats,#engineering>.wrap>.ai-open:nth-child(2) .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  #engineering>.wrap>.ai-open:nth-child(1) .ai-stats,#engineering>.wrap>.ai-open:nth-child(2) .ai-stats,#engineering>.wrap>.ai-open:nth-child(3) .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   #engineering>.wrap>.ai-open:nth-child(2) .ai-stats li{border-right:0;border-bottom:2px solid var(--tp-board)}
   #engineering>.wrap>.ai-open:nth-child(2) .ai-stats li:last-child{border-bottom:0}
 }
@@ -747,7 +798,7 @@ footer a:hover{color:var(--accent)}
   .anim-ch::after{opacity:0!important}
   .anim-ch>.wrap::before{transform:none!important}
   #security .report li::before,#ai .plot__frame::after,#entrepreneurship .ent-fig .dot,#money .ai-card::after,
-  #engineering>.wrap>.ai-open::before,#engineering>.wrap>.ai-open h2::before,#product .prod-open h2 span,#research .note{animation:none!important}
+  #engineering>.wrap>.ai-open::before,#engineering>.wrap>.ai-open h2::before,#engineering>.wrap>.ai-open:nth-child(3)::before,#product .prod-open h2 span,#research .note{animation:none!important}
   #ai .plot__frame::after{opacity:0!important}
   #applied-ai .ai-open h2 span::before{animation:none!important;transform:none!important}
 }
@@ -877,7 +928,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <dl class="ledger">
         <div><dt>14</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2707</dt><dd>passing tests across twenty-three of the repositories</dd></div>
+        <div><dt>2770</dt><dd>passing tests across twenty-four of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1025,7 +1076,7 @@ footer a:hover{color:var(--accent)}
       <a href="#music" style="--sw:var(--c-mus)"><i></i>Music <small>1</small></a>
       <a href="#entrepreneurship" style="--sw:var(--c-ent)"><i></i>Entrepreneurship <small>1</small></a>
       <a href="#money" style="--sw:var(--c-mon)"><i></i>Money Tools <small>1</small></a>
-      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>4</small></a>
+      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>6</small></a>
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
@@ -1859,6 +1910,63 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
       </div>
+      <div class="ai-open rv">
+        <p class="fig">Fig. 3 <b>&bull;</b> twelve partitions, one transaction per batch</p>
+        <h2>Kill it mid&#8209;batch. <span>Count again.</span></h2>
+        <p class="thesis">A fraud detector built to be killed, and the platform that keeps proving it survives.</p>
+
+        <article class="ai-card anim-rv" data-cat="engineering">
+          <span class="idx">23 / go streaming</span>
+          <h3><a href="https://github.com/battlettt/cardsharp">cardsharp</a></h3>
+          <p class="meta">Real-time card fraud detection on Kafka &middot; exactly-once</p>
+          <p class="desc">
+            cardsharp scores every card swipe against that cardholder's own habits as it streams
+            through Kafka, and explains each decision in plain words: an impossible trip, a burst
+            of $0.99 test charges, 3am gift cards. When disputes come back weeks later, it works
+            out which gas pump had the skimmer on it. Each batch of alerts, card profiles and
+            offsets commits as one Kafka transaction, so a scorer can be <em>SIGKILLed mid-batch</em>
+            without losing a purchase or counting one twice, and an audit tool proves it from the
+            topics afterwards.
+          </p>
+          <ul class="ai-stats">
+            <li><b>91.1%</b><span>precision on 183,285 labelled transactions (a "$500+" rule gets 14.8%)</span></li>
+            <li><b>0</b><span>lost or doubled after 6 scorer kills and a broker kill under load</span></li>
+            <li><b>2 / 2</b><span>skimmed gas pumps found from chargebacks, no innocent shop flagged</span></li>
+          </ul>
+          <ul class="tags"><li>Go</li><li>Kafka</li><li>gRPC</li><li>Protobuf</li><li>OpenTelemetry</li><li>Docker</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/cardsharp">Source</a></li>
+            <li><a href="https://github.com/battlettt/cardsharp/blob/main/docs/eval.md">Evaluation report</a></li>
+            <li><a href="https://github.com/battlettt/cardsharp/blob/main/docs/chaos.md">Chaos results</a></li>
+          </ul>
+        </article>
+        <article class="ai-card anim-rv" data-cat="engineering">
+          <span class="idx">24 / kubernetes platform</span>
+          <h3><a href="https://github.com/battlettt/nightshift">nightshift</a></h3>
+          <p class="meta">GitOps platform for cardsharp &middot; SLOs, autoscaling, chaos</p>
+          <p class="desc">
+            nightshift is everything cardsharp needs to run like a real service. Terraform creates
+            a Kubernetes cluster and installs Argo CD, and from then on git is the source of truth:
+            Argo CD installs Kafka, Prometheus, Grafana, tracing and the app itself. KEDA adds
+            scorers when Kafka lag builds instead of waiting for CPU to rise, SLO alerts page on
+            how fast the error budget burns, and every alert links a runbook. A weekly CI run
+            <em>loads it, kills it, and audits it</em> on a fresh cluster. Its first runs found
+            two real bugs a laptop never showed, including a race that left 316 transactions
+            uncounted; both are fixed and written up.
+          </p>
+          <ul class="ai-stats">
+            <li><b>2.57M</b><span>transactions audited after 7 kills under load: 0 lost, 0 doubled</span></li>
+            <li><b>2 &rarr; 12</b><span>scorers added by KEDA on Kafka lag at 12,000 transactions a second</span></li>
+            <li><b>21 s</b><span>to clear an 18,000-record backlog once scaled out</span></li>
+          </ul>
+          <ul class="tags"><li>Kubernetes</li><li>Terraform</li><li>Argo CD</li><li>Helm</li><li>KEDA</li><li>Prometheus</li><li>k6</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/nightshift">Source</a></li>
+            <li><a href="https://github.com/battlettt/nightshift/blob/main/docs/results.md">Load and chaos results</a></li>
+            <li><a href="https://github.com/battlettt/nightshift/tree/main/docs/runbooks">Runbooks</a></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1872,7 +1980,7 @@ footer a:hover{color:var(--accent)}
 
       <div class="bento">
         <article class="bx b-1 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">23</span><span class="badge live">Live beta</span></div>
+          <div class="bx__top"><span class="bx__idx">25</span><span class="badge live">Live beta</span></div>
           <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
           <p class="meta">B2B SaaS on Next.js, Postgres, Stripe</p>
           <p class="desc">
@@ -1896,7 +2004,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-2 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">24</span><span class="badge live">Live</span></div>
+          <div class="bx__top"><span class="bx__idx">26</span><span class="badge live">Live</span></div>
           <h3><a href="https://memory-time.vercel.app">Memory Time</a></h3>
           <p class="meta">React Native, Expo, Supabase</p>
           <p class="desc">
@@ -1919,7 +2027,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-3 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">25</span><span class="badge">In delivery</span></div>
+          <div class="bx__top"><span class="bx__idx">27</span><span class="badge">In delivery</span></div>
           <h3><a href="https://github.com/battlettt/departure-handover">Departure Handover</a></h3>
           <p class="meta">Python knowledge extraction</p>
           <p class="desc">
@@ -1940,7 +2048,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-4 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">26</span><span class="badge">Prototype</span></div>
+          <div class="bx__top"><span class="bx__idx">28</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
           <p class="meta">PostGIS, Expo geofencing</p>
           <p class="desc">
@@ -1970,7 +2078,7 @@ footer a:hover{color:var(--accent)}
 
       <article class="np rv" data-cat="research">
         <div>
-          <p class="kind">27 &middot; Escheatment &middot; Validating</p>
+          <p class="kind">29 &middot; Escheatment &middot; Validating</p>
           <h3><a href="https://github.com/battlettt/unclaimed-property-compliance">Unclaimed Property Compliance</a></h3>
           <p class="deck">Research toward an AI-native service for US state unclaimed property compliance, wedged on Delaware VDA response.</p>
           <div class="body">
@@ -2022,7 +2130,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <article class="ai-card anim-rv" data-cat="focus">
-          <span class="idx">28 / python focus</span>
+          <span class="idx">30 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
           <p class="meta">Timed focus sessions and a weekly review &middot; shipped v1</p>
           <p class="desc">
