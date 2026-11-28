@@ -28,6 +28,7 @@
      data      -> ledger, ruled table (IBM Plex Mono, ruled lines)
      product   -> bento app grid           (Bricolage Grotesque, tints)
      research  -> broadsheet + red pen     (Playfair Display, Caveat)
+     hardware  -> printed circuit board     (IBM Plex Mono silkscreen, copper, gold pads)
    z-index scale: 1 sticky chapter bar, 2 grain, 3 skip link.
    ════════════════════════════════════════════════════════════════════ */
 :root{
@@ -44,6 +45,7 @@
   --c-foc: #5b8a6a;
   --c-aai:#c2187a;
   --c-data:#0e7490;
+  --c-hw:#a07a1c;
 }
 @media (prefers-color-scheme:dark){
   :root{--paper:#131312; --paper-2:#1b1b19; --ink:#ecebe6; --ink-2:#b4b2aa; --ink-3:#8a887f; --rule:#2c2c29; --accent:#ee7a5c}
@@ -802,6 +804,63 @@ footer a:hover{color:var(--accent)}
   #ai .plot__frame::after{opacity:0!important}
   #applied-ai .ai-open h2 span::before{animation:none!important;transform:none!important}
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   13  HARDWARE  ·  a printed circuit board: green solder mask, copper
+   traces routed under the content, white silkscreen labels, gold test
+   pads for the stats, a signal pulse running along the top trace
+   (reuses the shared .ai-open / .ai-card classes)
+   ════════════════════════════════════════════════════════════════════ */
+#hardware{
+  --bg:#0f3b2a; --fg:#f1f5ee; --dim:#b9cdbf; --mask:#145238; --cu:#c9894a; --cu-2:#e3a865; --gold:#e9c86a; --silk:#f4f6ef;
+  color:var(--fg);
+  background:
+    linear-gradient(90deg,transparent 0 calc(100% - 7.5rem),rgba(201,137,74,.28) calc(100% - 7.5rem) calc(100% - 7.3rem),transparent 0) 0 0/100% 100%,
+    linear-gradient(rgba(201,137,74,.22) 2px,transparent 2px) 0 3.5rem/100% 11rem,
+    radial-gradient(circle,rgba(216,178,74,.32) 2.5px,rgba(15,59,42,0) 3.5px) 0 0/2.75rem 2.75rem,
+    radial-gradient(ellipse at 20% 0%,#185d3f 0,transparent 60%),
+    var(--bg);
+}
+#hardware ::selection{background:var(--gold);color:#0f3b2a}
+#hardware :focus-visible{outline-color:var(--gold)}
+#hardware .ai-open{position:relative}
+/* the signal: a copper trace across the top with a pulse travelling along it */
+#hardware .ai-open::before{content:"";display:block;height:3px;margin-bottom:clamp(1.5rem,3vw,2.25rem);border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--cu-2) 45%,#fff3d6 50%,var(--cu-2) 55%,transparent) -40% 0/30% 100% no-repeat,var(--cu);
+  box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){
+  #hardware .ai-open.in::before{animation:hw-pulse 3.2s cubic-bezier(.45,0,.2,1) infinite}
+}
+@keyframes hw-pulse{to{background-position:140% 0,0 0}}
+#hardware .fig{display:inline-block;margin:0 0 .9rem;padding:.15rem .55rem;border:1.5px solid var(--silk);border-radius:2px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--silk)}
+#hardware .fig b{color:var(--gold);font-weight:500}
+#hardware h2{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;color:var(--fg);max-width:16ch}
+#hardware h2 span{color:var(--gold)}
+#hardware .thesis{color:var(--dim);max-width:60ch}
+/* the card is a module soldered onto the board: silkscreen outline, mounting holes in the corners */
+#hardware .ai-card{position:relative;background:linear-gradient(180deg,#17563b,#124a33);border:2px solid var(--silk);border-radius:4px;
+  box-shadow:0 0 0 6px var(--mask),0 0 0 7px rgba(244,246,239,.25),0 12px 16px -10px rgba(0,0,0,.6);color:var(--fg)}
+#hardware .ai-card::before,#hardware .ai-card::after{content:"";position:absolute;top:.7rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:radial-gradient(circle,#0b2a1e 0 32%,var(--gold) 36% 62%,transparent 66%)}
+#hardware .ai-card::before{left:.7rem}
+#hardware .ai-card::after{right:.7rem}
+#hardware .ai-card .idx{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--dim);padding-left:1.4rem}
+#hardware .ai-card h3{margin-top:.4rem;font-family:var(--sans);font-weight:600;color:var(--fg)}
+#hardware .ai-card h3 a:hover{color:var(--gold)}
+#hardware .ai-card .meta{font-family:"IBM Plex Mono",monospace;color:var(--dim)}
+#hardware .ai-card .desc{color:var(--fg)}
+#hardware .ai-card .desc em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:.92em;background:rgba(216,178,74,.16);color:#f3dc98;padding:.05em .3em}
+/* stats are gold test pads with silkscreen labels */
+#hardware .ai-stats{gap:1rem;background:none;border:0;border-top:1.5px dashed rgba(244,246,239,.35);padding:1.1rem .5rem .5rem 0}
+#hardware .ai-stats li{position:relative;background:none;padding:0 0 0 2.35rem}
+#hardware .ai-stats li::before{content:"";position:absolute;left:0;top:.2rem;width:1.5rem;height:1.5rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f6e2a2,var(--gold) 45%,#9c7a1f);box-shadow:0 0 0 3px var(--mask),0 0 0 4px rgba(244,246,239,.35)}
+#hardware .ai-stats b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--fg)}
+#hardware .ai-stats span{color:var(--dim)}
+#hardware .ai-card .tags li{border:1px solid rgba(244,246,239,.45);border-radius:2px;font-family:"IBM Plex Mono",monospace;color:var(--silk);background:rgba(0,0,0,.12)}
+#hardware .ai-card .go a{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:4px}
+#hardware .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
+@media (max-width:40rem){#hardware .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="anim-system">
 /* ════════════════════════════════════════════════════════════════════
@@ -928,7 +987,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <dl class="ledger">
         <div><dt>14</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2770</dt><dd>passing tests across twenty-four of the repositories</dd></div>
+        <div><dt>2801</dt><dd>passing tests across twenty-five of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1080,6 +1139,7 @@ footer a:hover{color:var(--accent)}
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
+      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>1</small></a>
     </div>
   </nav>
 
@@ -2153,6 +2213,44 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/focus-session-tracker/blob/main/README.md">README</a></li>
           </ul>
         </article>
+    </div>
+  </section>
+
+  <!-- ═════════ HARDWARE ═════════ -->
+  <section class="ch anim-ch" id="hardware" aria-labelledby="hw-h">
+    <div class="wrap">
+      <div class="ai-open rv">
+        <p class="fig">Fig. 1 <b>&bull;</b> one board, simulated</p>
+        <h2 id="hw-h">Firmware, before <span>the hardware.</span></h2>
+        <p class="thesis">A plant monitor whose firmware runs on an ESP32 and, unchanged, on a laptop against simulated sensors, a simulated plant and Wi-Fi outages. Every claim is tested before a single part is bought.</p>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">31 / c embedded</span>
+          <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
+          <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
+          <p class="desc">
+            An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minutes,
+            buffers the reading in memory that survives deep sleep, and uploads hourly over MQTT
+            with per-device TLS certificates. A reading is forgotten only after the broker
+            acknowledges it, so a dead router loses nothing. The Go backend stores readings in
+            TimescaleDB and fits each pot's drying curve to <em>warn a day before</em> the soil
+            goes dry, through a free self-hosted push service. Drivers sit behind a hardware
+            abstraction layer; OTA updates check a SHA-256 and roll back if the new image
+            cannot publish. Nothing has run on a physical board yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>99.6%</b><span>of 510 simulated dry spells warned 6+ hours ahead (plain threshold: after)</span></li>
+            <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
+            <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
+          </ul>
+          <ul class="tags"><li>C</li><li>ESP-IDF</li><li>MQTT over TLS</li><li>Go</li><li>TimescaleDB</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
+            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
+            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
   </details>
