@@ -121,6 +121,61 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .go a:hover::after{transform:translate(2px,-2px)}
 
 /* ════════════════════════════════════════════════════════════════════
+   Opus workshop  ·  CAPABILITIES OF OPUS 5.5: the night bench. Long
+   flagship builds made with Claude Opus 5.5, each laid on the bench as a
+   wide shot with a spec sheet beside it. Dark in both themes on purpose:
+   it is the one room above the gallery with the lights down. Builds are
+   an <ol>; add the next one as another .op-item (they alternate sides).
+   ════════════════════════════════════════════════════════════════════ */
+#opus{
+  --op-bg:#101113; --op-ink:#ecebe6; --op-ink-2:#a8a59c; --op-acc:#f2b84b; --op-line:#2b2c2f;
+  position:relative;color:var(--op-ink);
+  background:linear-gradient(to bottom,rgba(255,255,255,.035),transparent 35%),var(--op-bg);
+  padding:clamp(4.5rem,10vw,8rem) 0 clamp(4.5rem,10vw,7.5rem);
+}
+@media (prefers-color-scheme:dark){#opus{--op-bg:#0b0b0c; --op-line:#252628}}
+#opus ::selection{background:var(--op-acc);color:#141413}
+#opus > .wrap{max-width:88rem}
+.op-head{display:grid;gap:1.25rem 4rem;margin-bottom:clamp(3rem,7vw,5rem);padding-bottom:clamp(1.75rem,4vw,2.5rem);border-bottom:1px solid var(--op-line)}
+.op-kick{display:flex;align-items:center;gap:.75rem;margin:0;font-family:var(--mono);font-size:.9375rem;letter-spacing:.04em;color:var(--op-acc)}
+.op-kick::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,var(--op-acc) 22%,transparent)}
+.op-head h2{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(2.5rem,6.6vw,5.25rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.op-head h2 em{font-style:normal;color:var(--op-acc)}
+.op-head > p:last-child{margin:0;max-width:36rem;font-size:clamp(1.0625rem,1.6vw,1.1875rem);line-height:1.6;color:var(--op-ink-2);text-wrap:pretty}
+@media (min-width:62rem){
+  .op-head{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+  .op-kick{grid-column:1 / -1}
+}
+
+.op-bench{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4rem,9vw,6.5rem)}
+.op-item{display:grid;gap:clamp(1.75rem,3.5vw,2.75rem);align-items:center}
+.op-shot{display:block;position:relative;border-radius:8px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--op-line),0 30px 60px -30px rgba(0,0,0,.9);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.op-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.op-shot:hover{transform:translateY(-4px);box-shadow:0 0 0 1px color-mix(in srgb,var(--op-acc) 55%,transparent),0 40px 70px -30px rgba(0,0,0,.95)}
+.op-shot:active{transform:translateY(-1px) scale(.997)}
+.op-shot:focus-visible{outline:2px solid var(--op-acc);outline-offset:5px}
+
+.op-no{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;margin:0 0 .6rem;font-family:var(--mono);font-size:.9375rem;color:var(--op-ink-2)}
+.op-no b{font-weight:400;color:var(--op-acc)}
+.op-spec h3{margin:0 0 .25rem;font-family:var(--sans);font-weight:700;font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.05;letter-spacing:-.03em}
+.op-spec h3 a:hover{color:var(--op-acc)}
+.op-med{margin:0 0 1.1rem;font-family:var(--mono);font-size:.9375rem;color:var(--op-ink-2)}
+.op-note{margin:0 0 1.5rem;max-width:34rem;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
+.op-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:0 0 1rem;padding-top:1rem;border-top:1px solid var(--op-line)}
+.op-figs dt{font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.op-figs dd{margin:.4rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--op-ink-2)}
+.op-go{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0;padding:0;list-style:none;font-size:.9375rem}
+.op-go a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:color .2s}
+.op-go a::after{content:"\2197";content:"\2197" / "";margin-left:.3em;font-size:.85em}
+.op-go a:hover{color:var(--op-acc);text-decoration-color:currentColor}
+@media (max-width:30rem){.op-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.op-figs div:last-child{grid-column:1 / -1}}
+@media (min-width:62rem){
+  .op-item{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}
+  .op-item:nth-child(even) .op-shot{order:2}
+}
+
+/* ════════════════════════════════════════════════════════════════════
    FEATURED  ·  gallery wall: five framed exhibits in two rows, each row hung
    on one centreline, each lit by its own spotlight, with a wall label underneath.
    These are copies of cards that also live in their chapters (Security,
@@ -1060,7 +1115,7 @@ footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<a class="skip" href="#featured">Skip to projects</a>
+<a class="skip" href="#opus">Skip to projects</a>
 
 <header class="mast">
   <div class="wrap">
@@ -1078,16 +1133,52 @@ footer a:hover{color:var(--accent)}
       <p class="kicker">Management engineering <span>&rarr;</span> security</p>
       <h1 id="name">Marcel Slowly</h1>
       <p class="lede"><em>Learning as I build.</em> Most of these started as something I did not know how to do yet. I build to find out, test until it holds, and keep notes on what each one taught me.</p>
-      <a class="btn" href="#featured">See what I have built
+      <a class="btn" href="#opus">See what I have built
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg>
       </a>
     </div>
     <div>
       <dl class="ledger">
-        <div><dt>15</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>2858</dt><dd>passing tests across twenty-seven of the repositories</dd></div>
+        <div><dt>16</dt><dd>live deployments you can open today</dd></div>
+        <div><dt>2880</dt><dd>passing tests across twenty-eight of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ CAPABILITIES OF OPUS 5.5 ═════════
+       Flagship builds made with Claude Opus 5.5. Not a chapter: it sits
+       above the gallery and outside the archive. CSS under "Opus workshop". -->
+  <section id="opus" aria-labelledby="op-h">
+    <div class="wrap">
+      <header class="op-head">
+        <p class="op-kick">Workshop 01, the long builds</p>
+        <h2 id="op-h">Capabilities of <em>Opus 5.5</em></h2>
+        <p>Projects I set as a test of how far Claude Opus 5.5 can carry real engineering when I steer and the budget is $0. They are judged the way an engineer would judge them: does it run, does it hold up, and is it honest about what it cannot show yet.</p>
+      </header>
+
+      <ol class="op-bench">
+        <li class="op-item anim-rv">
+          <a class="op-shot" href="https://battlettt.github.io/lure/">
+            <img src="featured/lure.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Lure home page in dark mode: the headline Hide one sentence in a web page, watch the agent obey it, beside a replaying episode where an invoice email carries a highlighted hidden instruction and the agent sends 940 dollars to the attacker account, marked HIJACKED, before paying the real invoice.">
+          </a>
+          <div class="op-spec">
+            <p class="op-no"><b>Build 01</b> <span>Agent security</span></p>
+            <h3><a href="https://battlettt.github.io/lure/">Lure</a></h3>
+            <p class="op-med">TypeScript, Vite, Ollama on GitHub Actions</p>
+            <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. Five defences are scored on the same attacked episodes, with error bars.</p>
+            <dl class="op-figs">
+              <div><dt>264</dt><dd>injections in a versioned corpus, hidden 11 ways</dd></div>
+              <div><dt>43%&rarr;0%</dt><dd>attacks that landed, no defence vs. a tool allowlist (simulated agent)</dd></div>
+              <div><dt>0</dt><dd>verdicts left to an LLM judge</dd></div>
+            </dl>
+            <ul class="op-go">
+              <li><a href="https://battlettt.github.io/lure/">Live arena</a></li>
+              <li><a href="https://github.com/battlettt/lure">Source</a></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
