@@ -1207,7 +1207,7 @@ footer a:hover{color:var(--accent)}
             <p class="op-note">A Raft key-value store and a second protocol, Viewstamped Replication, under one deterministic simulator that owns the network, disks and clocks, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, then proves whether every read, write and transaction stayed correct with a linearizability checker, an Elle-style checker for strict serializability and a bounded model checker for both protocols, including Raft membership changes by joint consensus, and checks that the cluster makes progress again once the faults end, timing how fast it comes back. Any failure shrinks to the few faults that caused it, replays byte for byte from a share link, and is told as a short story. Its own sweep caught a real bug in its VR once in 20,000 runs; the model checker now finds it every time.</p>
             <dl class="op-figs">
               <div><dt>0 in 200,000</dt><dd>violations in seeded runs of the correct build across ten fault profiles, including joint consensus and liveness after faults end</dd></div>
-              <div><dt>17 of 17</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
+              <div><dt>18 of 18</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
               <div><dt>20 steps</dt><dd>shortest trace to the VR bug random search hit once in 20,000 runs, found by exhaustive search</dd></div>
             </dl>
             <ul class="op-go">
