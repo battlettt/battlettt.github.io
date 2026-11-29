@@ -1186,11 +1186,11 @@ footer a:hover{color:var(--accent)}
             <p class="op-no"><b>Build 02</b> <span>Distributed systems</span></p>
             <h3><a href="https://battlettt.github.io/faultline/">Faultline</a></h3>
             <p class="op-med">Rust, WebAssembly, GitHub Actions</p>
-            <p class="op-note">A Raft key-value store, a deterministic simulator that owns the network, disks and clocks, and a linearizability checker, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, proves whether every read and write stayed correct, and shrinks any failure to the few faults that caused it. The same seed replays byte for byte.</p>
+            <p class="op-note">A Raft key-value store and a second protocol, Viewstamped Replication, under one deterministic simulator that owns the network, disks and clocks, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, then proves whether every read, write and transaction stayed correct with a linearizability checker, an Elle-style isolation checker and a bounded model checker. Any failure shrinks to the few faults that caused it, replays byte for byte from a share link, and is told as a short story. Its own sweep caught a real bug in its VR, now a regression test.</p>
             <dl class="op-figs">
-              <div><dt>0 in 60,000</dt><dd>violations in seeded runs of the correct build</dd></div>
-              <div><dt>8 of 8</dt><dd>planted Raft bugs caught, each pinned to a failing seed</dd></div>
-              <div><dt>45&rarr;4</dt><dd>faults left after shrinking a stale-read failure (median)</dd></div>
+              <div><dt>0 in 100,000</dt><dd>violations in seeded runs of the correct build, Raft, VR and transactions</dd></div>
+              <div><dt>11 of 11</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
+              <div><dt>42 steps</dt><dd>shortest trace to the Raft paper's Figure 8 bug, which random search hit once in 20,000 runs</dd></div>
             </dl>
             <ul class="op-go">
               <li><a href="https://battlettt.github.io/faultline/">Live lab</a></li>
