@@ -1186,11 +1186,11 @@ footer a:hover{color:var(--accent)}
             <p class="op-no"><b>Build 02</b> <span>Distributed systems</span></p>
             <h3><a href="https://battlettt.github.io/faultline/">Faultline</a></h3>
             <p class="op-med">Rust, WebAssembly, GitHub Actions</p>
-            <p class="op-note">A Raft key-value store and a second protocol, Viewstamped Replication, under one deterministic simulator that owns the network, disks and clocks, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, then proves whether every read, write and transaction stayed correct with a linearizability checker, an Elle-style isolation checker and a bounded model checker. Any failure shrinks to the few faults that caused it, replays byte for byte from a share link, and is told as a short story. Its own sweep caught a real bug in its VR, now a regression test.</p>
+            <p class="op-note">A Raft key-value store and a second protocol, Viewstamped Replication, under one deterministic simulator that owns the network, disks and clocks, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, then proves whether every read, write and transaction stayed correct with a linearizability checker, an Elle-style checker for strict serializability and a bounded model checker for both protocols. Any failure shrinks to the few faults that caused it, replays byte for byte from a share link, and is told as a short story. Its own sweep caught a real bug in its VR once in 20,000 runs; the model checker now finds it every time.</p>
             <dl class="op-figs">
-              <div><dt>0 in 100,000</dt><dd>violations in seeded runs of the correct build, Raft, VR and transactions</dd></div>
-              <div><dt>11 of 11</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
-              <div><dt>42 steps</dt><dd>shortest trace to the Raft paper's Figure 8 bug, which random search hit once in 20,000 runs</dd></div>
+              <div><dt>0 in 120,000</dt><dd>violations in seeded runs of the correct build across six fault profiles, including PreVote</dd></div>
+              <div><dt>14 of 14</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
+              <div><dt>20 steps</dt><dd>shortest trace to the VR bug random search hit once in 20,000 runs, found by exhaustive search</dd></div>
             </dl>
             <ul class="op-go">
               <li><a href="https://battlettt.github.io/faultline/">Live lab</a></li>
