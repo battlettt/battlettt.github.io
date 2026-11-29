@@ -1014,6 +1014,24 @@ footer a:hover{color:var(--accent)}
 #hardware .ai-card .go a{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:4px}
 #hardware .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
 @media (max-width:40rem){#hardware .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
+/* built boards stack; each lists its parts as silkscreen reference designators (U1, H1...) */
+#hardware .hw-built{display:grid;gap:clamp(2.5rem,5vw,3.5rem)}
+#hardware .hw-bom-h{margin:1.5rem 0 .5rem;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;letter-spacing:.02em;color:var(--gold)}
+#hardware .hw-bom{margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));column-gap:2rem}
+#hardware .hw-bom div{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.75rem;padding:.55rem 0;border-bottom:1px dotted rgba(244,246,239,.28)}
+#hardware .hw-bom dt{align-self:start;padding:.05rem 0;border:1px solid rgba(244,246,239,.55);border-radius:2px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--silk)}
+#hardware .hw-bom dd{margin:0;font-size:.9375rem;line-height:1.45;color:var(--dim)}
+#hardware .hw-bom dd b{display:block;font-weight:600;color:var(--fg)}
+/* planned builds are unpopulated footprints: dashed outline, marked DNP (do not populate) */
+#hardware .hw-next{margin-top:clamp(3.5rem,7vw,5rem)}
+#hardware .hw-next h3{margin:0 0 .4rem;font-family:var(--sans);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;letter-spacing:-.03em;color:var(--fg)}
+#hardware .hw-next>p{margin:0 0 1.75rem;max-width:60ch;color:var(--dim)}
+#hardware .hw-dnp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1rem}
+#hardware .hw-dnp li{position:relative;padding:1rem 1rem 1.1rem;border:1.5px dashed rgba(244,246,239,.5);border-radius:3px;background:#0d3324}
+#hardware .hw-dnp .dnp{position:absolute;top:.85rem;right:.8rem;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.1em;color:var(--gold)}
+#hardware .hw-dnp h4{margin:0 2.75rem .2rem 0;font-family:var(--sans);font-size:1.0625rem;font-weight:600;color:var(--fg)}
+#hardware .hw-dnp .what{margin:0 0 .65rem;font-size:.875rem;line-height:1.45;color:var(--dim)}
+#hardware .hw-dnp .uses{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.5;color:#f3dc98}
 </style>
 <style id="anim-system">
 /* ════════════════════════════════════════════════════════════════════
@@ -1140,7 +1158,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <dl class="ledger">
         <div><dt>17</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>3076</dt><dd>passing tests across twenty-nine of the repositories</dd></div>
+        <div><dt>3105</dt><dd>passing tests across thirty of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1332,7 +1350,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <details id="work" class="archive">
-  <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, music, money tools and more.</span></span>
+  <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, hardware, money tools and more.</span></span>
     <span class="archive__btn" aria-hidden="true"><span class="archive__show">Open the workshop</span><span class="archive__hide">Close the workshop</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span></span></summary>
   <nav class="chapters" aria-label="Project chapters">
     <div class="wrap">
@@ -1348,7 +1366,7 @@ footer a:hover{color:var(--accent)}
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
-      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>1</small></a>
+      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>2</small></a>
     </div>
   </nav>
 
@@ -2490,16 +2508,58 @@ footer a:hover{color:var(--accent)}
     </div>
   </section>
 
-  <!-- ═════════ HARDWARE ═════════ -->
+  <!-- ═════════ HARDWARE ═════════
+       Built boards first, each with its parts as reference designators and
+       what each part does. Planned builds below as DNP footprints. -->
   <section class="ch anim-ch" id="hardware" aria-labelledby="hw-h">
     <div class="wrap">
       <div class="ai-open rv">
-        <p class="fig">Fig. 1 <b>&bull;</b> one board, simulated</p>
-        <h2 id="hw-h">Firmware, before <span>the hardware.</span></h2>
-        <p class="thesis">A plant monitor whose firmware runs on an ESP32 and, unchanged, on a laptop against simulated sensors, a simulated plant and Wi-Fi outages. Every claim is tested before a single part is bought.</p>
+        <p class="fig">Fig. 1 <b>&bull;</b> parts and wires</p>
+        <h2 id="hw-h">Software that needs <span>a soldering iron.</span></h2>
+        <p class="thesis">Each of these only means something once it is wired to a sensor. The code runs first on a laptop against simulated parts, so the logic is tested before anything is bought, and every board lists what each part actually does.</p>
+      </div>
+
+      <div class="hw-built">
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">33 / python sensor fusion</span>
+          <h3><a href="https://github.com/battlettt/aurora-picket">Aurora Picket</a></h3>
+          <p class="meta">Arctic under-ice sensor node &middot; simulated end to end, parts list ready</p>
+          <p class="desc">
+            A node frozen into sea ice that listens for ships under it and checks what it hears
+            against what ships report over AIS. Its fusion layer, TrustFuse, scores each sensor's
+            health live, refuses to label sounds it has never heard, and reports <em>BLIND</em>
+            instead of all clear when the hydrophone ices over. It flags dark ships, fake AIS
+            tracks, spoofed positions and GNSS jamming or spoofing, and each report fits in one
+            340-byte Iridium satellite message. Built around the gap DND's Canadian Arctic Suite
+            of Sensors project describes. The results come from a simulator anchored to published
+            Arctic noise measurements; nothing has been in the water yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>10 / 10</b><span>simulated dark ships found with 0 false alarms (naive fusion: 40)</span></li>
+            <li><b>5 / 5</b><span>each of GNSS jamming, GNSS spoofing and spoofed AIS caught</span></li>
+            <li><b>100%</b><span>of hydrophone faults reported as blind, not as an empty sea</span></li>
+          </ul>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>H1</dt><dd><b>Hydrophone (Aquarian H2a)</b>Hears propellers, ice and whales under the water</dd></div>
+            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the sound classifier, the fusion engine and the power manager on the node</dd></div>
+            <div><dt>U2</dt><dd><b>24-bit USB audio interface</b>Powers the hydrophone and digitises it with enough headroom for a ship passing close</dd></div>
+            <div><dt>U3</dt><dd><b>RTL-SDR at 162 MHz</b>Receives AIS, the positions ships broadcast, to compare against what is heard</dd></div>
+            <div><dt>U4</dt><dd><b>u-blox NEO-M9N GNSS</b>Gives time and position, and its RF data shows when GPS is jammed or spoofed</dd></div>
+            <div><dt>LS1</dt><dd><b>Piezo disc and amplifier</b>Plays a test tone into the water; when the tone vanishes, the hydrophone is iced</dd></div>
+            <div><dt>BT1</dt><dd><b>LiFePO4, heater and temperature probes</b>Keep the battery warm enough to work and never charge it below 0 &deg;C</dd></div>
+            <div><dt>U5</dt><dd><b>RockBLOCK Iridium modem (optional)</b>Sends alerts by satellite where there is no cell signal</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>Raspberry Pi</li><li>Signal processing</li><li>AIS</li><li>GNSS integrity</li><li>Iridium</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/aurora-picket">Source</a></li>
+            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">33 / c embedded</span>
+          <span class="idx">34 / c embedded</span>
           <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
           <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
           <p class="desc">
@@ -2517,6 +2577,14 @@ footer a:hover{color:var(--accent)}
             <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
             <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
           </ul>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
+            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Measures soil moisture; powered for only 100 ms per reading to save the battery</dd></div>
+            <div><dt>U2</dt><dd><b>BH1750 light sensor</b>Light drives how fast a pot dries, so it feeds the forecast</dd></div>
+            <div><dt>U3</dt><dd><b>SHT31 air sensor</b>Temperature and humidity tell hot-and-sunny drying apart from a fault</dd></div>
+            <div><dt>BT1</dt><dd><b>2000 mAh LiPo</b>Runs the node off-grid; the cited power budget puts it near a year per charge</dd></div>
+          </dl>
           <ul class="tags"><li>C</li><li>ESP-IDF</li><li>MQTT over TLS</li><li>Go</li><li>TimescaleDB</li></ul>
           <ul class="go">
             <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
@@ -2524,6 +2592,27 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
           </ul>
         </article>
+      </div>
+
+      <div class="hw-next rv">
+        <h3>Unpopulated footprints</h3>
+        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does.</p>
+        <ul class="hw-dnp">
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>City Watch</h4><p class="what">Passive drone detection mesh for cities</p><p class="uses">Remote ID receiver, SDR and microphone array on rooftop nodes hear a drone three ways, then fuse the evidence</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Maple Trace</h4><p class="what">Proves defence parts were made in Canada</p><p class="uses">A secure-element chip on each part signs where it was made; a handheld reader checks the chain</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Northern Medic</h4><p class="what">Casualty vitals and cold-chain monitoring</p><p class="uses">A vitals patch (heart rate, SpO2, skin temperature) and fridge probes report over a mesh to a triage screen</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>SpaceWatch</h4><p class="what">Backyard satellite tracking that flags manoeuvres</p><p class="uses">Telescope, astronomy camera and a GPS-timed shutter measure where satellites really are</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>BeaconHunter</h4><p class="what">Finds distress beacons for search and rescue</p><p class="uses">A drone-mounted antenna array and SDR take bearings on 406 MHz beacons, receive only</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>JamWatch</h4><p class="what">Maps GNSS jamming across Canada</p><p class="uses">ADS-B receivers read aircraft navigation quality; ground GNSS nodes confirm where signals are jammed</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>ColdCell</h4><p class="what">Self-heating battery for Arctic drones</p><p class="uses">Heater, cell temperature probes and a fuel-gauge chip keep the pack warm and predict its health</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>IceShield</h4><p class="what">Sea-ice hazard navigation for ships</p><p class="uses">A ship camera and marine radar are fused with satellite radar images of the ice ahead</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Permafrost Sentinel</h4><p class="what">Thaw monitoring for northern runways</p><p class="uses">Tilt sensors and buried temperature strings show the ground moving before the pavement cracks</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Lentus Eye</h4><p class="what">Wildfire and flood early warning</p><p class="uses">Solar nodes with smoke, thermal and water-level sensors report over LoRa</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Ottawa Protocol</h4><p class="what">Humanitarian demining rover, detection only</p><p class="uses">Metal detector, magnetometer and thermal camera on a rover, fused by ML; tested on inert targets only</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>EMSEC Auditor</h4><p class="what">Finds data leaking from your own rooms as radio</p><p class="uses">An SDR and near-field probes scan screens and cables for unintended emissions</p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p></li>
+        </ul>
       </div>
     </div>
   </section>
