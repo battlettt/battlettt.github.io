@@ -1015,6 +1015,14 @@ footer a:hover{color:var(--accent)}
 #hardware .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
 @media (max-width:40rem){#hardware .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 /* built boards stack; each lists its parts as silkscreen reference designators (U1, H1...) */
+/* the build book link: a gold pad with a silkscreen caption */
+#hardware .hw-book{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:-.75rem 0 2.25rem;max-width:60ch}
+#hardware .hw-book a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border:1.5px solid var(--gold);border-radius:3px;font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--gold);background:rgba(11,42,30,.6);transition:background .2s var(--ease),color .2s var(--ease)}
+#hardware .hw-book a::after{content:"\2197";font-size:.85em}
+#hardware .hw-book a:hover{background:var(--gold);color:#0f3b2a}
+#hardware .hw-book span{color:var(--dim);font-size:.875rem;flex:1 1 16rem}
+#hardware .hw-inline{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:3px}
+#hardware .hw-inline:hover{color:var(--fg)}
 #hardware .hw-built{display:grid;gap:clamp(2.5rem,5vw,3.5rem)}
 /* six boards: two per row on wide screens, each card's parts list drops to one column */
 @media (min-width:72rem){#hardware .hw-built{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.75rem,3vw,2.5rem)}#hardware .hw-built .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
@@ -2519,6 +2527,7 @@ footer a:hover{color:var(--accent)}
         <p class="fig">Fig. 1 <b>&bull;</b> parts and wires</p>
         <h2 id="hw-h">Software that needs <span>a soldering iron.</span></h2>
         <p class="thesis">Each of these only means something once it is wired to a sensor. The code runs first on a laptop against simulated parts, so the logic is tested before anything is bought, and every board lists what each part actually does.</p>
+        <p class="hw-book"><a href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">Open the build book</a><span>Step-by-step assembly for every board here, built and planned, picture first like a model kit manual.</span></p>
       </div>
 
       <div class="hw-built">
@@ -2793,7 +2802,7 @@ footer a:hover{color:var(--accent)}
 
       <div class="hw-next rv">
         <h3>Unpopulated footprints</h3>
-        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does.</p>
+        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does, and each has a draft manual in the <a class="hw-inline" href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">build book</a>.</p>
         <ul class="hw-dnp">
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>City Watch</h4><p class="what">Passive drone detection mesh for cities</p><p class="uses">Remote ID receiver, SDR and microphone array on rooftop nodes hear a drone three ways, then fuse the evidence</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p></li>
