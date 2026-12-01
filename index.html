@@ -1168,7 +1168,7 @@ footer a:hover{color:var(--accent)}
     <div>
       <dl class="ledger">
         <div><dt>17</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>3391</dt><dd>passing tests across forty of the repositories</dd></div>
+        <div><dt>3421</dt><dd>passing tests across forty-one of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1376,7 +1376,7 @@ footer a:hover{color:var(--accent)}
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
-      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>12</small></a>
+      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>13</small></a>
     </div>
   </nav>
 
@@ -2933,6 +2933,41 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
         </article>
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">45 / python ground monitoring</span>
+          <h3><a href="https://github.com/battlettt/permafrost-sentinel">Permafrost Sentinel</a></h3>
+          <p class="meta">Thaw and ground-movement watch for northern runways &middot; real ECCC weather, simulated ground, parts list ready</p>
+          <p class="desc">
+            A solar node at the edge of a runway reads five temperature probes buried down to 2 m and
+            an inclinometer on a post, sends one 29-byte LoRa packet an hour, and sleeps in between.
+            The server works out how deep the ground has thawed between the probes, forecasts the
+            season's deepest thaw with the <em>Stefan equation</em>, catches frost heave and thaw
+            settlement in the tilt after correcting for temperature, and drops probes that have
+            disconnected, stuck or drifted. The air temperatures are 22 years of real Inuvik and
+            Iqaluit records; the ground under them is a heat-conduction simulator, nothing has been
+            buried yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>3.2 cm vs 23.1 cm</b><span>daily thaw-depth error, against reading the deepest warm probe</span></li>
+            <li><b>110 / 110</b><span>simulated heave and settlement events caught, median 4 days, 0 false alarms (0.5 degree threshold: 75)</span></li>
+            <li><b>13.3 cm vs 68.8 cm</b><span>error forecasting the season's deepest thaw from 15 July</span></li>
+          </ul>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32-S3 PowerFeather V2</b>Wakes once an hour, reads everything, sends, then cuts power to the sensors and sleeps</dd></div>
+            <div><dt>U2</dt><dd><b>RFM95W LoRa radio, 915 MHz</b>Sends the 29-byte reading to a gateway; buried in the canister because it is only rated to -20 C</dd></div>
+            <div><dt>U3</dt><dd><b>Murata SCA3300 inclinometer</b>Sits on the post and measures tilt to a few thousandths of a degree as the ground heaves or settles</dd></div>
+            <div><dt>T1&ndash;T5</dt><dd><b>DS18B20 probes at 0.25 to 2.0 m</b>Give the temperature profile that locates the thaw front</dd></div>
+            <div><dt>BT1</dt><dd><b>LiFePO4 cell with a 103AT thermistor</b>Runs about 480 mAh a year; the charger refuses to charge it below 0 C</dd></div>
+            <div><dt>PV1</dt><dd><b>6 V solar panel</b>Tops the cell up in summers when the canister thaws</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>ESP32-S3</li><li>LoRa</li><li>Heat transfer</li><li>CUSUM</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/permafrost-sentinel">Source</a></li>
+            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
       </div>
 
       <div class="hw-next rv">
@@ -2945,7 +2980,6 @@ footer a:hover{color:var(--accent)}
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>BeaconHunter</h4><p class="what">Finds distress beacons for search and rescue</p><p class="uses">A drone-mounted antenna array and SDR take bearings on 406 MHz beacons, receive only</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>ColdCell</h4><p class="what">Self-heating battery for Arctic drones</p><p class="uses">Heater, cell temperature probes and a fuel-gauge chip keep the pack warm and predict its health</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>IceShield</h4><p class="what">Sea-ice hazard navigation for ships</p><p class="uses">A ship camera and marine radar are fused with satellite radar images of the ice ahead</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Permafrost Sentinel</h4><p class="what">Thaw monitoring for northern runways</p><p class="uses">Tilt sensors and buried temperature strings show the ground moving before the pavement cracks</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>Ottawa Protocol</h4><p class="what">Humanitarian demining rover, detection only</p><p class="uses">Metal detector, magnetometer and thermal camera on a rover, fused by ML; tested on inert targets only</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>EMSEC Auditor</h4><p class="what">Finds data leaking from your own rooms as radio</p><p class="uses">An SDR and near-field probes scan screens and cables for unintended emissions</p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p></li>
