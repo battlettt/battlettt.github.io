@@ -74,6 +74,8 @@ ul{list-style:none;margin:0;padding:0}
 .mast__name{font-family:var(--serif);font-size:1.125rem;font-weight:600}
 .mast nav{display:flex;gap:1.5rem;font-size:.875rem;color:var(--ink-2)}
 .mast nav a:hover{color:var(--accent)}
+.mast__name,.mast nav a{white-space:nowrap}
+@media (max-width:420px){.mast nav{gap:.875rem;font-size:.8125rem}.mast__name{font-size:1rem}}
 .hero{display:grid;gap:clamp(2.5rem,6vw,5rem);align-items:end;padding-block:clamp(3rem,8vw,6rem) clamp(3rem,7vw,5rem)}
 @media (min-width:60rem){.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .kicker{margin:0 0 1.75rem;font-size:.875rem;font-weight:500;color:var(--ink-2)}
@@ -1151,6 +1153,7 @@ footer a:hover{color:var(--accent)}
     <nav aria-label="Primary">
       <a href="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">Deep dive</a>
       <a href="https://github.com/battlettt">GitHub</a>
+      <a href="https://huggingface.co/Battlettt">Hugging Face</a>
     </nav>
   </div>
 </header>
@@ -2994,7 +2997,7 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <p>Every number on this page is benchmarked or unit-tested in the repository it belongs to.
        Where a result is simulated, the repository says so.</p>
-    <p><a href="https://github.com/battlettt">@battlettt on GitHub</a></p>
+    <p><a href="https://github.com/battlettt">@battlettt on GitHub</a> · <a href="https://huggingface.co/Battlettt">Battlettt on Hugging Face</a></p>
   </div>
 </footer>
 
