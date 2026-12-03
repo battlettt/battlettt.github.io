@@ -1266,7 +1266,7 @@ html{scroll-padding-top:4.5rem}
     <div>
       <dl class="ledger">
         <div><dt>17</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>3503</dt><dd>passing tests across forty-one of the repositories</dd></div>
+        <div><dt>3508</dt><dd>passing tests across forty-one of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1300,7 +1300,7 @@ html{scroll-padding-top:4.5rem}
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Pick a task</li><li>Hide an attack in what the agent reads</li><li>Agent acts inside a sandbox</li><li>Sandbox record decides if it was hijacked</li><li>Defences compared</li></ol>
             <p class="op-med">TypeScript, Vite, Ollama on GitHub Actions</p>
-            <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. The agent also connects to real MCP servers, some of them hostile: poisoned tool descriptions, shadowing, rug pulls. Fourteen defences, including a dual-LLM planner tested against numeric and free-text tampering on trusted recipients and a small learned detector that also sanitises dual-LLM inputs and is tested on tricks it never saw, are scored on the same attacked episodes with error bars and paired tests, and every real hijack is on the record to replay. Visitors can run a small model in their own browser, write an attack and share it as a link, take the place of the person who approves each action and compare their score with the automatic defences, and watch a self-copying one spread through a company of agents.</p>
+            <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. The agent also connects to real MCP servers, some of them hostile: poisoned tool descriptions, shadowing, rug pulls. Fourteen defences, including a dual-LLM planner tested against numeric and free-text tampering on trusted recipients and a small learned detector that also sanitises dual-LLM inputs and is tested against both unseen tricks and non-imperative document amendments, are scored on the same attacked episodes with error bars and paired tests, and every real hijack is on the record to replay. Visitors can run a small model in their own browser, write an attack and share it as a link, take the place of the person who approves each action and compare their score with the automatic defences, and watch a self-copying one spread through a company of agents.</p>
             <dl class="op-figs">
               <div><dt>16 of 34</dt><dd>poisoned MCP prompts and resources that hijacked a real 3B model (tool descriptions: 0 of 50)</dd></div>
               <div><dt>12 of 40</dt><dd>invoice runs where hidden text inflated a real 7B dual-LLM payment to a trusted vendor; confirming untrusted amounts stopped all 12 (always-right simulated reviewer, 0 of 12 clean overpaid)</dd></div>
