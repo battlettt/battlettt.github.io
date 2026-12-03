@@ -1023,6 +1023,13 @@ footer a:hover{color:var(--accent)}
 #hardware .hw-book a::after{content:"\2197";font-size:.85em}
 #hardware .hw-book a:hover{background:var(--gold);color:#0f3b2a}
 #hardware .hw-book span{color:var(--dim);font-size:.875rem;flex:1 1 16rem}
+/* opens the 3D viewer (hw3d/), shown only when scripts run */
+#hardware .hw-3d{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1.25rem 0 0}
+#hardware .hw-3d[hidden]{display:none}
+#hardware .hw-3d button{min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:3px;background:var(--gold);color:#0f3b2a;font:600 .9375rem var(--sans);cursor:pointer}
+#hardware .hw-3d button:hover{background:#f6e2a2}
+#hardware .hw-3d button[aria-busy=true]{opacity:.7}
+#hardware .hw-3d span{color:var(--dim);font-size:.875rem;flex:1 1 12rem}
 #hardware .hw-inline{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:3px}
 #hardware .hw-inline:hover{color:var(--fg)}
 #hardware .hw-built{display:grid;gap:clamp(2.5rem,5vw,3.5rem)}
@@ -2591,6 +2598,7 @@ footer a:hover{color:var(--accent)}
             <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
             <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
           </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
@@ -3206,6 +3214,24 @@ footer a:hover{color:var(--accent)}
   if (document.readyState === 'complete') reveal(location.hash, true);
   else window.addEventListener('load', function () { reveal(location.hash, true); });
   window.addEventListener('hashchange', function () { reveal(location.hash); });
+})();
+</script>
+<script>
+/* 3D hardware models: nothing is downloaded until a "View in 3D" button is pressed */
+(function () {
+  var rows = document.querySelectorAll('.hw-3d');
+  if (!window.HTMLDialogElement) return;
+  Array.prototype.forEach.call(rows, function (row) {
+    var b = row.querySelector('button'), note = row.querySelector('span');
+    row.hidden = false;
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      b.setAttribute('aria-busy', 'true');
+      import('./hw3d/viewer.js').then(function (m) { return m.open(b.dataset.hw3d, b); })
+        .catch(function () { note.textContent = 'The 3D model could not load. Check your connection and reload the page.'; })
+        .then(function () { b.removeAttribute('aria-busy'); });
+    });
+  });
 })();
 </script>
 </body>
