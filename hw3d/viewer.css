@@ -25,6 +25,13 @@
 .hw3d-info h3{margin:0 0 .5rem;font-size:1.0625rem;font-weight:600;display:flex;gap:.6rem;align-items:baseline;color:var(--fg)}
 .hw3d-info p{margin:0 0 .65rem;font-size:.9375rem;line-height:1.5;color:var(--fg)}
 .hw3d-info .hw3d-empty{color:var(--dim);margin:0}
+.hw3d-sim{margin-top:1.1rem}
+.hw3d-sim h3{margin:0;font-size:.9375rem;font-weight:600}
+.hw3d-sim .hw3d-row{margin-top:.6rem}
+.hw3d-sim button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+.hw3d-say{margin:.75rem 0 0;font-size:.9375rem;line-height:1.5}
+.hw3d-say:empty{display:none}
+.hw3d-say b{color:#7fe0a0;font-weight:600}.hw3d-say[data-level="1"] b{color:#f2c14e}.hw3d-say[data-level="2"] b{color:#ff9d85}
 .hw3d-link b{color:var(--gold);font-weight:500}
 .hw3d-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
 .hw3d h3 span,.hw3d li span{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--gold);font-weight:400}

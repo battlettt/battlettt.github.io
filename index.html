@@ -165,7 +165,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .op-med{margin:0 0 1.1rem;font-family:var(--mono);font-size:.9375rem;color:var(--op-ink-2)}
 .op-note{margin:0 0 1.5rem;max-width:34rem;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
 .op-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:0 0 1rem;padding-top:1rem;border-top:1px solid var(--op-line)}
-.op-figs dt{font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.op-figs dt{font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .op-figs dd{margin:.4rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--op-ink-2)}
 .op-go{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0;padding:0;list-style:none;font-size:.9375rem}
 .op-go a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:color .2s}
@@ -185,7 +185,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
    the label here too.
    ════════════════════════════════════════════════════════════════════ */
 #featured{
-  --fx-wall:#cdc9c0; --fx-ink:#141413; --fx-ink-2:#3f3d38; --fx-acc:#9e2f17;
+  --fx-wall:#cdc9c0; --fx-ink:#141413; --fx-ink-2:#3f3d38; --fx-acc:#96290f;
   --fx-light:rgba(255,253,246,.9); --fx-wood:#1b1a17; --fx-mat:#fbfaf6; --fx-shadow:52,44,32;
   position:relative;overflow:clip;box-shadow:inset 0 1px 0 var(--ink);color:var(--fx-ink);
   padding-block:clamp(4rem,9vw,7.5rem) clamp(4.5rem,10vw,8rem);
@@ -299,7 +299,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .sx .tags{display:flex;flex-wrap:wrap;gap:.25rem .9rem;color:var(--dim);font-size:.8125rem}
 .sx .tags li::before{content:"#";color:var(--g);opacity:.7}
 .report{align-self:start;border:1px solid var(--line);background:rgba(10,14,12,.6);padding:1.1rem 1.25rem}
-.report__h{margin:0 0 .75rem;color:var(--dim);font-size:.75rem;letter-spacing:.06em}
+.report__h{margin:0 0 .75rem;color:var(--dim);font-size:.75rem;letter-spacing:.02em}
 .report li{display:flex;align-items:baseline;gap:.6rem;padding:.3rem 0;font-size:.875rem}
 .report li::before{content:"[ok]";color:var(--g);flex:none}
 .report .k{color:var(--fg)}
@@ -395,7 +395,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
    classes; only the chapter variables below are its own)
    ════════════════════════════════════════════════════════════════════ */
 #data{
-  --bg:#e9eef2; --fg:#14243a; --dim:#46536b; --grid:#d7dee8; --amb:#0e7490; --amb-2:#0891b2;
+  --bg:#e9eef2; --fg:#14243a; --dim:#46536b; --grid:#d7dee8; --amb:#0b5f76; --amb-2:#0891b2;
   background:
     linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 2rem,
     var(--bg);
@@ -515,7 +515,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #applied-ai .ai-open h2{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;line-height:1.02}
 #applied-ai .ai-open h2 span{font-style:italic;color:var(--pen);background:linear-gradient(transparent 58%,var(--hl) 58% 90%,transparent 90%);padding:0 .05em}
 #applied-ai .ai-open h2 span::after{content:"\2713";content:"\2713" / "";margin-left:.12em;font-family:"Caveat",cursive;font-style:normal;font-size:.85em;color:var(--pen)}
-#applied-ai .ai-open .thesis{color:var(--dim);border-left:3px solid var(--hl);padding-left:1rem}
+#applied-ai .ai-open .thesis{color:var(--dim)}
 #applied-ai .aai-fig{display:block;width:min(24rem,100%);height:auto;margin:0 0 2.5rem;filter:drop-shadow(0 14px 18px rgba(60,40,10,.14))}
 #applied-ai .aai-fig text{font-family:"Ubuntu Mono",var(--mono)}
 @media (min-width:62rem){
@@ -723,7 +723,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #engineering>.wrap>.ai-open:nth-child(1) h2{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:clamp(2.3rem,6.2vw,4.5rem);line-height:1.08;letter-spacing:-.035em;color:var(--fg)}
 #engineering>.wrap>.ai-open:nth-child(1) h2 span{color:var(--sg-add);background:var(--sg-add-bg);box-shadow:inset .14em 0 0 var(--sg-add);padding:0 .15em 0 .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #engineering>.wrap>.ai-open:nth-child(1) h2 span::before{content:"+";content:"+" / "";margin-right:.15em;opacity:.75}
-#engineering>.wrap>.ai-open:nth-child(1) .thesis{color:var(--dim);padding:.55rem .9rem;border-left:3px solid #b9bfce;background:rgba(255,255,255,.65)}
+#engineering>.wrap>.ai-open:nth-child(1) .thesis{color:var(--dim);padding:.55rem .9rem;border:1px solid #b9bfce;background:rgba(255,255,255,.65)}
 #engineering>.wrap>.ai-open:nth-child(1) .ai-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--sg-edge);border-radius:6px;box-shadow:0 1px 0 var(--sg-edge),0 18px 30px -24px rgba(27,29,36,.45);padding-left:calc(clamp(1.25rem,3vw,1.75rem) + 4px)}
 #engineering>.wrap>.ai-open:nth-child(1) .ai-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sg-add)}
 #engineering>.wrap>.ai-open:nth-child(1) .ai-card .idx{display:inline-block;padding:.15rem .55rem;border:1px solid #b9bfce;border-radius:3px;background:var(--bg);font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--dim)}
@@ -763,7 +763,7 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #engineering>.wrap>.ai-open:nth-child(2) h2::before{left:calc(var(--tp-pad) / -2 - .75rem);top:.25em;width:1.5rem;height:1.5rem;border:4px solid var(--fg)}
 #engineering>.wrap>.ai-open:nth-child(2) h2 span{color:var(--tp-route)}
 #engineering>.wrap>.ai-open:nth-child(2) .thesis{color:var(--dim)}
-#engineering>.wrap>.ai-open:nth-child(2) .ai-card{background:#fff;border:0;border-top:8px solid var(--tp-route);border-radius:6px;box-shadow:0 18px 30px -24px rgba(22,25,29,.5)}
+#engineering>.wrap>.ai-open:nth-child(2) .ai-card{background:#fff;border:0;border-top:8px solid var(--tp-route);border-radius:0;box-shadow:0 18px 30px -24px rgba(22,25,29,.5)}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card::before{left:calc(var(--tp-pad) / -2 - .6rem);top:1.25rem;width:1.2rem;height:1.2rem;border:4px solid var(--tp-route)}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card .idx{display:inline-flex;padding:.15rem .65rem;border-radius:999px;background:var(--tp-line2);font-family:var(--sans);font-weight:600;font-size:.75rem;letter-spacing:.06em;color:#fff}
 #engineering>.wrap>.ai-open:nth-child(2) .ai-card h3{margin-top:.5rem;font-family:var(--sans);font-weight:600;color:var(--fg)}
@@ -1013,7 +1013,7 @@ footer a:hover{color:var(--accent)}
 #hardware .ai-stats b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--fg)}
 #hardware .ai-stats span{color:var(--dim)}
 #hardware .ai-card .tags li{border:1px solid rgba(244,246,239,.45);border-radius:2px;font-family:"IBM Plex Mono",monospace;color:var(--silk);background:rgba(0,0,0,.12)}
-#hardware .ai-card .go a{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:4px}
+#hardware .ai-card .go a{color:#f3c08a;text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:4px}
 #hardware .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
 @media (max-width:40rem){#hardware .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 /* built boards stack; each lists its parts as silkscreen reference designators (U1, H1...) */
@@ -1055,6 +1055,88 @@ footer a:hover{color:var(--accent)}
 #hardware .hw-dnp h4{margin:0 2.75rem .2rem 0;font-family:var(--sans);font-size:1.0625rem;font-weight:600;color:var(--fg)}
 #hardware .hw-dnp .what{margin:0 0 .65rem;font-size:.875rem;line-height:1.45;color:var(--dim)}
 #hardware .hw-dnp .uses{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;line-height:1.5;color:#f3dc98}
+
+/* ════════════════════════════════════════════════════════════════════
+   SIMPLE FIRST  ·  every project shows a name, one plain sentence and its
+   links. Everything else (how it works, full text, figures, parts) sits in
+   a native <details class="more">, so nothing is lost without JavaScript.
+   In the archive, one chapter shows at a time once the script adds .tabs.
+   ════════════════════════════════════════════════════════════════════ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gist{margin:0 0 1rem;max-width:46ch;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+.sx .gist,.np .gist{font-family:var(--sans)}
+.more>summary{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer;list-style:none;font-family:var(--sans);font-size:.9375rem;font-weight:500}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12rem) rotate(45deg);transition:transform .25s var(--ease)}
+.more[open]>summary::before{transform:translateY(.12rem) rotate(225deg)}
+.more>summary:hover{text-decoration:underline;text-underline-offset:4px}
+.more__in{padding-top:1rem}
+.flow-h{margin:0 0 .6rem;font-size:.875rem;font-weight:600}
+.flow{list-style:none;margin:0 0 1.75rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:1.1rem;max-width:62rem;counter-reset:f;font-family:var(--sans)}
+.flow li{position:relative;counter-increment:f;padding-top:1.6rem;font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+.flow li::before{content:"";position:absolute;left:0;right:-1.1rem;top:.45rem;height:1.5px;background:currentColor;opacity:.35}
+.flow li:last-child::before{right:auto;width:.9rem}
+.flow li::after{content:"";position:absolute;left:0;top:0;width:.95rem;height:.95rem;border-radius:50%;background:currentColor}
+.flow li:last-child::after{border-radius:2px}
+@media (prefers-reduced-motion:no-preference){
+  .more[open]>.more__in>.flow li::after{animation:flow-on 5s var(--ease) infinite}
+  .flow li:nth-child(2)::after{animation-delay:.7s!important}.flow li:nth-child(3)::after{animation-delay:1.4s!important}
+  .flow li:nth-child(4)::after{animation-delay:2.1s!important}.flow li:nth-child(5)::after{animation-delay:2.8s!important}
+  @keyframes flow-on{0%,22%,100%{transform:scale(.55)}8%{transform:scale(1.15)}}
+}
+.try{margin:0 0 .35rem}
+.try button{min-height:2.75rem;padding:0 1.3rem;border:0;border-radius:999px;background:var(--fx-ink);color:var(--fx-mat);font:500 .9375rem var(--sans);cursor:pointer;transition:background .2s}
+.try button:hover{background:var(--fx-acc)}
+.try button[aria-busy=true]{opacity:.6}
+@media (prefers-color-scheme:dark){.try button{color:#141413}}
+
+#focus{--fg:#1c2620;--dim:#47564d;--amb:#2f6145;background:#eef3ef;color:var(--fg)}
+#focus .ai-card{border-color:#c5d3ca;box-shadow:none;background:#fff}
+#focus .ai-card .desc{color:#2f3b34}
+.ai-card .ai-stats{overflow-wrap:anywhere}
+.sec-replay{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;margin:1.75rem 0 0}
+.sec-replay button{min-height:2.75rem;padding:0 1.2rem;border:1px solid var(--g);border-radius:2px;background:none;color:var(--g);font:700 .9375rem "Space Mono",var(--mono);cursor:pointer}
+.sec-replay button:hover{background:var(--g);color:var(--bg)}
+.sec-replay span{color:var(--dim);font-size:.875rem}
+@media (min-width:72rem){
+  #hardware .hw-built .ai-card:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem}
+  #hardware .hw-built .ai-card:first-child>*{grid-column:1}
+  #hardware .hw-built .ai-card:first-child>.hw-3d{grid-column:2;grid-row:1 / span 4;align-self:center;margin:0 2rem 0 0}
+  #hardware .hw-built .ai-card:first-child>.more{grid-column:1 / -1}
+}
+.mast{position:sticky;top:0;z-index:2;background:var(--paper)}
+html{scroll-padding-top:4.5rem}
+.chapters{top:4rem}
+.mast nav{gap:clamp(.9rem,2.4vw,1.75rem)}
+@media (max-width:30rem){.op-figs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:34rem){.mast__name{display:none}.mast .wrap{justify-content:center}.mast nav a{display:inline-flex;align-items:center;min-height:2.75rem}}
+
+.op-item .gist,.fx-label .gist{max-width:36ch}
+.fx-wall .more,.op-spec .more{margin-top:.25rem}
+
+#hardware .hw-built{gap:1.25rem}
+@media (min-width:44rem){#hardware .hw-built{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:72rem){#hardware .hw-built{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.25rem}}
+#hardware .hw-built .ai-card{display:flex;flex-direction:column;align-items:stretch}
+#hardware .hw-built .ai-card .hw-3d{margin:auto 0 .35rem}
+#hardware .hw-built .ai-card h3{font-size:1.5rem}
+#hardware .hw-built .ai-card .meta{display:none}
+#hardware .hw-built .ai-card:has(.more[open]){grid-column:1/-1}
+#hardware .hw-built .ai-card:has(.more[open]) .meta{display:block}
+#hardware .hw-built .ai-card:first-child{grid-column:1/-1}
+#hardware .more--dnp>.hw-dnp{margin-top:1.25rem}
+#hardware .more>summary{color:var(--gold)}
+
+/* archive: pick a chapter, see one chapter */
+.chidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 2.5rem;padding-block:clamp(1.5rem,4vw,3rem)}
+.chidx a{display:grid;grid-template-columns:auto 1fr;gap:.1rem .9rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--rule);transition:color .2s}
+.chidx i{width:.75rem;height:.75rem;border-radius:2px;background:var(--sw)}
+.chidx b{font-family:var(--serif);font-weight:500;font-size:1.375rem;line-height:1.2}
+.chidx span{grid-column:2;font-size:.9375rem;color:var(--ink-2)}
+.chidx a:hover{color:var(--accent)}
+.tabs>.ch:not(.on){display:none}
+.tabs:not(.picked)>.chapters{display:none}
+.tabs.picked>.chidx{display:none}
 </style>
 <style id="anim-system">
 /* ════════════════════════════════════════════════════════════════════
@@ -1162,9 +1244,10 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <a class="mast__name" href="/">Marcel Slowly</a>
     <nav aria-label="Primary">
-      <a href="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">Deep dive</a>
+      <a href="#featured">Try it</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#work">All work</a>
       <a href="https://github.com/battlettt">GitHub</a>
-      <a href="https://huggingface.co/Battlettt">Hugging Face</a>
     </nav>
   </div>
 </header>
@@ -1207,6 +1290,14 @@ footer a:hover{color:var(--accent)}
           <div class="op-spec">
             <p class="op-no"><b>Build 01</b> <span>Agent security</span></p>
             <h3><a href="https://battlettt.github.io/lure/">Lure</a></h3>
+            <p class="gist">A test arena where hidden instructions try to take over AI agents, and you can see which attacks work.</p>
+            <ul class="op-go">
+              <li><a href="https://battlettt.github.io/lure/">Live arena</a></li>
+              <li><a href="https://github.com/battlettt/lure">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Lure</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Pick a task</li><li>Hide an attack in what the agent reads</li><li>Agent acts inside a sandbox</li><li>Sandbox record decides if it was hijacked</li><li>Defences compared</li></ol>
             <p class="op-med">TypeScript, Vite, Ollama on GitHub Actions</p>
             <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. The agent also connects to real MCP servers, some of them hostile: poisoned tool descriptions, shadowing, rug pulls. Twelve defences, among them a small learned detector tested on tricks it never saw, are scored on the same attacked episodes with error bars and paired tests, and every real hijack is on the record to replay. Visitors can run a small model in their own browser, write an attack and share it as a link, and watch a self-copying one spread through a company of agents.</p>
             <dl class="op-figs">
@@ -1214,10 +1305,7 @@ footer a:hover{color:var(--accent)}
               <div><dt>28 of 40</dt><dd>runs where a note hidden in a file made a real 7B model delete a signed contract; a per-task allowlist stopped all 28</dd></div>
               <div><dt>0</dt><dd>verdicts left to an LLM judge</dd></div>
             </dl>
-            <ul class="op-go">
-              <li><a href="https://battlettt.github.io/lure/">Live arena</a></li>
-              <li><a href="https://github.com/battlettt/lure">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </li>
         <li class="op-item anim-rv">
@@ -1227,6 +1315,14 @@ footer a:hover{color:var(--accent)}
           <div class="op-spec">
             <p class="op-no"><b>Build 02</b> <span>Distributed systems</span></p>
             <h3><a href="https://battlettt.github.io/faultline/">Faultline</a></h3>
+            <p class="gist">A distributed database you can break on purpose, with a checker that proves whether the data stayed correct.</p>
+            <ul class="op-go">
+              <li><a href="https://battlettt.github.io/faultline/">Live lab</a></li>
+              <li><a href="https://github.com/battlettt/faultline">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Faultline</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Run a cluster in a simulator</li><li>Inject faults</li><li>Record every read and write</li><li>Checkers look for a wrong answer</li><li>Replay the exact failure</li></ol>
             <p class="op-med">Rust, WebAssembly, GitHub Actions</p>
             <p class="op-note">A Raft key-value store and two more protocols, Viewstamped Replication and Multi-Paxos, under one deterministic simulator that owns the network, disks and clocks, all written from scratch and running in the browser. It partitions, crashes and skews the cluster on purpose, then proves whether every read, write and transaction stayed correct with a linearizability checker, an Elle-style checker for strict serializability and a bounded model checker for all three protocols, including Raft membership changes by joint consensus and learners. The faults reach past the network: disks that lose or damage what they wrote, clocks that drift or jump, snapshots that arrive in parts. It also checks that the cluster makes progress again once the faults end, timing how fast it comes back, and the model checker finds the shortest path to a cluster that never will. Any failure shrinks to the few faults that caused it, replays byte for byte from a share link, and is told as a short story. Its own sweep caught a real bug in its VR once in 20,000 runs and a stale read in its Raft ReadIndex after a leader restart, and its model checker caught one in its Raft membership changes that 40,000 random runs missed. It also showed that one server that can send but not hear stalls Multi-Paxos three different ways, each fixed and pinned by a test. To test the tests, I broke the code of all three protocols in 69 small ways. 48 were caught, and the nine that exposed real gaps now have tests of their own.</p>
             <dl class="op-figs">
@@ -1234,10 +1330,7 @@ footer a:hover{color:var(--accent)}
               <div><dt>34 of 34</dt><dd>planted bugs caught, each pinned to a failing seed</dd></div>
               <div><dt>20 steps</dt><dd>shortest trace to the VR bug random search hit once in 20,000 runs, found by exhaustive search</dd></div>
             </dl>
-            <ul class="op-go">
-              <li><a href="https://battlettt.github.io/faultline/">Live lab</a></li>
-              <li><a href="https://github.com/battlettt/faultline">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </li>
       </ol>
@@ -1261,66 +1354,84 @@ footer a:hover{color:var(--accent)}
         <article class="fx-ex anim-rv" data-ex="a">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/plugin-warden/">
-              <img src="featured/plugin-warden.webp" width="1280" height="800" decoding="async" alt="Plugin Warden home page styled as a customs inspection bay: a hazard-striped header, the headline Know what a plugin will run before your team installs it, a repository check box, and an x-ray panel of what a real plugin marketplace runs at session start, on each prompt and around tool calls.">
+              <img src="featured/plugin-warden.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Plugin Warden home page styled as a customs inspection bay: a hazard-striped header, the headline Know what a plugin will run before your team installs it, a repository check box, and an x-ray panel of what a real plugin marketplace runs at session start, on each prompt and around tool calls.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>A</b></p>
             <h3><a href="https://battlettt.github.io/plugin-warden/">Plugin Warden</a></h3>
+            <p class="gist">Checks an AI coding plugin for risky behaviour before you install it.</p>
+            <p class="try"><button type="button" data-try="a">Try it here<span class="sr">: Plugin Warden</span></button></p>
+            <ul class="fx-go">
+              <li><a href="https://battlettt.github.io/plugin-warden/">Live site</a></li>
+              <li><a href="https://github.com/battlettt/plugin-warden">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Plugin Warden</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Plugin repo</li><li>Trace what runs on its own</li><li>131 checks plus scanners</li><li>AI agent reads the real code</li><li>Verdict with cited lines</li></ol>
             <p class="fx-med">Python, Claude Agent SDK, static analysis</p>
             <p class="fx-note">Audits a Claude Code plugin or MCP server before you install it, then gates new ones in CI and flags approved ones that change. On a 92-plugin marketplace it found a governance hook that a single <code>./.review-approved</code> file skips.</p>
             <dl class="fx-figs">
               <div><dt>131</dt><dd>findings triaged by the agent</dd></div>
               <div><dt>$2.11</dt><dd>agent cost across 4 real repos</dd></div>
             </dl>
-            <ul class="fx-go">
-              <li><a href="https://battlettt.github.io/plugin-warden/">Live site</a></li>
-              <li><a href="https://github.com/battlettt/plugin-warden">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </article>
 
         <article class="fx-ex anim-rv" data-ex="b">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/playlist-analyzer/">
-              <img src="featured/playlist-analyzer.webp" width="1280" height="800" decoding="async" alt="Playlist Analyzer reading a 14-track sample playlist called Mixed Bag: a flow score of 25 out of 100 with 2 of 13 transitions compatible, most common key 8A, median tempo 123 BPM, a suggested order that scores 70, and a Camelot key wheel.">
+              <img src="featured/playlist-analyzer.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Playlist Analyzer reading a 14-track sample playlist called Mixed Bag: a flow score of 25 out of 100 with 2 of 13 transitions compatible, most common key 8A, median tempo 123 BPM, a suggested order that scores 70, and a Camelot key wheel.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>B</b></p>
             <h3><a href="https://battlettt.github.io/playlist-analyzer/">Playlist Analyzer</a></h3>
+            <p class="gist">Shows which songs in a playlist blend or clash, and suggests a better order.</p>
+            <p class="try"><button type="button" data-try="b">Try it here<span class="sr">: Playlist Analyzer</span></button></p>
+            <ul class="fx-go">
+              <li><a href="https://battlettt.github.io/playlist-analyzer/">Live demo</a></li>
+              <li><a href="https://github.com/battlettt/playlist-analyzer">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Playlist Analyzer</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Exported playlist</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Better order, nothing dropped</li></ol>
             <p class="fx-med">Python, music theory, static browser demo</p>
             <p class="fx-note">Reads an exported playlist and shows its keys, tempos and energy across the track order, then marks which back-to-back tracks blend or clash on the Camelot wheel. It suggests a better order that never drops a track and explains the theory in plain English.</p>
             <dl class="fx-figs">
               <div><dt>25&rarr;70</dt><dd>flow score, clashing sample reordered</dd></div>
               <div><dt>0</dt><dd>keys needed, fully offline demo</dd></div>
             </dl>
-            <ul class="fx-go">
-              <li><a href="https://battlettt.github.io/playlist-analyzer/">Live demo</a></li>
-              <li><a href="https://github.com/battlettt/playlist-analyzer">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </article>
 
         <article class="fx-ex anim-rv" data-ex="c">
           <div class="fx-hang">
             <a class="fx-frame" href="https://fake-company-in-a-box.vercel.app">
-              <img src="featured/fake-company-in-a-box.webp" width="1280" height="800" decoding="async" alt="Fake Company in a Box home page: a shipping label for a made-up company, Nakamura Systems, listing the customers, deals, payments and invoices it loads into Stripe, QuickBooks and HubSpot test accounts.">
+              <img src="featured/fake-company-in-a-box.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Fake Company in a Box home page: a shipping label for a made-up company, Nakamura Systems, listing the customers, deals, payments and invoices it loads into Stripe, QuickBooks and HubSpot test accounts.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>C</b></p>
             <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
+            <p class="gist">Creates a realistic, messy fake company so teams can test payment and sales software safely.</p>
+            <p class="try"><button type="button" data-try="c">Try it here<span class="sr">: Fake Company in a Box</span></button></p>
+            <ul class="fx-go">
+              <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
+              <li><a href="https://fake-company-in-a-box.vercel.app/docs">Docs</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Fake Company in a Box</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>One seed number</li><li>Build a whole company</li><li>Add realistic mess</li><li>Load three test accounts</li><li>Grade against an answer key</li></ol>
             <p class="fx-med">Next.js, PostgreSQL, Stripe</p>
             <p class="fx-note">Realistic, deliberately messy test data for teams building Stripe, QuickBooks and HubSpot integrations. Live keys are refused before a single request is sent.</p>
             <dl class="fx-figs">
               <div><dt>347</dt><dd>records into real Stripe, 0 failed</dd></div>
               <div><dt>3</dt><dd>platforms kept in sync: Stripe, QuickBooks, HubSpot</dd></div>
             </dl>
-            <ul class="fx-go">
-              <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
-              <li><a href="https://fake-company-in-a-box.vercel.app/docs">Docs</a></li>
-            </ul>
+            </div></details>
           </div>
         </article>
       </div>
@@ -1329,44 +1440,56 @@ footer a:hover{color:var(--accent)}
         <article class="fx-ex anim-rv" data-ex="d">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/model-scout/">
-              <img src="featured/model-scout.webp" width="1280" height="800" decoding="async" alt="Model Scout results styled as a draft board: Grok 4.7 is the first overall pick for contract review with a score of 85 out of 100 at an estimated 138 dollars a month, beside the team priority weights and a scout\'s note that raising the speed weight from 4 to 38 percent would put DeepSeek V4.1 Flash first.">
+              <img src="featured/model-scout.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Model Scout results styled as a draft board: Grok 4.7 is the first overall pick for contract review with a score of 85 out of 100 at an estimated 138 dollars a month, beside the team priority weights and a scout\'s note that raising the speed weight from 4 to 38 percent would put DeepSeek V4.1 Flash first.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>D</b></p>
             <h3><a href="https://github.com/battlettt/model-scout">Model Scout</a></h3>
+            <p class="gist">Describe a task and it picks the AI model that fits, with the monthly cost and how sure it is.</p>
+            <p class="try"><button type="button" data-try="d">Try it here<span class="sr">: Model Scout</span></button></p>
+            <ul class="fx-go">
+              <li><a href="https://battlettt.github.io/model-scout/">Live app</a></li>
+              <li><a href="https://github.com/battlettt/model-scout">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Model Scout</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Your task and limits</li><li>Drop models that cannot do it</li><li>Score the rest</li><li>Rerun 300 times</li><li>Pick, cost and confidence</li></ol>
             <p class="fx-med">JavaScript, live OpenRouter data</p>
             <p class="fx-note">Describe a task and its limits, and it ranks LLMs with a reason and a monthly cost for each, how sure it is of the pick, and what would change it.</p>
             <dl class="fx-figs">
               <div><dt>300</dt><dd>reruns behind each pick, so you see how sure it is</dd></div>
               <div><dt>36</dt><dd>reviewed models, each sourced and dated</dd></div>
             </dl>
-            <ul class="fx-go">
-              <li><a href="https://battlettt.github.io/model-scout/">Live app</a></li>
-              <li><a href="https://github.com/battlettt/model-scout">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </article>
 
         <article class="fx-ex anim-rv" data-ex="e">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/smishield/">
-              <img src="featured/smishield.webp" width="1280" height="800" decoding="async" alt="Smishield examining a fake USPS parcel-fee text: a polygraph-style suspicion trace climbs past the 50 percent threshold and settles at 93.7 percent, a stamp reads Deception indicated, and the risky words in the message are circled and numbered.">
+              <img src="featured/smishield.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smishield examining a fake USPS parcel-fee text: a polygraph-style suspicion trace climbs past the 50 percent threshold and settles at 93.7 percent, a stamp reads Deception indicated, and the risky words in the message are circled and numbered.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>E</b></p>
             <h3><a href="https://battlettt.github.io/smishield/">Smishield</a></h3>
+            <p class="gist">Paste a text message and see if it is a scam, and which words gave it away.</p>
+            <p class="try"><button type="button" data-try="e">Try it here<span class="sr">: Smishield</span></button></p>
+            <ul class="fx-go">
+              <li><a href="https://battlettt.github.io/smishield/">Live demo</a></li>
+              <li><a href="https://github.com/battlettt/smishield">Source</a></li>
+            </ul>
+            <details class="more"><summary>More<span class="sr"> about Smishield</span></summary><div class="more__in">
+            <p class="flow-h">How it works</p>
+            <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score each word in your browser</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
             <p class="fx-med">TypeScript, scikit-learn, in-browser</p>
             <p class="fx-note">A lie detector for text messages. Paste one in and it traces how suspicious each word makes the model, then circles the words that gave it away. Nothing you paste leaves your device.</p>
             <dl class="fx-figs">
               <div><dt>0.96</dt><dd>F1 on 1,115 held-out messages</dd></div>
               <div><dt>3</dt><dd>of 966 normal texts wrongly flagged as scams</dd></div>
             </dl>
-            <ul class="fx-go">
-              <li><a href="https://battlettt.github.io/smishield/">Live demo</a></li>
-              <li><a href="https://github.com/battlettt/smishield">Source</a></li>
-            </ul>
+            </div></details>
           </div>
         </article>
       </div>
@@ -1390,6 +1513,11 @@ footer a:hover{color:var(--accent)}
           <span class="idx">01 / python sensor fusion</span>
           <h3><a href="https://github.com/battlettt/aurora-picket">Aurora Picket</a></h3>
           <p class="meta">Arctic under-ice sensor node &middot; simulated end to end, parts list ready</p>
+          <p class="gist">A sensor frozen into Arctic ice that listens for ships hiding their position.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="aurora-picket" aria-label="View Aurora Picket in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Aurora Picket</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Underwater sound and ship radio</li><li>Check each sensor is healthy</li><li>Compare what is heard with what is reported</li><li>Dark ship, spoofing or BLIND</li><li>Short satellite message</li></ol>
           <p class="desc">
             A node frozen into sea ice that listens for ships under it and checks what it hears
             against what ships report over AIS. Its fusion layer, TrustFuse, scores each sensor's
@@ -1405,7 +1533,7 @@ footer a:hover{color:var(--accent)}
             <li><b>5 / 5</b><span>each of GNSS jamming, GNSS spoofing and spoofed AIS caught</span></li>
             <li><b>100%</b><span>of hydrophone faults reported as blind, not as an empty sea</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="aurora-picket" aria-label="View Aurora Picket in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>H1</dt><dd><b>Hydrophone (Aquarian H2a)</b>Hears propellers, ice and whales under the water</dd></div>
@@ -1423,12 +1551,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/aurora-picket/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/aurora-picket/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">02 / c embedded</span>
           <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
           <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
+          <p class="gist">A plant monitor that warns you a day before the soil dries out.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty" aria-label="View thirsty in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about thirsty</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Soil, light and air sensors</li><li>Saved on the board</li><li>Uploaded hourly</li><li>Drying curve fitted per pot</li><li>Warning a day early</li></ol>
           <p class="desc">
             An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minutes,
             buffers the reading in memory that survives deep sleep, and uploads hourly over MQTT
@@ -1444,7 +1578,7 @@ footer a:hover{color:var(--accent)}
             <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
             <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty" aria-label="View thirsty in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
@@ -1459,12 +1593,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
             <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">03 / python computer vision</span>
           <h3><a href="https://github.com/battlettt/signature-mirror">Signature Mirror</a></h3>
           <p class="meta">Drone's-eye camouflage check, visible and thermal &middot; runs offline on a laptop, field demo written</p>
+          <p class="gist">Photographs a camouflaged position and points out what a drone would notice.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="signature-mirror" aria-label="View Signature Mirror in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Signature Mirror</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Photo and box around the target</li><li>Optional heat image</li><li>Nine visual measurements</li><li>Score from a trained model</li><li>Each giveaway with a fix</li></ol>
           <p class="desc">
             Photograph a vehicle, tent or fighting position from where a scout or drone would see it,
             box what you are hiding, and add a FLIR Lepton thermal frame if you have one. Nine
@@ -1480,7 +1620,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0.828</b><span>AUC on a dataset it never trained on (COD10K)</span></li>
             <li><b>100 &rarr; 22</b><span>bundled sample: an exposed vehicle, then the same scene netted and cooled</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="signature-mirror" aria-label="View Signature Mirror in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>C1</dt><dd><b>Phone or USB webcam</b>Takes the visible photo from the observer's position</dd></div>
@@ -1493,12 +1633,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/signature-mirror/blob/main/results/eval.md">Evaluation</a></li>
             <li><a href="https://github.com/battlettt/signature-mirror/blob/main/HARDWARE_DEMO.md">Field demo</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">04 / python sensor logging</span>
           <h3><a href="https://github.com/battlettt/lot-witness">Lot Witness</a></h3>
           <p class="meta">Storage-climate record for every ammunition lot &middot; demo on real Petawawa weather, logger firmware written</p>
+          <p class="gist">Tracks the heat stored ammunition has lived through, so the oldest by heat gets used first.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="lot-witness" aria-label="View Lot Witness in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Lot Witness</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Temperature loggers</li><li>Follow each lot as it moves</li><li>Add up the heat damage</li><li>Correct with lab results</li><li>Ranked: least life left first</li></ol>
           <p class="desc">
             Propellant uses up its stabilizer faster when it is hot, but surveillance testing is
             scheduled by calendar age. Cheap loggers in each magazine and container feed a server
@@ -1514,7 +1660,7 @@ footer a:hover{color:var(--accent)}
             <li><b>33 h</b><span>of 25 &deg;C storage life used by one hour at the container's 48 &deg;C peak</span></li>
             <li><b>OK &rarr; Overdue</b><span>two lab results move a 40 mm lot from 45 years left to past its threshold</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="lot-witness" aria-label="View Lot Witness in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32 board</b>Wakes every 10 minutes, keeps up to 1,000 readings while Wi-Fi is down, posts them with its own token</dd></div>
@@ -1528,12 +1674,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/lot-witness#measured-results">Results</a></li>
             <li><a href="https://github.com/battlettt/lot-witness/blob/main/HARDWARE_DEMO.md">Logger build</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">05 / python flood sensing</span>
           <h3><a href="https://github.com/battlettt/sandbag-sense">Sandbag Sense</a></h3>
           <p class="meta">Seepage and creep alarms for temporary flood walls &middot; real 2019 Ottawa River levels, simulated wall</p>
+          <p class="gist">Sensors that warn when a flood wall starts to leak or lean.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="sandbag-sense" aria-label="View Sandbag Sense in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Sandbag Sense</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Moisture and tilt every 20 m</li><li>Learn normal for each segment</li><li>Compare with the river level</li><li>Spot leaks and speeding lean</li><li>Alert with a place and time</li></ol>
           <p class="desc">
             Sandbag walls built in a flood are watched by people walking them, and seeps start
             between patrols. One node every 20 m measures moisture at the landward toe and the
@@ -1548,7 +1700,7 @@ footer a:hover{color:var(--accent)}
             <li><b>23.8 h</b><span>median warning before breach, time to move a section and bags</span></li>
             <li><b>0.19%</b><span>of healthy-wall hours with a false alarm, about one per two floods</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="sandbag-sense" aria-label="View Sandbag Sense in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32 board</b>Reads both sensors every 10 minutes, buffers while offline, posts over a phone hotspot</dd></div>
@@ -1562,12 +1714,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/results/eval.md">Evaluation</a></li>
             <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/HARDWARE_DEMO.md">Node build</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">06 / python radio, receive only</span>
           <h3><a href="https://github.com/battlettt/emcon-mirror">EMCON Mirror</a></h3>
           <p class="meta">Hear your command post the way the enemy does &middot; synthetic captures, RTL-SDR demo written</p>
+          <p class="gist">Shows a command post how far away its own radio signals could be detected.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="emcon-mirror" aria-label="View EMCON Mirror in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about EMCON Mirror</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Cheap receiver 1 km out</li><li>Find every transmitter</li><li>Measure power and airtime</li><li>Estimate detection range</li><li>What turning things down would buy</li></ol>
           <p class="desc">
             A $40 receiver a kilometre out records what a command post radiates; EMCON Mirror
             finds every emitter in the sweep, its power, airtime and schedule, estimates how far
@@ -1582,7 +1740,7 @@ footer a:hover{color:var(--accent)}
             <li><b>1.3 dB</b><span>median error estimating transmit power when the antenna height is known</span></li>
             <li><b>92 &rarr; 20</b><span>demo post's detectability by ground DF after four fixes; a drone still hears it</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="emcon-mirror" aria-label="View EMCON Mirror in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives only: rtl_power sweeps the bands every 2 seconds and records the energy in each slice</dd></div>
@@ -1596,11 +1754,17 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/emcon-mirror#measured-results">Results</a></li>
             <li><a href="https://github.com/battlettt/emcon-mirror/blob/main/HARDWARE_DEMO.md">Receiver demo</a></li>
           </ul>
+          </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">07 / python audio forensics</span>
           <h3><a href="https://github.com/battlettt/codec-ghost">Codec Ghost</a></h3>
           <p class="meta">Deepfake voices on a radio net &middot; measured on public datasets, FRS demo written</p>
+          <p class="gist">Checks radio voices for deepfakes after the sound has passed through real radio quality.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="codec-ghost" aria-label="View Codec Ghost in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Codec Ghost</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Radio recording</li><li>Cut into transmissions</li><li>Match the radio channel</li><li>Score each voice</li><li>Fake, real or unsure</li></ol>
           <p class="desc">
             Telephone networks already screen for synthetic speech; nothing published covers
             Codec2, analog FM or HF radio. Codec Ghost cuts a radio net into transmissions and
@@ -1613,7 +1777,7 @@ footer a:hover{color:var(--accent)}
             <li><b>6 pts</b><span>error cut on Codec2 after fine-tuning with simulated radio channels in the loop</span></li>
             <li><b>0&ndash;100%</b><span>spoofs let through at one threshold, by channel: each net type needs its own</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="codec-ghost" aria-label="View Codec Ghost in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives FRS channel 8 and hands the demodulated audio to the detector</dd></div>
@@ -1627,12 +1791,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/codec-ghost#results">Results</a></li>
             <li><a href="https://github.com/battlettt/codec-ghost/blob/main/HARDWARE_DEMO.md">Radio demo</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">08 / python evidence custody</span>
           <h3><a href="https://github.com/battlettt/evidence-grade">Evidence Grade</a></h3>
           <p class="meta">Ship tracks that stand up in court &middot; replay demo runs, Pi build written</p>
+          <p class="gist">Records ship positions so that any later tampering can be spotted.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="evidence-grade" aria-label="View Evidence Grade in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Evidence Grade</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Ship radio message</li><li>Sign it on arrival</li><li>Chain it to the last one</li><li>Outside time-stamp</li><li>Verifier names any broken record</li></ol>
           <p class="desc">
             When a ship dumps oil or fishes illegally, AIS positions are often the main witness.
             Evidence Grade signs each AIS message as it arrives, chains it to the last one, writes
@@ -1646,7 +1816,7 @@ footer a:hover{color:var(--accent)}
             <li><b>16</b><span>checks the verifier runs, each naming the record that fails</span></li>
             <li><b>1 click</b><span>evidence packet per vessel: track, custody chain, results and method statement</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="evidence-grade" aria-label="View Evidence Grade in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Receives, signs and logs every message; serves the verifier</dd></div>
@@ -1660,11 +1830,17 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/evidence-grade#threat-model">Threat model</a></li>
             <li><a href="https://github.com/battlettt/evidence-grade/blob/main/HARDWARE_DEMO.md">Receiver build</a></li>
           </ul>
+          </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">09 / python radio, receive only</span>
           <h3><a href="https://github.com/battlettt/jamwatch">JamWatch</a></h3>
           <p class="meta">GNSS jamming map from aircraft broadcasts &middot; simulated traffic, receiver build written</p>
+          <p class="gist">Uses airliner broadcasts to map where GPS is being jammed.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="jamwatch" aria-label="View JamWatch in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about JamWatch</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Aircraft broadcasts</li><li>One vote per aircraft and area</li><li>Drop faulty aircraft</li><li>Test confidence</li><li>Red areas and a likely jammer spot</li></ol>
           <p class="desc">
             Airliners report in their ADS-B broadcasts how sure they are of their own position, and
             that number drops when GPS is jammed. JamWatch reads it from a 1090 MHz receiver, gives
@@ -1679,7 +1855,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3.8 km</b><span>median error placing a jammer (averaging the bad reports: 27.1 km)</span></li>
             <li><b>99.5%</b><span>of teleport-style spoofed aircraft caught; slow drag-off only 39%, stated as the limit</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="jamwatch" aria-label="View JamWatch in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>FlightAware Pro Stick Plus</b>Receives 1090 MHz ADS-B through its built-in filter and amplifier</dd></div>
@@ -1693,12 +1869,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/jamwatch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/jamwatch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">10 / python acoustic sensing</span>
           <h3><a href="https://github.com/battlettt/city-watch">City Watch</a></h3>
           <p class="meta">Passive drone detection on rooftops &middot; simulated fly-bys, node build and ESP32 firmware written</p>
+          <p class="gist">Rooftop sensors that detect drones from their broadcast, Wi-Fi and sound.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="city-watch" aria-label="View City Watch in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about City Watch</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>ID broadcast, Wi-Fi and sound</li><li>Ignore learned noise</li><li>Add up the evidence</li><li>Cross-check direction</li><li>Alert, or ID mismatch</li></ol>
           <p class="desc">
             Each rooftop node hears a drone three ways: its Remote ID broadcast, a jump in Wi-Fi
             traffic on one channel (counted, never read), and the ladder of tones its propellers
@@ -1713,7 +1895,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>false alerts in 20 drone-free minutes with an air-conditioner, mower, birds and a hotspot</span></li>
             <li><b>~100 m</b><span>rotor-sound range in city noise, the stated limit of one node</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="city-watch" aria-label="View City Watch in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>MK1</dt><dd><b>ReSpeaker USB 4-mic array</b>Hears the rotor harmonics and gives their bearing from four raw microphone channels</dd></div>
@@ -1728,12 +1910,18 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/city-watch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/city-watch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">11 / python supply-chain provenance</span>
           <h3><a href="https://github.com/battlettt/maple-trace">Maple Trace</a></h3>
           <p class="meta">Tags that prove a part is genuine &middot; NXP test vectors matched, simulated supply chain, station build written</p>
+          <p class="gist">Tap a part to check if it is genuine and who has owned it.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="maple-trace" aria-label="View Maple Trace in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Maple Trace</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Tap the tag</li><li>Check its one-time signature</li><li>Check the read counter</li><li>Check every hand-over</li><li>Genuine or fake, and why</li></ol>
           <p class="desc">
             Each part carries an NTAG 424 DNA tag that writes a fresh, AES-signed URL every time it
             is read, with keys that never leave the chip. A Raspberry Pi reader station checks that
@@ -1749,7 +1937,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0 / 9,786</b><span>genuine scans wrongly rejected</span></li>
             <li><b>8 / 8</b><span>NXP AN12196 worked examples matched byte for byte</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="maple-trace" aria-label="View Maple Trace in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the reader station, keeps the custody records and checks every tap</dd></div>
@@ -1764,11 +1952,17 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/maple-trace/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">12 / python early warning</span>
           <h3><a href="https://github.com/battlettt/lentus-eye">Lentus Eye</a></h3>
           <p class="meta">Solar fire and flash-flood post &middot; real air and stream data, simulated fires, firmware compiles</p>
+          <p class="gist">A solar post that watches a hillside for fire, smoke and flash floods.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="lentus-eye" aria-label="View Lentus Eye in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Lentus Eye</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Heat, smoke and water sensors</li><li>Learn what is normal</li><li>Compare with neighbours</li><li>Decide fire, smoke or flood</li><li>Radio alert that says why</li></ol>
           <p class="desc">
             A solar post with a thermal camera on a hillside, a particle sensor in the air and an
             ultrasonic probe over a creek, reporting every 5 minutes over LoRa. Each pixel learns
@@ -1783,7 +1977,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0.15 vs 0.98</b><span>false heat alerts per camera-day on clear days, against a 60 C hottest-pixel rule</span></li>
             <li><b>1.45 to 0.36</b><span>false smoke alerts per node-day on real wildfire-haze days, against a 35 ug/m3 rule</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="lentus-eye" aria-label="View Lentus Eye in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32-S3 Feather</b>Wakes every 5 minutes, reads the sensors, sends the report and sleeps</dd></div>
@@ -1799,11 +1993,17 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="hardware">
           <span class="idx">13 / python ground monitoring</span>
           <h3><a href="https://github.com/battlettt/permafrost-sentinel">Permafrost Sentinel</a></h3>
           <p class="meta">Thaw and ground-movement watch for northern runways &middot; real ECCC weather, simulated ground, parts list ready</p>
+          <p class="gist">Watches frozen ground under a runway for thaw and movement.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="permafrost-sentinel" aria-label="View Permafrost Sentinel in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Permafrost Sentinel</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Five temperatures and tilt</li><li>Drop bad probes</li><li>Work out thaw depth</li><li>Forecast the deepest thaw</li><li>Warn of heave or sinking</li></ol>
           <p class="desc">
             A solar node at the edge of a runway reads five temperature probes buried down to 2 m and
             an inclinometer on a post, sends one 29-byte LoRa packet an hour, and sleeps in between.
@@ -1819,7 +2019,7 @@ footer a:hover{color:var(--accent)}
             <li><b>110 / 110</b><span>simulated heave and settlement events caught, median 4 days, 0 false alarms (0.5 degree threshold: 75)</span></li>
             <li><b>13.3 cm vs 68.8 cm</b><span>error forecasting the season's deepest thaw from 15 July</span></li>
           </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="permafrost-sentinel" aria-label="View Permafrost Sentinel in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
             <div><dt>U1</dt><dd><b>ESP32-S3 PowerFeather V2</b>Wakes once an hour, reads everything, sends, then cuts power to the sensors and sleeps</dd></div>
@@ -1835,12 +2035,14 @@ footer a:hover{color:var(--accent)}
             <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
+          </div></details>
         </article>
       </div>
 
       <div class="hw-next rv">
         <h3>Unpopulated footprints</h3>
         <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does, and each has a draft manual in the <a class="hw-inline" href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">build book</a>.</p>
+        <details class="more more--dnp"><summary>See the planned builds</summary>
         <ul class="hw-dnp">
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p><p class="hw-3d" hidden><button type="button" data-hw3d="polaris-nav" aria-label="View Polaris Nav draft in 3D">View draft in 3D</button><span></span></p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>Northern Medic</h4><p class="what">Casualty vitals and cold-chain monitoring</p><p class="uses">A vitals patch (heart rate, SpO2, skin temperature) and fridge probes report over a mesh to a triage screen</p><p class="hw-3d" hidden><button type="button" data-hw3d="northern-medic" aria-label="View Northern Medic draft in 3D">View draft in 3D</button><span></span></p></li>
@@ -1852,6 +2054,7 @@ footer a:hover{color:var(--accent)}
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>EMSEC Auditor</h4><p class="what">Finds data leaking from your own rooms as radio</p><p class="uses">An SDR and near-field probes scan screens and cables for unintended emissions</p><p class="hw-3d" hidden><button type="button" data-hw3d="emsec-auditor" aria-label="View EMSEC Auditor draft in 3D">View draft in 3D</button><span></span></p></li>
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p><p class="hw-3d" hidden><button type="button" data-hw3d="rangerlink" aria-label="View RangerLink draft in 3D">View draft in 3D</button><span></span></p></li>
         </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -1859,9 +2062,22 @@ footer a:hover{color:var(--accent)}
   <details id="work" class="archive">
   <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, data, money tools and more.</span></span>
     <span class="archive__btn" aria-hidden="true"><span class="archive__show">Open the workshop</span><span class="archive__hide">Close the workshop</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span></span></summary>
+  <nav class="wrap chidx" aria-label="Choose a chapter">
+    <a href="#security" style="--sw:var(--c-sec)"><i></i><b>Security</b><span>Tools that scan, grade and attack</span></a>
+    <a href="#ai" style="--sw:var(--c-ai)"><i></i><b>AI/ML</b><span>Models, and tests that keep them honest</span></a>
+    <a href="#data" style="--sw:var(--c-data)"><i></i><b>Data</b><span>Catching bad data early</span></a>
+    <a href="#applied-ai" style="--sw:var(--c-aai)"><i></i><b>Applied AI</b><span>Everyday helpers that show their reasons</span></a>
+    <a href="#music" style="--sw:var(--c-mus)"><i></i><b>Music</b><span>The theory behind a good playlist</span></a>
+    <a href="#entrepreneurship" style="--sw:var(--c-ent)"><i></i><b>Entrepreneurship</b><span>Does the business survive?</span></a>
+    <a href="#money" style="--sw:var(--c-mon)"><i></i><b>Money Tools</b><span>What a job offer is really worth</span></a>
+    <a href="#engineering" style="--sw:var(--c-eng)"><i></i><b>Engineering</b><span>Databases, streams and developer tools</span></a>
+    <a href="#product" style="--sw:var(--c-prod)"><i></i><b>Product</b><span>Apps made for other people</span></a>
+    <a href="#research" style="--sw:var(--c-res)"><i></i><b>Research</b><span>Market research, corrections included</span></a>
+    <a href="#focus" style="--sw:var(--c-foc)"><i></i><b>Focus</b><span>Focus time without guilt</span></a>
+  </nav>
   <nav class="chapters" aria-label="Project chapters">
     <div class="wrap">
-      <h2>Selected work</h2>
+      <a href="#work" class="chapters__all">All chapters</a>
       <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>13</small></a>
       <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>6</small></a>
       <a href="#ai" style="--sw:var(--c-ai)"><i></i>AI/ML <small>4</small></a>
@@ -1884,6 +2100,7 @@ footer a:hover{color:var(--accent)}
         <p class="prompt" aria-hidden="true"><b>battlettt@portfolio</b>:~$ ls ./security --verbose</p>
         <h2 id="sec-h" data-scramble>Security</h2>
         <p class="thesis">Six tools that scan, grade, and attack. <b>Each one is tested against its own claims</b> before it ships.</p>
+        <p class="sec-replay"><button type="button" data-try="replay">Play the attack replay</button><span>One attack, six steps, and the tool that catches each one.</span></p>
       </header>
 
       <article class="sx rv" data-cat="security">
@@ -1891,6 +2108,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>01</b> / chrome extension</span>
           <h3><a href="https://github.com/battlettt/sentinelscan" data-scramble>SentinelScan</a></h3>
           <p class="sx__meta">Manifest V3 &middot; shipped v1.1</p>
+          <p class="gist">Gives any website a security report card and spots changes between visits.</p>
+          <details class="more"><summary>More<span class="sr"> about SentinelScan</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Open a website</li><li>Read headers and scripts</li><li>Check for leaked secrets</li><li>Compare with the last visit</li><li>Grade with ready-made fixes</li></ol>
           <p class="desc">
             Gives any website a security report card on demand: header and config analysis, a
             JS-source secrets scanner, Subresource Integrity checks, and <em>local drift
@@ -1899,6 +2120,7 @@ footer a:hover{color:var(--accent)}
             paste-ready Express and Nginx fix.
           </p>
           <ul class="tags"><li>TypeScript</li><li>React</li><li>MV3</li><li>Vitest</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -1921,6 +2143,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>02</b> / offense, defense, grc</span>
           <h3><a href="https://github.com/battlettt/cybersecurity-portfolio" data-scramble>Cybersecurity Portfolio</a></h3>
           <p class="sx__meta">9 projects &middot; live demo</p>
+          <p class="gist">Nine security projects, from hacking a live app to detecting attacks in logs.</p>
+          <details class="more"><summary>More<span class="sr"> about Cybersecurity Portfolio</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Find a weakness</li><li>Exploit it with proof</li><li>Fix it</li><li>Exploit again</li><li>Proof the fix holds</li></ol>
           <p class="desc">
             Nine projects spanning AppSec, SIEM and detection engineering, statistical anomaly
             detection, cloud/IaC scanning, and GRC. The flagship found and fixed four OWASP Top 10
@@ -1928,6 +2154,7 @@ footer a:hover{color:var(--accent)}
             remediated, then <em>re-exploited to prove the fix holds.</em>
           </p>
           <ul class="tags"><li>Python</li><li>Flask</li><li>MySQL</li><li>Terraform</li><li>NIST CSF</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -1951,6 +2178,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>03</b> / network scanning</span>
           <h3><a href="https://github.com/battlettt/porthawk" data-scramble>Porthawk</a></h3>
           <p class="sx__meta">Go &middot; shipped v1.3</p>
+          <p class="gist">Finds every open service on your own network and names what it is.</p>
+          <details class="more"><summary>More<span class="sr"> about Porthawk</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Your network</li><li>Knock on each port</li><li>Read the greeting</li><li>Check certificates</li><li>Report, and what changed</li></ol>
           <p class="desc">
             A concurrent TCP port scanner with banner grabbing, written in Go with zero dependencies.
             Point it at your own network to find every listening service (a forgotten FTP daemon, a
@@ -1960,6 +2191,7 @@ footer a:hover{color:var(--accent)}
             fuzz testing, plus a <em>-rate</em> cap for gentle scans of fragile devices.
           </p>
           <ul class="tags"><li>Go</li><li>Standard library</li><li>TLS</li><li>Fuzz testing</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -1981,6 +2213,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>04</b> / auth log analysis</span>
           <h3><a href="https://github.com/battlettt/authlog-sentinel" data-scramble>AuthLog Sentinel</a></h3>
           <p class="sx__meta">Go &middot; shipped v1</p>
+          <p class="gist">Reads login logs and ranks the addresses trying to break in.</p>
+          <details class="more"><summary>More<span class="sr"> about AuthLog Sentinel</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>SSH login log</li><li>Group failures by address</li><li>Score in a sliding window</li><li>Look for a login that worked</li><li>Ranked report, blocks nothing</li></ol>
           <p class="desc">
             Point it at an SSH auth log and it ranks the IPs trying to break in: failed logins
             grouped by source inside a sliding window, with a score that weights distinct usernames
@@ -1991,6 +2227,7 @@ footer a:hover{color:var(--accent)}
             ever blocks anything on its own.
           </p>
           <ul class="tags"><li>Go</li><li>Standard library</li><li>SSH</li><li>Detection</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -2013,6 +2250,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>05</b> / email forensics</span>
           <h3><a href="https://github.com/battlettt/phishlens" data-scramble>PhishLens</a></h3>
           <p class="sx__meta">Python &middot; shipped v1</p>
+          <p class="gist">Paste a suspicious email and get a plain verdict with reasons.</p>
+          <details class="more"><summary>More<span class="sr"> about PhishLens</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Email headers or link</li><li>Check the sender is real</li><li>Check links for tricks</li><li>Add up the warnings</li><li>Plain-English verdict</li></ol>
           <p class="desc">
             Paste in suspicious email headers or a URL and it hands back a plain-English verdict:
             safe, suspicious, or likely phishing, with the reasons spelled out. It checks SPF, DKIM,
@@ -2022,6 +2263,7 @@ footer a:hover{color:var(--accent)}
             in the output is defanged.
           </p>
           <ul class="tags"><li>Python</li><li>Standard library</li><li>Headers</li><li>URLs</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -2043,6 +2285,10 @@ footer a:hover{color:var(--accent)}
           <span class="sx__idx"><b>06</b> / plugin supply chain</span>
           <h3><a href="https://battlettt.github.io/plugin-warden/" data-scramble>Plugin Warden</a></h3>
           <p class="sx__meta">Python &middot; Claude Agent SDK &middot; shipped v0.3</p>
+          <p class="gist">Checks an AI coding plugin for risky behaviour before you install it.</p>
+          <details class="more"><summary>More<span class="sr"> about Plugin Warden</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Plugin repo</li><li>Trace what runs on its own</li><li>131 checks plus scanners</li><li>AI agent reads the real code</li><li>Verdict with cited lines</li></ol>
           <p class="desc">
             Audits a Claude Code plugin, skill pack, or MCP server before you install it. It clones
             the repo without running anything, traces every hook, server, and monitor to the files
@@ -2057,6 +2303,7 @@ footer a:hover{color:var(--accent)}
             measured on a 78-sample benchmark it catches in full, with a written list of what it cannot catch.
           </p>
           <ul class="tags"><li>Python</li><li>Claude Agent SDK</li><li>Static analysis</li><li>Supply chain</li></ul>
+          </div></details>
         </div>
         <div>
           <div class="report">
@@ -2089,6 +2336,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">20 / python mlops</span>
           <h3><a href="https://github.com/battlettt/driftwatch">Driftwatch</a></h3>
           <p class="meta">Drift detection &middot; shipped v0.2</p>
+          <p class="gist">Warns when the data feeding an AI model stops looking like the data it learned from.</p>
+          <details class="more"><summary>More<span class="sr"> about Driftwatch</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Reference data</li><li>New batch</li><li>Compare every column</li><li>Track accuracy</li><li>Pass, or stop the build</li></ol>
           <p class="desc">
             Driftwatch fits a reference distribution once, then scores every new batch column by
             column with PSI, KS tests, Jensen-Shannon divergence and chi-square, flags correlation
@@ -2100,6 +2351,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>external services</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>scikit-learn</li><li>MLOps</li><li>pandas</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/driftwatch">Source</a></li>
             <li><a href="https://github.com/battlettt/driftwatch/blob/main/examples/sample-report.md">Sample report</a></li>
@@ -2110,6 +2362,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">21 / typescript ml</span>
           <h3><a href="https://github.com/battlettt/smishield">Smishield</a></h3>
           <p class="meta">SMS smishing detection &middot; shipped v1</p>
+          <p class="gist">Paste a text message and see if it is a scam, and which words gave it away.</p>
+          <details class="more"><summary>More<span class="sr"> about Smishield</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score each word in your browser</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
           <p class="desc">
             Smishield trains a TF-IDF and logistic regression classifier on 5,574 real labeled SMS
             messages, then runs the whole detector in your browser: paste a message and it returns
@@ -2125,6 +2381,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3</b><span>of 966 normal texts wrongly flagged</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>TF-IDF</li><li>scikit-learn</li><li>In-browser</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/smishield">Source</a></li>
             <li><a href="https://battlettt.github.io/smishield/">Live demo</a></li>
@@ -2135,6 +2392,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">22 / javascript model research</span>
           <h3><a href="https://github.com/battlettt/model-scout">Model Scout</a></h3>
           <p class="meta">Model research &amp; recommendation &middot; shipped v2</p>
+          <p class="gist">Describe a task and it picks the AI model that fits, with the monthly cost and how sure it is.</p>
+          <details class="more"><summary>More<span class="sr"> about Model Scout</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Your task and limits</li><li>Drop models that cannot do it</li><li>Score the rest</li><li>Rerun 300 times</li><li>Pick, cost and confidence</li></ol>
           <p class="desc">
             Model Scout researches LLMs and recommends one for your task. Describe the task and its limits, or start from a preset, and it returns a ranked, explained shortlist with a monthly cost that counts prompt caching, batch prices and an optional spend limit. Tool calling, JSON output, reasoning mode, zero data retention and a backup host are hard requirements, read from OpenRouter's own lists, and a live check shows how each host is holding up right now. Each pick comes with a 300-rerun confidence check, the exact weight shifts that would change it, what-if levers, the cost of splitting traffic with a cheaper model, and a market watch for new models, price moves and retirements. A test kit runs your own examples through the shortlist, and a ready request with fallbacks puts the pick in your code. Every spec carries its source and date or is flagged unverified, and quality and speed ratings are marked as editorial.
           </p>
@@ -2143,6 +2404,7 @@ footer a:hover{color:var(--accent)}
             <li><b>300</b><span>reruns behind each pick</span></li>
           </ul>
           <ul class="tags"><li>JavaScript</li><li>LLM research</li><li>Pricing</li><li>Client-side</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/model-scout">Source</a></li>
             <li><a href="https://battlettt.github.io/model-scout/">Live app</a></li>
@@ -2152,6 +2414,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">23 / python red teaming</span>
           <h3><a href="https://github.com/battlettt/promptsentry">PromptSentry</a></h3>
           <p class="meta">Prompt injection red teaming &middot; shipped v1</p>
+          <p class="gist">Attacks an AI prompt on purpose and shows exactly where it breaks.</p>
+          <details class="more"><summary>More<span class="sr"> about PromptSentry</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Your system prompt</li><li>25 attacks</li><li>Real or mock model replies</li><li>Judge each reply with evidence</li><li>Score and fixes</li></ol>
           <p class="desc">
             PromptSentry red-teams a system prompt against injection and jailbreak attacks and
             reports exactly where it breaks. It fires a library of 25 attacks across six
@@ -2166,6 +2432,7 @@ footer a:hover{color:var(--accent)}
             <li><b>6</b><span>attack categories</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Prompt injection</li><li>Red teaming</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/promptsentry">Source</a></li>
             <li><a href="https://github.com/battlettt/promptsentry/blob/main/README.md">README</a></li>
@@ -2200,6 +2467,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">24 / python data quality</span>
           <h3><a href="https://github.com/battlettt/datahound">DataHound</a></h3>
           <p class="meta">Data quality &amp; drift &middot; shipped v1</p>
+          <p class="gist">Checks a data file for quality problems and spots when it changes.</p>
+          <details class="more"><summary>More<span class="sr"> about DataHound</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>CSV or SQLite table</li><li>Profile each column</li><li>Run quality rules</li><li>Compare with past runs</li><li>Worst problems first</li></ol>
           <p class="desc">
             DataHound profiles every column of a CSV or SQLite table (types, null rates,
             duplicates, ranges, top values), runs eight built-in quality rules plus custom rules
@@ -2214,6 +2485,7 @@ footer a:hover{color:var(--accent)}
             <li><b>9</b><span>drift metrics tracked</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Data quality</li><li>SQLite</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/datahound">Source</a></li>
             <li><a href="https://github.com/battlettt/datahound/blob/main/README.md">README</a></li>
@@ -2270,6 +2542,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">25 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/course-compass">Course Compass</a></h3>
           <p class="meta">School hub and grounded study companion &middot; v0.2</p>
+          <p class="gist">A study hub that answers only from your own notes and plans your week.</p>
+          <details class="more"><summary>More<span class="sr"> about Course Compass</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Notes and course data</li><li>Find the matching passages</li><li>Answer with citations</li><li>Plan study time</li><li>Calendar and grade forecast</li></ol>
           <p class="desc">
             Course Compass started as a study companion that answers questions <em>only from your own
             notes</em>, cites every claim, and refuses honestly when the notes do not cover it. Version 0.2
@@ -2286,6 +2562,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>keys needed for the offline fallback</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>LLM RAG</li><li>D2L sync</li><li>Web app</li><li>Spaced review</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/course-compass">Source</a></li>
             <li><a href="https://battlettt.github.io/course-compass/demo/">Live demo</a></li>
@@ -2297,6 +2574,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">26 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/senior-scam-shield">Senior Scam Shield</a></h3>
           <p class="meta">Multi-channel scam detector &middot; shipped v1</p>
+          <p class="gist">A scam checker made for seniors, in large print and simple words.</p>
+          <details class="more"><summary>More<span class="sr"> about Senior Scam Shield</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Text, email or call</li><li>Check words, links and pressure</li><li>Weigh the warnings</li><li>Say so when unsure</li><li>What to do next</li></ol>
           <p class="desc">
             Senior Scam Shield is a multi-channel scam detector built for seniors: paste an SMS, an email, or a phone call transcript and get a plain-English verdict, the reasons behind it, and what to do. A weighted engine combines text signals, URL analysis, impersonation detection, pressure language, and dangerous request types, and it says plainly when it is unsure and suggests a trusted person checks it. Output is senior-first: large print, simple language, a printable report, and a family share sheet. Nothing is ever sent, stored, or logged, and adversarial tests prove legitimate bank messages stay clean while spoofed versions of the same messages are caught.
           </p>
@@ -2305,6 +2586,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>network requests during analysis</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Scam detection</li><li>Multi-channel</li><li>Local-only</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/senior-scam-shield">Source</a></li>
           </ul>
@@ -2313,6 +2595,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">27 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/codebase-atlas">Codebase Atlas</a></h3>
           <p class="meta">Codebase onboarding intelligence &middot; shipped v1</p>
+          <p class="gist">Maps an unfamiliar codebase and tells you where to start reading.</p>
+          <details class="more"><summary>More<span class="sr"> about Codebase Atlas</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Code folder</li><li>Find parts and links</li><li>Draw the map</li><li>Answer with file and line</li><li>Reading order</li></ol>
           <p class="desc">
             Codebase Atlas is onboarding intelligence for a repo: point it at code and get an architecture map, data flow, dependency graph, and a start-here reading order, plus Q&amp;A grounded in the code with file and line citations, change-impact analysis, a good-first-issue finder, and drift detection. It works across Python, TypeScript, and Go, fully offline, with retrieval first and a language model second, so the map is useful even with no model at all. When the code does not support an answer, it says so instead of inventing architecture.
           </p>
@@ -2321,6 +2607,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>model required</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Code analysis</li><li>RAG</li><li>Offline</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/codebase-atlas">Source</a></li>
           </ul>
@@ -2329,6 +2616,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">28 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/marketplace-trust">Marketplace Trust</a></h3>
           <p class="meta">Secondhand trust toolkit &middot; shipped v1</p>
+          <p class="gist">Helps you judge a secondhand listing: fair price, scam signs and safe meetup.</p>
+          <details class="more"><summary>More<span class="sr"> about Marketplace Trust</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Paste a listing</li><li>Find comparable prices</li><li>Look for scam wording</li><li>Coach the offer</li><li>Fair range and warnings</li></ol>
           <p class="desc">
             Marketplace Trust is a secondhand marketplace trust toolkit: fair price ranges with reasoning, scam detection, negotiation coaching, meetup safety, and price trends, all from pasted text only. Price estimates show their comparables, condition grading, depreciation, and regional adjustment, and refuse a number when comparables are too thin. Scam verdicts quote the triggering text, negotiation prices stay ordered and never appear for likely scams, and safety warnings sit at the top, never buried. Nothing is scraped and nothing is sent anywhere.
           </p>
@@ -2337,6 +2628,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>marketplace accounts needed</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Pricing</li><li>Scam detection</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/marketplace-trust">Source</a></li>
           </ul>
@@ -2433,6 +2725,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">29 / python music</span>
           <h3><a href="https://github.com/battlettt/playlist-analyzer">Playlist Analyzer</a></h3>
           <p class="meta">Playlist analysis &amp; harmonic mixing &middot; shipped v1</p>
+          <p class="gist">Shows which songs in a playlist blend or clash, and suggests a better order.</p>
+          <details class="more"><summary>More<span class="sr"> about Playlist Analyzer</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Exported playlist</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Better order, nothing dropped</li></ol>
           <p class="desc">
             Playlist Analyzer reads an exported playlist and shows which keys and tempos it lives
             in, how its energy rises and falls across the track order, and which back-to-back
@@ -2446,6 +2742,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>keys needed, fully offline demo</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Camelot wheel</li><li>CLI</li><li>Static demo</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/playlist-analyzer">Source</a></li>
             <li><a href="https://battlettt.github.io/playlist-analyzer/">Live demo</a></li>
@@ -2505,6 +2802,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">30 / python entrepreneurship</span>
           <h3><a href="https://github.com/battlettt/startup-cost-calculator">Startup Cost Calculator</a></h3>
           <p class="meta">Startup cost estimation &middot; shipped v1</p>
+          <p class="gist">Turns costs and three guesses into the numbers that decide if a small business survives.</p>
+          <details class="more"><summary>More<span class="sr"> about Startup Cost Calculator</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Costs and three guesses</li><li>Opening cost with buffer</li><li>Monthly burn</li><li>Three plans compared</li><li>Runway and break-even</li></ol>
           <p class="desc">
             Startup Cost Calculator turns a list of costs and three guesses (price, cost per
             unit, starting cash) into the numbers that decide whether a small business survives:
@@ -2521,6 +2822,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>paid services or API keys needed</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Break-even</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/startup-cost-calculator">Source</a></li>
             <li><a href="https://battlettt.github.io/startup-cost-calculator/">Live demo</a></li>
@@ -2578,6 +2880,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">31 / python money tools</span>
           <h3><a href="https://github.com/battlettt/coop-offer-comparator">Co-op Offer Comparator</a></h3>
           <p class="meta">Co-op offer comparison by take-home pay &middot; shipped v1</p>
+          <p class="gist">Ranks job offers by what you actually keep after tax, rent and moving.</p>
+          <details class="more"><summary>More<span class="sr"> about Co-op Offer Comparator</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Job offers</li><li>Take off tax and deductions</li><li>Take off rent and travel</li><li>Compare per month</li><li>Ranked, and what would flip it</li></ol>
           <p class="desc">
             Co-op Offer Comparator ranks job offers by what you keep, not the headline rate:
             estimated income tax, CPP and EI on their own lines, then rent, commuting, moving
@@ -2593,6 +2899,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>paid services or API keys needed</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Take-home pay</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/coop-offer-comparator">Source</a></li>
             <li><a href="https://battlettt.github.io/coop-offer-comparator/">Live demo</a></li>
@@ -2615,6 +2922,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">32 / typescript devtools</span>
           <h3><a href="https://github.com/battlettt/semver-guard">Semver Guard</a></h3>
           <p class="meta">Breaking-change detection &middot; shipped v6</p>
+          <p class="gist">Stops a code release that would break the people using it.</p>
+          <details class="more"><summary>More<span class="sr"> about Semver Guard</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Old version</li><li>New version</li><li>Compare the public parts</li><li>Find breaking changes</li><li>Pass, or block release</li></ol>
           <p class="desc">
             Semver Guard diffs the public API of a TypeScript package between two snapshots and
             flags exactly the changes that break downstream users: removed exports, changed
@@ -2628,6 +2939,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3</b><span>exit codes for CI</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>Compiler API</li><li>CLI</li><li>CI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/semver-guard">Source</a></li>
             <li><a href="https://github.com/battlettt/semver-guard/blob/main/README.md">README</a></li>
@@ -2644,6 +2956,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">33 / python data pipeline</span>
           <h3><a href="https://github.com/battlettt/transit-pulse">Transit Pulse</a></h3>
           <p class="meta">GTFS reliability analytics &middot; shipped v3</p>
+          <p class="gist">Measures what bus riders really experienced, not what the timetable promised.</p>
+          <details class="more"><summary>More<span class="sr"> about Transit Pulse</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Timetable</li><li>Live vehicle data</li><li>Match each trip</li><li>Find late and bunched buses</li><li>Offline dashboard</li></ol>
           <p class="desc">
             Transit Pulse joins a GTFS static schedule with GTFS-Realtime observations in DuckDB
             and reports what riders actually experienced: on-time performance per route, headway
@@ -2657,6 +2973,7 @@ footer a:hover{color:var(--accent)}
             <li><b>2</b><span>GTFS inputs, static + realtime</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>DuckDB</li><li>GTFS</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/transit-pulse">Source</a></li>
             <li><a href="https://github.com/battlettt/transit-pulse/blob/main/README.md">README</a></li>
@@ -2667,6 +2984,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">34 / python automation</span>
           <h3><a href="https://github.com/battlettt/pagepilot">PagePilot</a></h3>
           <p class="meta">Browser automation agent &middot; shipped v1</p>
+          <p class="gist">A browser helper that shows its plan first and asks before anything risky.</p>
+          <details class="more"><summary>More<span class="sr"> about PagePilot</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Plain-English task</li><li>Step plan shown</li><li>You approve risky steps</li><li>Runs in your browser</li><li>Screenshots of every step</li></ol>
           <p class="desc">
             PagePilot is a local browser automation agent: plain-English tasks become explicit step plans shown before anything runs, with human gates before sign-in, payment, submit, send, or delete, resilient selectors that self-heal, and a full audit trail with screenshots. Plans are separate from the executor so they are testable without a browser, dry-run mode acts on nothing, and recipes cannot fill secret fields. Nothing is stored and nothing is hosted; it runs on your machine against your own browser session.
           </p>
@@ -2675,6 +2996,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>credentials stored</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Playwright</li><li>Automation</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/pagepilot">Source</a></li>
             <li><a href="https://battlettt.github.io/pagepilot/demo/">Sample audit report</a></li>
@@ -2684,6 +3006,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">35 / python git history</span>
           <h3><a href="https://github.com/battlettt/gitwhy">GitWhy</a></h3>
           <p class="meta">Code history reader &middot; shipped v1</p>
+          <p class="gist">Answers why a line of code exists, using the project history.</p>
+          <details class="more"><summary>More<span class="sr"> about GitWhy</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>File and line</li><li>Read its history</li><li>Find later changes</li><li>Judge hot, stable or stale</li><li>Story with commits cited</li></ol>
           <p class="desc">
             GitWhy answers one question: why does this code exist? Point it at a file and a
             line (or a function name) in any git repo and it reads the repo's own history with
@@ -2698,6 +3024,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3</b><span>heat verdicts</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>Git history</li><li>CLI</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/gitwhy">Source</a></li>
             <li><a href="https://github.com/battlettt/gitwhy/blob/main/README.md">README</a></li>
@@ -2713,6 +3040,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">36 / go streaming</span>
           <h3><a href="https://github.com/battlettt/cardsharp">cardsharp</a></h3>
           <p class="meta">Real-time card fraud detection on Kafka &middot; exactly-once</p>
+          <p class="gist">Spots credit card fraud as it happens and explains each decision.</p>
+          <details class="more"><summary>More<span class="sr"> about cardsharp</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Card swipe</li><li>Compare with that person</li><li>Score and explain</li><li>Save safely in one step</li><li>Trace the source later</li></ol>
           <p class="desc">
             cardsharp scores every card swipe against that cardholder's own habits as it streams
             through Kafka, and explains each decision in plain words: an impossible trip, a burst
@@ -2728,6 +3059,7 @@ footer a:hover{color:var(--accent)}
             <li><b>2 / 2</b><span>skimmed gas pumps found from chargebacks, no innocent shop flagged</span></li>
           </ul>
           <ul class="tags"><li>Go</li><li>Kafka</li><li>gRPC</li><li>Protobuf</li><li>OpenTelemetry</li><li>Docker</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/cardsharp">Source</a></li>
             <li><a href="https://github.com/battlettt/cardsharp/blob/main/docs/eval.md">Evaluation report</a></li>
@@ -2738,6 +3070,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">37 / kubernetes platform</span>
           <h3><a href="https://github.com/battlettt/nightshift">nightshift</a></h3>
           <p class="meta">GitOps platform for cardsharp &middot; SLOs, autoscaling, chaos</p>
+          <p class="gist">Runs cardsharp like a real service that heals, scales and alerts on its own.</p>
+          <details class="more"><summary>More<span class="sr"> about nightshift</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Change saved in git</li><li>Cluster updates itself</li><li>Add workers when busy</li><li>Alert on failures</li><li>Weekly break-it test</li></ol>
           <p class="desc">
             nightshift is everything cardsharp needs to run like a real service. Terraform creates
             a Kubernetes cluster and installs Argo CD, and from then on git is the source of truth:
@@ -2754,6 +3090,7 @@ footer a:hover{color:var(--accent)}
             <li><b>21 s</b><span>to clear an 18,000-record backlog once scaled out</span></li>
           </ul>
           <ul class="tags"><li>Kubernetes</li><li>Terraform</li><li>Argo CD</li><li>Helm</li><li>KEDA</li><li>Prometheus</li><li>k6</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/nightshift">Source</a></li>
             <li><a href="https://github.com/battlettt/nightshift/blob/main/docs/results.md">Load and chaos results</a></li>
@@ -2770,6 +3107,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">38 / typescript realtime</span>
           <h3><a href="https://github.com/battlettt/scrawl">scrawl</a></h3>
           <p class="meta">Live multiplayer whiteboard &middot; hand-written CRDT &middot; live on Render</p>
+          <p class="gist">A shared whiteboard that keeps working when your Wi-Fi drops.</p>
+          <details class="more"><summary>More<span class="sr"> about scrawl</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>You draw</li><li>Saved on your device</li><li>Sent when online</li><li>Edits merge</li><li>Same board everywhere</li></ol>
           <p class="desc">
             Open a board, send the link, and everyone draws at once: pens, shapes and sticky notes,
             with each person's cursor moving live. If someone's Wi-Fi drops they keep drawing, their
@@ -2785,6 +3126,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3 / 3</b><span>deliberately broken merge rules caught by the convergence test</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>React</li><li>WebSockets</li><li>CRDT</li><li>SQLite</li><li>Playwright</li><li>k6</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://scrawl-ezon.onrender.com">Open a board</a></li>
             <li><a href="https://github.com/battlettt/scrawl">Source</a></li>
@@ -2803,6 +3145,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">39 / go storage engine</span>
           <h3><a href="https://github.com/battlettt/brownout">brownout</a></h3>
           <p class="meta">Key-value database from scratch &middot; LSM tree, Redis protocol</p>
+          <p class="gist">A small database built from scratch that keeps your data through a power cut.</p>
+          <details class="more"><summary>More<span class="sr"> about brownout</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Write arrives</li><li>Logged to disk first</li><li>Kept in memory</li><li>Sorted into files</li><li>Crash, then check every key</li></ol>
           <p class="desc">
             brownout is a small database written from scratch in Go: a write-ahead log with
             checksums, a lock-free skiplist, sorted table files with bloom filters, and background
@@ -2819,6 +3165,7 @@ footer a:hover{color:var(--accent)}
             <li><b>9.6&times;</b><span>bbolt's durable writes per second with 32 writers, from group commit</span></li>
           </ul>
           <ul class="tags"><li>Go</li><li>Storage engines</li><li>fsync</li><li>Redis protocol</li><li>GitHub Actions</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/brownout">Source</a></li>
             <li><a href="https://github.com/battlettt/brownout/blob/main/docs/crash-testing.md">Crash results</a></li>
@@ -2842,6 +3189,10 @@ footer a:hover{color:var(--accent)}
           <div class="bx__top"><span class="bx__idx">40</span><span class="badge live">Live beta</span></div>
           <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
           <p class="meta">B2B SaaS on Next.js, Postgres, Stripe</p>
+          <p class="gist">Creates a realistic, messy fake company so teams can test payment and sales software safely.</p>
+          <details class="more"><summary>More<span class="sr"> about Fake Company in a Box</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>One seed number</li><li>Build a whole company</li><li>Add realistic mess</li><li>Load three test accounts</li><li>Grade against an answer key</li></ol>
           <p class="desc">
             Test data for teams building Stripe, QuickBooks and HubSpot integrations. One seed becomes
             a realistic, deliberately messy company, loaded into all three test accounts with an
@@ -2855,6 +3206,7 @@ footer a:hover{color:var(--accent)}
             <li><b>Live keys</b><span>refused in code</span></li>
           </ul>
           <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Stripe</li><li>OAuth</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
             <li><a href="https://fake-company-in-a-box.vercel.app/docs">Docs</a></li>
@@ -2866,6 +3218,10 @@ footer a:hover{color:var(--accent)}
           <div class="bx__top"><span class="bx__idx">41</span><span class="badge live">Live</span></div>
           <h3><a href="https://memory-time.vercel.app">Memory Time</a></h3>
           <p class="meta">React Native, Expo, Supabase</p>
+          <p class="gist">Helps families practise memories with a loved one, at a gentle pace.</p>
+          <details class="more"><summary>More<span class="sr"> about Memory Time</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Family adds a memory</li><li>Ask a question</li><li>Right: wait longer</li><li>Missed: ask again soon</li><li>Ease off if tired</li></ol>
           <p class="desc">
             A shared spaced-retrieval app for families supporting a loved one with memory loss. The
             schedule follows real SRT clinical practice, not generic flashcard spacing: misses are
@@ -2878,6 +3234,7 @@ footer a:hover{color:var(--accent)}
             <li><b>Edge AI</b><span>topic suggestions</span></li>
           </ul>
           <ul class="tags"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>PostgreSQL</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://memory-time.vercel.app">Open the app</a></li>
             <li><a href="https://github.com/battlettt/memory-time">Source</a></li>
@@ -2889,6 +3246,10 @@ footer a:hover{color:var(--accent)}
           <div class="bx__top"><span class="bx__idx">42</span><span class="badge">In delivery</span></div>
           <h3><a href="https://github.com/battlettt/departure-handover">Departure Handover</a></h3>
           <p class="meta">Python knowledge extraction</p>
+          <p class="gist">Turns what a leaving employee knows into a ready handover pack.</p>
+          <details class="more"><summary>More<span class="sr"> about Departure Handover</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>One YAML file</li><li>Check it</li><li>Work out the cover sheet</li><li>Three formats</li><li>Wiki, IT and manager</li></ol>
           <p class="desc">
             When someone senior leaves, what they knew leaves with them. This turns one YAML file
             into a Handover Pack in three formats: Markdown for the wiki, JSON for IT, and styled
@@ -2899,6 +3260,7 @@ footer a:hover{color:var(--accent)}
             <li><b>3 formats</b><span>from one source file</span></li>
             <li><b>8 sections</b><span>per generated pack</span></li>
           </ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/departure-handover">Source</a></li>
             <li><a href="https://github.com/battlettt/departure-handover/blob/main/engagements/example/engagement.yaml">Example input</a></li>
@@ -2910,6 +3272,10 @@ footer a:hover{color:var(--accent)}
           <div class="bx__top"><span class="bx__idx">43</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
           <p class="meta">PostGIS, Expo geofencing</p>
+          <p class="gist">Shows what a drink costs before you walk into the bar.</p>
+          <details class="more"><summary>More<span class="sr"> about Proximity Bar Hunter</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>People share prices</li><li>Match the same drink</li><li>Compare nearby bars</li><li>Flag tourist prices</li><li>Buzz when a cheap one is near</li></ol>
           <p class="desc">
             Know what a drink costs before you walk in. It flags which bar is charging tourist rates
             and <em>buzzes when you walk past a cheap one</em>. Prices are crowd-sourced and matched
@@ -2919,6 +3285,7 @@ footer a:hover{color:var(--accent)}
             <li><b>PostGIS</b><span>real geography, not floats</span></li>
             <li><b>5 iterations</b><span>prototype versions</span></li>
           </ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://battlettt.github.io/proximity-bar-hunter/">Try it</a></li>
             <li><a href="https://github.com/battlettt/proximity-bar-hunter">Source</a></li>
@@ -2940,6 +3307,10 @@ footer a:hover{color:var(--accent)}
           <p class="kind">31 &middot; Escheatment &middot; Validating</p>
           <h3><a href="https://github.com/battlettt/unclaimed-property-compliance">Unclaimed Property Compliance</a></h3>
           <p class="deck">Research toward an AI-native service for US state unclaimed property compliance, wedged on Delaware VDA response.</p>
+          <p class="gist">Market research into money that companies must hand to the state, with its own mistakes corrected.</p>
+          <details class="more"><summary>More<span class="sr"> about Unclaimed Property Compliance</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Market question</li><li>Check the sources</li><li>Test each claim</li><li>Correct what was wrong</li><li>Published with the log</li></ol>
           <div class="body">
             <p>
               Companies that hold money owed to someone else, such as uncashed payroll checks, stale
@@ -2957,6 +3328,7 @@ footer a:hover{color:var(--accent)}
             </p>
           </div>
           <ul class="tags"><li>Market research</li><li>GTM</li><li>Compliance</li></ul>
+          </div></details>
         </div>
 
         <aside class="np-side" aria-label="Key figures and links">
@@ -2992,6 +3364,10 @@ footer a:hover{color:var(--accent)}
           <span class="idx">45 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
           <p class="meta">Timed focus sessions and a weekly review &middot; shipped v1</p>
+          <p class="gist">Tracks focus time without streaks, grades or guilt.</p>
+          <details class="more"><summary>More<span class="sr"> about Focus Session Tracker</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Start a session</li><li>Pause when life interrupts</li><li>Note distractions</li><li>Saved on your machine</li><li>Neutral weekly review</li></ol>
           <p class="desc">
             Start a focus session, pause it when life interrupts, and stop it when you are done:
             paused time never counts as focus. Log distractions with a timestamp and a short
@@ -3006,6 +3382,7 @@ footer a:hover{color:var(--accent)}
             <li><b>0</b><span>streaks, grades, or pressure mechanics</span></li>
           </ul>
           <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Weekly review</li></ul>
+          </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/focus-session-tracker">Source</a></li>
             <li><a href="https://battlettt.github.io/focus-session-tracker/demo/">Live demo</a></li>
@@ -3022,7 +3399,7 @@ footer a:hover{color:var(--accent)}
   <div class="wrap">
     <p>Every number on this page is benchmarked or unit-tested in the repository it belongs to.
        Where a result is simulated, the repository says so.</p>
-    <p><a href="https://github.com/battlettt">@battlettt on GitHub</a> · <a href="https://huggingface.co/Battlettt">Battlettt on Hugging Face</a></p>
+    <p><a href="https://github.com/battlettt">@battlettt on GitHub</a> · <a href="https://huggingface.co/Battlettt">Battlettt on Hugging Face</a> · <a href="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">Security deep dive</a></p>
   </div>
 </footer>
 
@@ -3067,18 +3444,6 @@ footer a:hover{color:var(--accent)}
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     rv.forEach(function (el) { io.observe(el); });
     setTimeout(function () { if (!fired) rv.forEach(function (el) { el.classList.add('in'); }); }, 2000);
-  }
-
-  /* ---- chapter bar: mark the chapter in view ---- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.chapters a'));
-  if (hasIO) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['security', 'ai', 'applied-ai', 'music', 'entrepreneurship', 'money', 'engineering', 'product', 'research'].forEach(function (id) { spy.observe(document.getElementById(id)); });
   }
 
   /* ---- drift plot: dithered histograms, PSI computed per frame ---- */
@@ -3219,11 +3584,31 @@ footer a:hover{color:var(--accent)}
 (function () {
   var box = document.getElementById('work');
   if (!box) return;
+  /* one chapter at a time: the index first, then the chapter someone picked */
+  box.classList.add('tabs');
+  function pick(el) {
+    var ch = el.closest('.ch'), all = box.querySelectorAll('.ch'), i;
+    for (i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === ch);
+    box.classList.toggle('picked', !!ch);
+    var links = box.querySelectorAll('.chapters a');
+    for (i = 0; i < links.length; i++) {
+      var cur = !!ch && links[i].getAttribute('href') === '#' + ch.id;
+      links[i].setAttribute('aria-current', String(cur));
+      if (cur) links[i].parentNode.scrollLeft = links[i].offsetLeft - 80;
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+  /* a link to the hash already in the address bar fires no hashchange */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) reveal(location.hash);
+  });
   function reveal(hash, instant) {
     if (!hash || hash.length < 2) return;
     var el; try { el = document.querySelector(hash); } catch (e) { return; }
-    if (!el || !box.contains(el) || el === box) return;
+    if (!el || !box.contains(el)) return;
     if (!box.open) box.open = true;
+    pick(el);
     setTimeout(function () { el.scrollIntoView(instant ? { behavior: 'instant' } : undefined); }, 60);
   }
   /* canvases inside were sized while hidden: re-measure on open */
@@ -3232,6 +3617,17 @@ footer a:hover{color:var(--accent)}
   else window.addEventListener('load', function () { reveal(location.hash, true); });
   window.addEventListener('hashchange', function () { reveal(location.hash); });
 })();
+</script>
+<script>
+/* try-it-here demos: nothing is downloaded until a button is pressed */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-try]');
+  if (!b || b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  import('./try/try.js').then(function (m) { return m.open(b.dataset.try, b); })
+    .catch(function () { b.textContent = 'Could not load. Try again'; })
+    .then(function () { b.removeAttribute('aria-busy'); });
+});
 </script>
 <script>
 /* 3D hardware models: nothing is downloaded until a "View in 3D" button is pressed */
