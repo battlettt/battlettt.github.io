@@ -1029,6 +1029,10 @@ footer a:hover{color:var(--accent)}
 #hardware .hw-3d button{min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:3px;background:var(--gold);color:#0f3b2a;font:600 .9375rem var(--sans);cursor:pointer}
 #hardware .hw-3d button:hover{background:#f6e2a2}
 #hardware .hw-3d button[aria-busy=true]{opacity:.7}
+#hardware .hw-3d span:empty{display:none}
+#hardware .hw-dnp .hw-3d{margin-top:.9rem}
+#hardware .hw-dnp .hw-3d button{background:none;border:1.5px solid var(--gold);color:var(--gold);font-weight:500;font-size:.875rem}
+#hardware .hw-dnp .hw-3d button:hover{background:var(--gold);color:#0f3b2a}
 #hardware .hw-3d span{color:var(--dim);font-size:.875rem;flex:1 1 12rem}
 #hardware .hw-inline{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:3px}
 #hardware .hw-inline:hover{color:var(--fg)}
@@ -1369,12 +1373,496 @@ footer a:hover{color:var(--accent)}
     </div>
   </section>
 
+  <!-- ═════════ HARDWARE ═════════
+       Built boards first, each with its parts as reference designators and
+       what each part does. Planned builds below as DNP footprints. -->
+  <section class="ch anim-ch" id="hardware" aria-labelledby="hw-h">
+    <div class="wrap">
+      <div class="ai-open rv">
+        <p class="fig">Fig. 1 <b>&bull;</b> parts and wires</p>
+        <h2 id="hw-h">Software that needs <span>a soldering iron.</span></h2>
+        <p class="thesis">Each of these only means something once it is wired to a sensor. The code runs first on a laptop against simulated parts, so the logic is tested before anything is bought, and every board lists what each part actually does. Each one has a 3D model you can spin, pull apart and click.</p>
+        <p class="hw-book"><a href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">Open the build book</a><span>Step-by-step assembly for every board here, built and planned, picture first like a model kit manual.</span></p>
+      </div>
+
+      <div class="hw-built">
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">01 / python sensor fusion</span>
+          <h3><a href="https://github.com/battlettt/aurora-picket">Aurora Picket</a></h3>
+          <p class="meta">Arctic under-ice sensor node &middot; simulated end to end, parts list ready</p>
+          <p class="desc">
+            A node frozen into sea ice that listens for ships under it and checks what it hears
+            against what ships report over AIS. Its fusion layer, TrustFuse, scores each sensor's
+            health live, refuses to label sounds it has never heard, and reports <em>BLIND</em>
+            instead of all clear when the hydrophone ices over. It flags dark ships, fake AIS
+            tracks, spoofed positions and GNSS jamming or spoofing, and each report fits in one
+            340-byte Iridium satellite message. Built around the gap DND's Canadian Arctic Suite
+            of Sensors project describes. The results come from a simulator anchored to published
+            Arctic noise measurements; nothing has been in the water yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>10 / 10</b><span>simulated dark ships found with 0 false alarms (naive fusion: 40)</span></li>
+            <li><b>5 / 5</b><span>each of GNSS jamming, GNSS spoofing and spoofed AIS caught</span></li>
+            <li><b>100%</b><span>of hydrophone faults reported as blind, not as an empty sea</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="aurora-picket" aria-label="View Aurora Picket in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>H1</dt><dd><b>Hydrophone (Aquarian H2a)</b>Hears propellers, ice and whales under the water</dd></div>
+            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the sound classifier, the fusion engine and the power manager on the node</dd></div>
+            <div><dt>U2</dt><dd><b>24-bit USB audio interface</b>Powers the hydrophone and digitises it with enough headroom for a ship passing close</dd></div>
+            <div><dt>U3</dt><dd><b>RTL-SDR at 162 MHz</b>Receives AIS, the positions ships broadcast, to compare against what is heard</dd></div>
+            <div><dt>U4</dt><dd><b>u-blox NEO-M9N GNSS</b>Gives time and position, and its RF data shows when GPS is jammed or spoofed</dd></div>
+            <div><dt>LS1</dt><dd><b>Piezo disc and amplifier</b>Plays a test tone into the water; when the tone vanishes, the hydrophone is iced</dd></div>
+            <div><dt>BT1</dt><dd><b>LiFePO4, heater and temperature probes</b>Keep the battery warm enough to work and never charge it below 0 &deg;C</dd></div>
+            <div><dt>U5</dt><dd><b>RockBLOCK Iridium modem (optional)</b>Sends alerts by satellite where there is no cell signal</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>Raspberry Pi</li><li>Signal processing</li><li>AIS</li><li>GNSS integrity</li><li>Iridium</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/aurora-picket">Source</a></li>
+            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">02 / c embedded</span>
+          <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
+          <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
+          <p class="desc">
+            An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minutes,
+            buffers the reading in memory that survives deep sleep, and uploads hourly over MQTT
+            with per-device TLS certificates. A reading is forgotten only after the broker
+            acknowledges it, so a dead router loses nothing. The Go backend stores readings in
+            TimescaleDB and fits each pot's drying curve to <em>warn a day before</em> the soil
+            goes dry, through a free self-hosted push service. Drivers sit behind a hardware
+            abstraction layer; OTA updates check a SHA-256 and roll back if the new image
+            cannot publish. Nothing has run on a physical board yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>99.6%</b><span>of 510 simulated dry spells warned 6+ hours ahead (plain threshold: after)</span></li>
+            <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
+            <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty" aria-label="View thirsty in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
+            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Measures soil moisture; powered for only 100 ms per reading to save the battery</dd></div>
+            <div><dt>U2</dt><dd><b>BH1750 light sensor</b>Light drives how fast a pot dries, so it feeds the forecast</dd></div>
+            <div><dt>U3</dt><dd><b>SHT31 air sensor</b>Temperature and humidity tell hot-and-sunny drying apart from a fault</dd></div>
+            <div><dt>BT1</dt><dd><b>2000 mAh LiPo</b>Runs the node off-grid; the cited power budget puts it near a year per charge</dd></div>
+          </dl>
+          <ul class="tags"><li>C</li><li>ESP-IDF</li><li>MQTT over TLS</li><li>Go</li><li>TimescaleDB</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
+            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
+            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">03 / python computer vision</span>
+          <h3><a href="https://github.com/battlettt/signature-mirror">Signature Mirror</a></h3>
+          <p class="meta">Drone's-eye camouflage check, visible and thermal &middot; runs offline on a laptop, field demo written</p>
+          <p class="desc">
+            Photograph a vehicle, tent or fighting position from where a scout or drone would see it,
+            box what you are hiding, and add a FLIR Lepton thermal frame if you have one. Nine
+            visible measurements (CIEDE2000 colour, colour mix, texture, straight edges, outline,
+            saliency, shine) feed a model fitted on real images, then the app names each
+            <em>tell</em> with a fix and estimates the range at which common drone cameras have
+            enough pixels to spot it. The model learned from camouflaged animals and everyday
+            salient objects, not military photos, and the thermal score is a rule rather than a
+            fitted model; the repository says both.
+          </p>
+          <ul class="ai-stats">
+            <li><b>0.883</b><span>ROC AUC, cross-validated on 978 real images with ground-truth masks</span></li>
+            <li><b>0.828</b><span>AUC on a dataset it never trained on (COD10K)</span></li>
+            <li><b>100 &rarr; 22</b><span>bundled sample: an exposed vehicle, then the same scene netted and cooled</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="signature-mirror" aria-label="View Signature Mirror in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>C1</dt><dd><b>Phone or USB webcam</b>Takes the visible photo from the observer's position</dd></div>
+            <div><dt>C2</dt><dd><b>FLIR Lepton 3.5 on a PureThermal board</b>Streams radiometric frames, a temperature for every pixel, so the app can say how far above the background the target runs</dd></div>
+            <div><dt>U1</dt><dd><b>Laptop</b>Runs the analysis with no network, so it works in the field</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>Thermal imaging</li><li>Logistic regression</li><li>FastAPI</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/signature-mirror">Source</a></li>
+            <li><a href="https://github.com/battlettt/signature-mirror/blob/main/results/eval.md">Evaluation</a></li>
+            <li><a href="https://github.com/battlettt/signature-mirror/blob/main/HARDWARE_DEMO.md">Field demo</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">04 / python sensor logging</span>
+          <h3><a href="https://github.com/battlettt/lot-witness">Lot Witness</a></h3>
+          <p class="meta">Storage-climate record for every ammunition lot &middot; demo on real Petawawa weather, logger firmware written</p>
+          <p class="desc">
+            Propellant uses up its stabilizer faster when it is hot, but surveillance testing is
+            scheduled by calendar age. Cheap loggers in each magazine and container feed a server
+            that follows every lot through its moves, integrates the heat it has lived through
+            (Arrhenius kinetics, with gaps in logging counted against it), corrects itself to any
+            lab results, and ranks lots in <em>issue order</em>: least life left goes first. The
+            weather is real ERA5 history for CFB Petawawa; the storage sites, lots and lab results
+            are simulated from it, and the kinetic profiles are illustrative until replaced with
+            a propellant's own test data.
+          </p>
+          <ul class="ai-stats">
+            <li><b>2x</b><span>faster ageing in an unshaded container than in a climate-controlled magazine, despite a colder average</span></li>
+            <li><b>33 h</b><span>of 25 &deg;C storage life used by one hour at the container's 48 &deg;C peak</span></li>
+            <li><b>OK &rarr; Overdue</b><span>two lab results move a 40 mm lot from 45 years left to past its threshold</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="lot-witness" aria-label="View Lot Witness in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32 board</b>Wakes every 10 minutes, keeps up to 1,000 readings while Wi-Fi is down, posts them with its own token</dd></div>
+            <div><dt>U2</dt><dd><b>Sensirion SHT45</b>Measures temperature to 0.1 &deg;C and humidity, the two things that age propellant</dd></div>
+            <div><dt>J1</dt><dd><b>USB loggers (optional)</b>Existing Elitech, Lascar or HOBO loggers work too: their CSV exports import as they are</dd></div>
+            <div><dt>BT1</dt><dd><b>18650 cell</b>Deep sleep between readings lets a node run off-grid in a magazine</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>ESP32</li><li>Arrhenius kinetics</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/lot-witness">Source</a></li>
+            <li><a href="https://github.com/battlettt/lot-witness#measured-results">Results</a></li>
+            <li><a href="https://github.com/battlettt/lot-witness/blob/main/HARDWARE_DEMO.md">Logger build</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">05 / python flood sensing</span>
+          <h3><a href="https://github.com/battlettt/sandbag-sense">Sandbag Sense</a></h3>
+          <p class="meta">Seepage and creep alarms for temporary flood walls &middot; real 2019 Ottawa River levels, simulated wall</p>
+          <p class="desc">
+            Sandbag walls built in a flood are watched by people walking them, and seeps start
+            between patrols. One node every 20 m measures moisture at the landward toe and the
+            lean of the wall. Each node learns its own segment's response to the river, then a
+            CUSUM flags moisture rising faster than the water explains, and the
+            <em>inverse-velocity</em> method forecasts when an accelerating lean will fail. Every
+            hour on the timeline uses only data up to that hour. The river is real Water Survey
+            of Canada data; the wall, sensors and failures are simulated.
+          </p>
+          <ul class="ai-stats">
+            <li><b>219 / 219</b><span>injected wall failures warned before breach across 200 simulated floods</span></li>
+            <li><b>23.8 h</b><span>median warning before breach, time to move a section and bags</span></li>
+            <li><b>0.19%</b><span>of healthy-wall hours with a false alarm, about one per two floods</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="sandbag-sense" aria-label="View Sandbag Sense in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32 board</b>Reads both sensors every 10 minutes, buffers while offline, posts over a phone hotspot</dd></div>
+            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Pushed into the landward toe where seepage shows first; powered only while reading</dd></div>
+            <div><dt>U2</dt><dd><b>ADXL345 accelerometer</b>Strapped to a stake through the top course, so it leans when the wall does</dd></div>
+            <div><dt>BT1</dt><dd><b>18650 cell</b>Runs the node for a flood season without mains power</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Change detection</li><li>ESP32</li><li>Hydrometric data</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/sandbag-sense">Source</a></li>
+            <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/results/eval.md">Evaluation</a></li>
+            <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/HARDWARE_DEMO.md">Node build</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">06 / python radio, receive only</span>
+          <h3><a href="https://github.com/battlettt/emcon-mirror">EMCON Mirror</a></h3>
+          <p class="meta">Hear your command post the way the enemy does &middot; synthetic captures, RTL-SDR demo written</p>
+          <p class="desc">
+            A $40 receiver a kilometre out records what a command post radiates; EMCON Mirror
+            finds every emitter in the sweep, its power, airtime and schedule, estimates how far
+            a ground direction finder and a drone-borne receiver could detect it, and flags
+            phones and consumer radios that should not be on. Sliders show what cutting power,
+            traffic or the schedule would buy. It never transmits and never decodes content.
+            The accuracy figures come from simulated captures with known emitters; real
+            recordings are the next test, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>0</b><span>false emitters in 200 captures; every emitter 20 dB above the noise found</span></li>
+            <li><b>1.3 dB</b><span>median error estimating transmit power when the antenna height is known</span></li>
+            <li><b>92 &rarr; 20</b><span>demo post's detectability by ground DF after four fixes; a drone still hears it</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="emcon-mirror" aria-label="View EMCON Mirror in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives only: rtl_power sweeps the bands every 2 seconds and records the energy in each slice</dd></div>
+            <div><dt>A1</dt><dd><b>Dipole or discone antenna</b>Hears VHF nets, UHF links and phone uplinks from one spot</dd></div>
+            <div><dt>U2</dt><dd><b>Laptop</b>Runs the analysis and the what-if sliders</dd></div>
+            <div><dt>X1</dt><dd><b>Two FRS walkie-talkies</b>Play the command post's net in the demo, on licence-free channels</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>Software-defined radio</li><li>RF propagation</li><li>FastAPI</li><li>Canvas</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/emcon-mirror">Source</a></li>
+            <li><a href="https://github.com/battlettt/emcon-mirror#measured-results">Results</a></li>
+            <li><a href="https://github.com/battlettt/emcon-mirror/blob/main/HARDWARE_DEMO.md">Receiver demo</a></li>
+          </ul>
+        </article>
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">07 / python audio forensics</span>
+          <h3><a href="https://github.com/battlettt/codec-ghost">Codec Ghost</a></h3>
+          <p class="meta">Deepfake voices on a radio net &middot; measured on public datasets, FRS demo written</p>
+          <p class="desc">
+            Telephone networks already screen for synthetic speech; nothing published covers
+            Codec2, analog FM or HF radio. Codec Ghost cuts a radio net into transmissions and
+            scores each one for a deepfake voice after it has passed through those channels,
+            then measures how badly a lab-grade detector holds up there. It never generates or
+            clones a voice: every spoofed clip comes from published anti-spoofing datasets.
+          </p>
+          <ul class="ai-stats">
+            <li><b>21% &rarr; 47%</b><span>a lab-grade detector's error rate, clean audio vs Codec2 radio; 50% is a coin toss</span></li>
+            <li><b>6 pts</b><span>error cut on Codec2 after fine-tuning with simulated radio channels in the loop</span></li>
+            <li><b>0&ndash;100%</b><span>spoofs let through at one threshold, by channel: each net type needs its own</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="codec-ghost" aria-label="View Codec Ghost in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives FRS channel 8 and hands the demodulated audio to the detector</dd></div>
+            <div><dt>A1</dt><dd><b>Telescopic dipole</b>Arms set to about 15 cm, a quarter wave at 467 MHz</dd></div>
+            <div><dt>X1</dt><dd><b>Two FRS radios</b>Stand in for the net; one plays the test clips on air</dd></div>
+            <div><dt>U2</dt><dd><b>Laptop</b>Runs rtl_fm, the detector and the live dashboard</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Speech anti-spoofing</li><li>Codec2</li><li>Software-defined radio</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/codec-ghost">Source</a></li>
+            <li><a href="https://github.com/battlettt/codec-ghost#results">Results</a></li>
+            <li><a href="https://github.com/battlettt/codec-ghost/blob/main/HARDWARE_DEMO.md">Radio demo</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">08 / python evidence custody</span>
+          <h3><a href="https://github.com/battlettt/evidence-grade">Evidence Grade</a></h3>
+          <p class="meta">Ship tracks that stand up in court &middot; replay demo runs, Pi build written</p>
+          <p class="desc">
+            When a ship dumps oil or fishes illegally, AIS positions are often the main witness.
+            Evidence Grade signs each AIS message as it arrives, chains it to the last one, writes
+            it to an append-only log and anchors that log with third-party time-stamps. An
+            independent verifier then names the exact check and record that fail if anything was
+            altered. It is built toward the electronic-records rules in the Canada Evidence Act;
+            that is a design goal, not legal advice.
+          </p>
+          <ul class="ai-stats">
+            <li><b>7 / 7</b><span>tampering methods caught, from one edited record to a full rewrite by an insider holding the keys</span></li>
+            <li><b>16</b><span>checks the verifier runs, each naming the record that fails</span></li>
+            <li><b>1 click</b><span>evidence packet per vessel: track, custody chain, results and method statement</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="evidence-grade" aria-label="View Evidence Grade in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Receives, signs and logs every message; serves the verifier</dd></div>
+            <div><dt>U2</dt><dd><b>ATECC608B secure element</b>Holds the signing key so it cannot be copied off the receiver</dd></div>
+            <div><dt>U3</dt><dd><b>u-blox GNSS with PPS</b>Gives a trusted clock to check every time-stamp against</dd></div>
+            <div><dt>U4</dt><dd><b>RTL-SDR or dAISy</b>Receives AIS at 162 MHz; the SDR also keeps raw IQ for an expert to re-check</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>COSE signatures</li><li>Merkle log</li><li>RFC 3161</li><li>AIS</li><li>Raspberry Pi</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/evidence-grade">Source</a></li>
+            <li><a href="https://github.com/battlettt/evidence-grade#threat-model">Threat model</a></li>
+            <li><a href="https://github.com/battlettt/evidence-grade/blob/main/HARDWARE_DEMO.md">Receiver build</a></li>
+          </ul>
+        </article>
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">09 / python radio, receive only</span>
+          <h3><a href="https://github.com/battlettt/jamwatch">JamWatch</a></h3>
+          <p class="meta">GNSS jamming map from aircraft broadcasts &middot; simulated traffic, receiver build written</p>
+          <p class="desc">
+            Airliners report in their ADS-B broadcasts how sure they are of their own position, and
+            that number drops when GPS is jammed. JamWatch reads it from a 1090 MHz receiver, gives
+            each aircraft one vote per map cell, learns and drops aircraft whose avionics always
+            report low, and only colours a cell red when a Beta-binomial test is confident. It then
+            places the jammer from <em>who was hit at which altitude</em>, since a ground jammer reaches
+            an airliner far further than a light aircraft, and checks for spoofing. Receive only.
+            The traffic and jammers are simulated; the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>0 vs 103</b><span>false red cells per jammer-free scenario, against the usual 10% rule</span></li>
+            <li><b>3.8 km</b><span>median error placing a jammer (averaging the bad reports: 27.1 km)</span></li>
+            <li><b>99.5%</b><span>of teleport-style spoofed aircraft caught; slow drag-off only 39%, stated as the limit</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="jamwatch" aria-label="View JamWatch in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>FlightAware Pro Stick Plus</b>Receives 1090 MHz ADS-B through its built-in filter and amplifier</dd></div>
+            <div><dt>A1</dt><dd><b>1090 MHz outdoor antenna and arrestor</b>Height sets range: every metre up adds aircraft at the horizon</dd></div>
+            <div><dt>U2</dt><dd><b>Raspberry Pi 5</b>Runs readsb and the map, rewritten every 5 minutes as GeoJSON</dd></div>
+            <div><dt>U3</dt><dd><b>u-blox NEO-M9N GNSS</b>The ground node: its own jamming indicator confirms what the aircraft show</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>ADS-B</li><li>Bayesian statistics</li><li>GNSS integrity</li><li>Raspberry Pi</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/jamwatch">Source</a></li>
+            <li><a href="https://github.com/battlettt/jamwatch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/jamwatch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">10 / python acoustic sensing</span>
+          <h3><a href="https://github.com/battlettt/city-watch">City Watch</a></h3>
+          <p class="meta">Passive drone detection on rooftops &middot; simulated fly-bys, node build and ESP32 firmware written</p>
+          <p class="desc">
+            Each rooftop node hears a drone three ways: its Remote ID broadcast, a jump in Wi-Fi
+            traffic on one channel (counted, never read), and the ladder of tones its propellers
+            make. Evidence adds up second by second, so a busy phone hotspot alone can never raise
+            an alert, engines and rooftop air-conditioners are learned and ignored, and a drone
+            whose sound comes from a different direction than its broadcast claims is flagged as a
+            <em>Remote ID mismatch</em>. Nodes share detections over LoRa to cross bearings. It never
+            interferes with a drone. The audio is simulated; the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>67% vs 50%</b><span>of 48 simulated fly-bys caught, fused against the best single sensor</span></li>
+            <li><b>0</b><span>false alerts in 20 drone-free minutes with an air-conditioner, mower, birds and a hotspot</span></li>
+            <li><b>~100 m</b><span>rotor-sound range in city noise, the stated limit of one node</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="city-watch" aria-label="View City Watch in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>MK1</dt><dd><b>ReSpeaker USB 4-mic array</b>Hears the rotor harmonics and gives their bearing from four raw microphone channels</dd></div>
+            <div><dt>U1</dt><dd><b>ESP32-C3</b>Receives Remote ID broadcasts over Bluetooth and Wi-Fi Beacon</dd></div>
+            <div><dt>U2</dt><dd><b>ESP32-S3</b>Counts Wi-Fi frames per channel, never their contents</dd></div>
+            <div><dt>U3</dt><dd><b>Raspberry Pi 5</b>Fuses the three once a second and logs every decision</dd></div>
+            <div><dt>U4</dt><dd><b>RFM95W LoRa radio</b>Shares 24-byte detections with other roofs to cross bearings</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>Signal processing</li><li>Remote ID</li><li>ESP32</li><li>LoRa</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/city-watch">Source</a></li>
+            <li><a href="https://github.com/battlettt/city-watch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/city-watch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">11 / python supply-chain provenance</span>
+          <h3><a href="https://github.com/battlettt/maple-trace">Maple Trace</a></h3>
+          <p class="meta">Tags that prove a part is genuine &middot; NXP test vectors matched, simulated supply chain, station build written</p>
+          <p class="desc">
+            Each part carries an NTAG 424 DNA tag that writes a fresh, AES-signed URL every time it
+            is read, with keys that never leave the chip. A Raspberry Pi reader station checks that
+            message and its read counter, then the part's custody record: where it was made and every
+            hand-over since, each event hash-chained and signed with a key held in an ATECC608 secure
+            element. It catches cloned tags, <em>replayed URLs</em>, edited or rolled-back records and
+            genuine tags moved onto fakes. Two attacks still get through, and the benchmark measures
+            them. The cryptography matches NXP's published examples; the supply chain is simulated,
+            and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>100% vs 6.7%</b><span>of 3,750 simulated attacks caught, against a UID allow-list</span></li>
+            <li><b>0 / 9,786</b><span>genuine scans wrongly rejected</span></li>
+            <li><b>8 / 8</b><span>NXP AN12196 worked examples matched byte for byte</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="maple-trace" aria-label="View Maple Trace in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the reader station, keeps the custody records and checks every tap</dd></div>
+            <div><dt>U2</dt><dd><b>PN532 NFC reader</b>Reads each tag's signed URL over I2C</dd></div>
+            <div><dt>U3</dt><dd><b>ATECC608 secure element</b>Makes and keeps the station's P-256 signing key; the key never leaves the chip</dd></div>
+            <div><dt>U4</dt><dd><b>SSD1306 OLED</b>Shows PASS or FAIL, and why, to the person holding the part</dd></div>
+            <div><dt>T1</dt><dd><b>NTAG 424 DNA tags</b>One per part; each signs every read with its own AES key and a counter</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>NFC</li><li>AES-CMAC</li><li>ECDSA</li><li>Raspberry Pi</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/maple-trace">Source</a></li>
+            <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/maple-trace/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">12 / python early warning</span>
+          <h3><a href="https://github.com/battlettt/lentus-eye">Lentus Eye</a></h3>
+          <p class="meta">Solar fire and flash-flood post &middot; real air and stream data, simulated fires, firmware compiles</p>
+          <p class="desc">
+            A solar post with a thermal camera on a hillside, a particle sensor in the air and an
+            ultrasonic probe over a creek, reporting every 5 minutes over LoRa. Each pixel learns
+            what it normally reads at that time of day, so a rock that bakes every afternoon is not
+            news but a hotspot that stays and grows is. Smoke is judged against neighbouring nodes,
+            so <em>regional wildfire haze</em> cancels out. Every alert says why it fired. The air
+            comes from real 2023 Toronto smoke-season data and the creek levels are real; the fires
+            are simulated, and the repository says so. It was never tested with real fire.
+          </p>
+          <ul class="ai-stats">
+            <li><b>26 / 26</b><span>simulated hillside fires caught, a median 15 minutes after ignition (hot-pixel rule: 30)</span></li>
+            <li><b>0.15 vs 0.98</b><span>false heat alerts per camera-day on clear days, against a 60 C hottest-pixel rule</span></li>
+            <li><b>1.45 to 0.36</b><span>false smoke alerts per node-day on real wildfire-haze days, against a 35 ug/m3 rule</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="lentus-eye" aria-label="View Lentus Eye in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32-S3 Feather</b>Wakes every 5 minutes, reads the sensors, sends the report and sleeps</dd></div>
+            <div><dt>U2</dt><dd><b>MLX90640 thermal camera</b>A 32 by 24 heat picture of the slope; stays on so its readings stay stable</dd></div>
+            <div><dt>U3</dt><dd><b>SPS30 particle sensor</b>Measures PM2.5 for 30 seconds each cycle to smell smoke</dd></div>
+            <div><dt>U4</dt><dd><b>JSN-SR04T ultrasonic probe</b>Waterproof; measures the distance down to the water to catch a fast rise</dd></div>
+            <div><dt>U5</dt><dd><b>RFM95W LoRa radio</b>Sends the 26-byte report and a coarse heat frame to the gateway at 915 MHz</dd></div>
+            <div><dt>U6</dt><dd><b>bq24074 solar charger</b>Charges a 6600 mAh pack from a 6 V panel; 8 days with no sun</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>Sensor fusion</li><li>ESP32</li><li>LoRa</li><li>Thermal imaging</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/lentus-eye">Source</a></li>
+            <li><a href="https://github.com/battlettt/lentus-eye/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+        <article class="ai-card anim-rv" data-cat="hardware">
+          <span class="idx">13 / python ground monitoring</span>
+          <h3><a href="https://github.com/battlettt/permafrost-sentinel">Permafrost Sentinel</a></h3>
+          <p class="meta">Thaw and ground-movement watch for northern runways &middot; real ECCC weather, simulated ground, parts list ready</p>
+          <p class="desc">
+            A solar node at the edge of a runway reads five temperature probes buried down to 2 m and
+            an inclinometer on a post, sends one 29-byte LoRa packet an hour, and sleeps in between.
+            The server works out how deep the ground has thawed between the probes, forecasts the
+            season's deepest thaw with the <em>Stefan equation</em>, catches frost heave and thaw
+            settlement in the tilt after correcting for temperature, and drops probes that have
+            disconnected, stuck or drifted. The air temperatures are 22 years of real Inuvik and
+            Iqaluit records; the ground under them is a heat-conduction simulator, nothing has been
+            buried yet, and the repository says so.
+          </p>
+          <ul class="ai-stats">
+            <li><b>3.2 cm vs 23.1 cm</b><span>daily thaw-depth error, against reading the deepest warm probe</span></li>
+            <li><b>110 / 110</b><span>simulated heave and settlement events caught, median 4 days, 0 false alarms (0.5 degree threshold: 75)</span></li>
+            <li><b>13.3 cm vs 68.8 cm</b><span>error forecasting the season's deepest thaw from 15 July</span></li>
+          </ul>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="permafrost-sentinel" aria-label="View Permafrost Sentinel in 3D">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32-S3 PowerFeather V2</b>Wakes once an hour, reads everything, sends, then cuts power to the sensors and sleeps</dd></div>
+            <div><dt>U2</dt><dd><b>RFM95W LoRa radio, 915 MHz</b>Sends the 29-byte reading to a gateway; buried in the canister because it is only rated to -20 C</dd></div>
+            <div><dt>U3</dt><dd><b>Murata SCA3300 inclinometer</b>Sits on the post and measures tilt to a few thousandths of a degree as the ground heaves or settles</dd></div>
+            <div><dt>T1&ndash;T5</dt><dd><b>DS18B20 probes at 0.25 to 2.0 m</b>Give the temperature profile that locates the thaw front</dd></div>
+            <div><dt>BT1</dt><dd><b>LiFePO4 cell with a 103AT thermistor</b>Runs about 480 mAh a year; the charger refuses to charge it below 0 C</dd></div>
+            <div><dt>PV1</dt><dd><b>6 V solar panel</b>Tops the cell up in summers when the canister thaws</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>ESP32-S3</li><li>LoRa</li><li>Heat transfer</li><li>CUSUM</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/permafrost-sentinel">Source</a></li>
+            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="hw-next rv">
+        <h3>Unpopulated footprints</h3>
+        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does, and each has a draft manual in the <a class="hw-inline" href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">build book</a>.</p>
+        <ul class="hw-dnp">
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p><p class="hw-3d" hidden><button type="button" data-hw3d="polaris-nav" aria-label="View Polaris Nav draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Northern Medic</h4><p class="what">Casualty vitals and cold-chain monitoring</p><p class="uses">A vitals patch (heart rate, SpO2, skin temperature) and fridge probes report over a mesh to a triage screen</p><p class="hw-3d" hidden><button type="button" data-hw3d="northern-medic" aria-label="View Northern Medic draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>SpaceWatch</h4><p class="what">Backyard satellite tracking that flags manoeuvres</p><p class="uses">Telescope, astronomy camera and a GPS-timed shutter measure where satellites really are</p><p class="hw-3d" hidden><button type="button" data-hw3d="spacewatch" aria-label="View SpaceWatch draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>BeaconHunter</h4><p class="what">Finds distress beacons for search and rescue</p><p class="uses">A drone-mounted antenna array and SDR take bearings on 406 MHz beacons, receive only</p><p class="hw-3d" hidden><button type="button" data-hw3d="beaconhunter" aria-label="View BeaconHunter draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>ColdCell</h4><p class="what">Self-heating battery for Arctic drones</p><p class="uses">Heater, cell temperature probes and a fuel-gauge chip keep the pack warm and predict its health</p><p class="hw-3d" hidden><button type="button" data-hw3d="coldcell" aria-label="View ColdCell draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>IceShield</h4><p class="what">Sea-ice hazard navigation for ships</p><p class="uses">A ship camera and marine radar are fused with satellite radar images of the ice ahead</p><p class="hw-3d" hidden><button type="button" data-hw3d="iceshield" aria-label="View IceShield draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Ottawa Protocol</h4><p class="what">Humanitarian demining rover, detection only</p><p class="uses">Metal detector, magnetometer and thermal camera on a rover, fused by ML; tested on inert targets only</p><p class="hw-3d" hidden><button type="button" data-hw3d="ottawa-protocol" aria-label="View Ottawa Protocol draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>EMSEC Auditor</h4><p class="what">Finds data leaking from your own rooms as radio</p><p class="uses">An SDR and near-field probes scan screens and cables for unintended emissions</p><p class="hw-3d" hidden><button type="button" data-hw3d="emsec-auditor" aria-label="View EMSEC Auditor draft in 3D">View draft in 3D</button><span></span></p></li>
+        <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p><p class="hw-3d" hidden><button type="button" data-hw3d="rangerlink" aria-label="View RangerLink draft in 3D">View draft in 3D</button><span></span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <details id="work" class="archive">
-  <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, hardware, money tools and more.</span></span>
+  <summary class="archive__toggle"><span class="wrap"><span><span class="archive__q">Want to dig further?</span> <span class="archive__a">Everything else I have built lives in the workshop, sorted by chapter: security, AI, data, money tools and more.</span></span>
     <span class="archive__btn" aria-hidden="true"><span class="archive__show">Open the workshop</span><span class="archive__hide">Close the workshop</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span></span></summary>
   <nav class="chapters" aria-label="Project chapters">
     <div class="wrap">
       <h2>Selected work</h2>
+      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>13</small></a>
       <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>6</small></a>
       <a href="#ai" style="--sw:var(--c-ai)"><i></i>AI/ML <small>4</small></a>
       <a href="#data" style="--sw:var(--c-data)"><i></i>Data <small>1</small></a>
@@ -1386,7 +1874,6 @@ footer a:hover{color:var(--accent)}
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
-      <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>13</small></a>
     </div>
   </nav>
 
@@ -1599,7 +2086,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">So the tooling has to be loud. Four projects: one that catches a model going stale before anyone notices, one that puts a trained detector in your browser, one that researches LLMs and recommends the right model for a task, and one that red-teams a system prompt against injection and jailbreak attacks and reports exactly where it breaks.</p>
 
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">07 / python mlops</span>
+          <span class="idx">20 / python mlops</span>
           <h3><a href="https://github.com/battlettt/driftwatch">Driftwatch</a></h3>
           <p class="meta">Drift detection &middot; shipped v0.2</p>
           <p class="desc">
@@ -1620,7 +2107,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">08 / typescript ml</span>
+          <span class="idx">21 / typescript ml</span>
           <h3><a href="https://github.com/battlettt/smishield">Smishield</a></h3>
           <p class="meta">SMS smishing detection &middot; shipped v1</p>
           <p class="desc">
@@ -1645,7 +2132,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">09 / javascript model research</span>
+          <span class="idx">22 / javascript model research</span>
           <h3><a href="https://github.com/battlettt/model-scout">Model Scout</a></h3>
           <p class="meta">Model research &amp; recommendation &middot; shipped v2</p>
           <p class="desc">
@@ -1662,7 +2149,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">10 / python red teaming</span>
+          <span class="idx">23 / python red teaming</span>
           <h3><a href="https://github.com/battlettt/promptsentry">PromptSentry</a></h3>
           <p class="meta">Prompt injection red teaming &middot; shipped v1</p>
           <p class="desc">
@@ -1710,7 +2197,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">It just quietly moves the average. One tool that profiles a table, runs quality rules, and flags drift run over run, so the problem gets caught before it reaches a dashboard.</p>
 
         <article class="ai-card anim-rv" data-cat="data">
-          <span class="idx">11 / python data quality</span>
+          <span class="idx">24 / python data quality</span>
           <h3><a href="https://github.com/battlettt/datahound">DataHound</a></h3>
           <p class="meta">Data quality &amp; drift &middot; shipped v1</p>
           <p class="desc">
@@ -1780,7 +2267,7 @@ footer a:hover{color:var(--accent)}
         </svg>
 
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">12 / python applied ai</span>
+          <span class="idx">25 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/course-compass">Course Compass</a></h3>
           <p class="meta">School hub and grounded study companion &middot; v0.2</p>
           <p class="desc">
@@ -1807,7 +2294,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">13 / python applied ai</span>
+          <span class="idx">26 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/senior-scam-shield">Senior Scam Shield</a></h3>
           <p class="meta">Multi-channel scam detector &middot; shipped v1</p>
           <p class="desc">
@@ -1823,7 +2310,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">14 / python applied ai</span>
+          <span class="idx">27 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/codebase-atlas">Codebase Atlas</a></h3>
           <p class="meta">Codebase onboarding intelligence &middot; shipped v1</p>
           <p class="desc">
@@ -1839,7 +2326,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="ai">
-          <span class="idx">15 / python applied ai</span>
+          <span class="idx">28 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/marketplace-trust">Marketplace Trust</a></h3>
           <p class="meta">Secondhand trust toolkit &middot; shipped v1</p>
           <p class="desc">
@@ -1943,7 +2430,7 @@ footer a:hover{color:var(--accent)}
         </div>
 
         <article class="ai-card anim-rv" data-cat="music">
-          <span class="idx">16 / python music</span>
+          <span class="idx">29 / python music</span>
           <h3><a href="https://github.com/battlettt/playlist-analyzer">Playlist Analyzer</a></h3>
           <p class="meta">Playlist analysis &amp; harmonic mixing &middot; shipped v1</p>
           <p class="desc">
@@ -2015,7 +2502,7 @@ footer a:hover{color:var(--accent)}
         </div>
 
         <article class="ai-card anim-rv" data-cat="entrepreneurship">
-          <span class="idx">17 / python entrepreneurship</span>
+          <span class="idx">30 / python entrepreneurship</span>
           <h3><a href="https://github.com/battlettt/startup-cost-calculator">Startup Cost Calculator</a></h3>
           <p class="meta">Startup cost estimation &middot; shipped v1</p>
           <p class="desc">
@@ -2088,7 +2575,7 @@ footer a:hover{color:var(--accent)}
         </div>
 
         <article class="ai-card anim-rv" data-cat="money">
-          <span class="idx">18 / python money tools</span>
+          <span class="idx">31 / python money tools</span>
           <h3><a href="https://github.com/battlettt/coop-offer-comparator">Co-op Offer Comparator</a></h3>
           <p class="meta">Co-op offer comparison by take-home pay &middot; shipped v1</p>
           <p class="desc">
@@ -2125,7 +2612,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">One CLI that catches a breaking change before it becomes a release-note apology.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">19 / typescript devtools</span>
+          <span class="idx">32 / typescript devtools</span>
           <h3><a href="https://github.com/battlettt/semver-guard">Semver Guard</a></h3>
           <p class="meta">Breaking-change detection &middot; shipped v6</p>
           <p class="desc">
@@ -2154,7 +2641,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">A small pipeline that turns public schedule and realtime feeds into an auditable reliability report.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">20 / python data pipeline</span>
+          <span class="idx">33 / python data pipeline</span>
           <h3><a href="https://github.com/battlettt/transit-pulse">Transit Pulse</a></h3>
           <p class="meta">GTFS reliability analytics &middot; shipped v3</p>
           <p class="desc">
@@ -2177,7 +2664,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">21 / python automation</span>
+          <span class="idx">34 / python automation</span>
           <h3><a href="https://github.com/battlettt/pagepilot">PagePilot</a></h3>
           <p class="meta">Browser automation agent &middot; shipped v1</p>
           <p class="desc">
@@ -2194,7 +2681,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">22 / python git history</span>
+          <span class="idx">35 / python git history</span>
           <h3><a href="https://github.com/battlettt/gitwhy">GitWhy</a></h3>
           <p class="meta">Code history reader &middot; shipped v1</p>
           <p class="desc">
@@ -2223,7 +2710,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">A fraud detector built to be killed, and the platform that keeps proving it survives.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">23 / go streaming</span>
+          <span class="idx">36 / go streaming</span>
           <h3><a href="https://github.com/battlettt/cardsharp">cardsharp</a></h3>
           <p class="meta">Real-time card fraud detection on Kafka &middot; exactly-once</p>
           <p class="desc">
@@ -2248,7 +2735,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">24 / kubernetes platform</span>
+          <span class="idx">37 / kubernetes platform</span>
           <h3><a href="https://github.com/battlettt/nightshift">nightshift</a></h3>
           <p class="meta">GitOps platform for cardsharp &middot; SLOs, autoscaling, chaos</p>
           <p class="desc">
@@ -2280,7 +2767,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">A shared whiteboard where a dropped connection costs nobody their work.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">25 / typescript realtime</span>
+          <span class="idx">38 / typescript realtime</span>
           <h3><a href="https://github.com/battlettt/scrawl">scrawl</a></h3>
           <p class="meta">Live multiplayer whiteboard &middot; hand-written CRDT &middot; live on Render</p>
           <p class="desc">
@@ -2313,7 +2800,7 @@ footer a:hover{color:var(--accent)}
         <p class="thesis">A database written from scratch, then crashed 25,500 times to prove every saved write survives.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">26 / go storage engine</span>
+          <span class="idx">39 / go storage engine</span>
           <h3><a href="https://github.com/battlettt/brownout">brownout</a></h3>
           <p class="meta">Key-value database from scratch &middot; LSM tree, Redis protocol</p>
           <p class="desc">
@@ -2352,7 +2839,7 @@ footer a:hover{color:var(--accent)}
 
       <div class="bento">
         <article class="bx b-1 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">27</span><span class="badge live">Live beta</span></div>
+          <div class="bx__top"><span class="bx__idx">40</span><span class="badge live">Live beta</span></div>
           <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
           <p class="meta">B2B SaaS on Next.js, Postgres, Stripe</p>
           <p class="desc">
@@ -2376,7 +2863,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-2 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">28</span><span class="badge live">Live</span></div>
+          <div class="bx__top"><span class="bx__idx">41</span><span class="badge live">Live</span></div>
           <h3><a href="https://memory-time.vercel.app">Memory Time</a></h3>
           <p class="meta">React Native, Expo, Supabase</p>
           <p class="desc">
@@ -2399,7 +2886,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-3 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">29</span><span class="badge">In delivery</span></div>
+          <div class="bx__top"><span class="bx__idx">42</span><span class="badge">In delivery</span></div>
           <h3><a href="https://github.com/battlettt/departure-handover">Departure Handover</a></h3>
           <p class="meta">Python knowledge extraction</p>
           <p class="desc">
@@ -2420,7 +2907,7 @@ footer a:hover{color:var(--accent)}
         </article>
 
         <article class="bx b-4 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">30</span><span class="badge">Prototype</span></div>
+          <div class="bx__top"><span class="bx__idx">43</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
           <p class="meta">PostGIS, Expo geofencing</p>
           <p class="desc">
@@ -2502,7 +2989,7 @@ footer a:hover{color:var(--accent)}
       </div>
 
       <article class="ai-card anim-rv" data-cat="focus">
-          <span class="idx">32 / python focus</span>
+          <span class="idx">45 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
           <p class="meta">Timed focus sessions and a weekly review &middot; shipped v1</p>
           <p class="desc">
@@ -2528,476 +3015,6 @@ footer a:hover{color:var(--accent)}
     </div>
   </section>
 
-  <!-- ═════════ HARDWARE ═════════
-       Built boards first, each with its parts as reference designators and
-       what each part does. Planned builds below as DNP footprints. -->
-  <section class="ch anim-ch" id="hardware" aria-labelledby="hw-h">
-    <div class="wrap">
-      <div class="ai-open rv">
-        <p class="fig">Fig. 1 <b>&bull;</b> parts and wires</p>
-        <h2 id="hw-h">Software that needs <span>a soldering iron.</span></h2>
-        <p class="thesis">Each of these only means something once it is wired to a sensor. The code runs first on a laptop against simulated parts, so the logic is tested before anything is bought, and every board lists what each part actually does.</p>
-        <p class="hw-book"><a href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">Open the build book</a><span>Step-by-step assembly for every board here, built and planned, picture first like a model kit manual.</span></p>
-      </div>
-
-      <div class="hw-built">
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">33 / python sensor fusion</span>
-          <h3><a href="https://github.com/battlettt/aurora-picket">Aurora Picket</a></h3>
-          <p class="meta">Arctic under-ice sensor node &middot; simulated end to end, parts list ready</p>
-          <p class="desc">
-            A node frozen into sea ice that listens for ships under it and checks what it hears
-            against what ships report over AIS. Its fusion layer, TrustFuse, scores each sensor's
-            health live, refuses to label sounds it has never heard, and reports <em>BLIND</em>
-            instead of all clear when the hydrophone ices over. It flags dark ships, fake AIS
-            tracks, spoofed positions and GNSS jamming or spoofing, and each report fits in one
-            340-byte Iridium satellite message. Built around the gap DND's Canadian Arctic Suite
-            of Sensors project describes. The results come from a simulator anchored to published
-            Arctic noise measurements; nothing has been in the water yet, and the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>10 / 10</b><span>simulated dark ships found with 0 false alarms (naive fusion: 40)</span></li>
-            <li><b>5 / 5</b><span>each of GNSS jamming, GNSS spoofing and spoofed AIS caught</span></li>
-            <li><b>100%</b><span>of hydrophone faults reported as blind, not as an empty sea</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>H1</dt><dd><b>Hydrophone (Aquarian H2a)</b>Hears propellers, ice and whales under the water</dd></div>
-            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the sound classifier, the fusion engine and the power manager on the node</dd></div>
-            <div><dt>U2</dt><dd><b>24-bit USB audio interface</b>Powers the hydrophone and digitises it with enough headroom for a ship passing close</dd></div>
-            <div><dt>U3</dt><dd><b>RTL-SDR at 162 MHz</b>Receives AIS, the positions ships broadcast, to compare against what is heard</dd></div>
-            <div><dt>U4</dt><dd><b>u-blox NEO-M9N GNSS</b>Gives time and position, and its RF data shows when GPS is jammed or spoofed</dd></div>
-            <div><dt>LS1</dt><dd><b>Piezo disc and amplifier</b>Plays a test tone into the water; when the tone vanishes, the hydrophone is iced</dd></div>
-            <div><dt>BT1</dt><dd><b>LiFePO4, heater and temperature probes</b>Keep the battery warm enough to work and never charge it below 0 &deg;C</dd></div>
-            <div><dt>U5</dt><dd><b>RockBLOCK Iridium modem (optional)</b>Sends alerts by satellite where there is no cell signal</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>Raspberry Pi</li><li>Signal processing</li><li>AIS</li><li>GNSS integrity</li><li>Iridium</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/aurora-picket">Source</a></li>
-            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">34 / c embedded</span>
-          <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
-          <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
-          <p class="desc">
-            An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minutes,
-            buffers the reading in memory that survives deep sleep, and uploads hourly over MQTT
-            with per-device TLS certificates. A reading is forgotten only after the broker
-            acknowledges it, so a dead router loses nothing. The Go backend stores readings in
-            TimescaleDB and fits each pot's drying curve to <em>warn a day before</em> the soil
-            goes dry, through a free self-hosted push service. Drivers sit behind a hardware
-            abstraction layer; OTA updates check a SHA-256 and roll back if the new image
-            cannot publish. Nothing has run on a physical board yet, and the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>99.6%</b><span>of 510 simulated dry spells warned 6+ hours ahead (plain threshold: after)</span></li>
-            <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
-            <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
-          </ul>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty">View in 3D</button><span>Spin it, pull it apart, click any part to see what it does.</span></p>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
-            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Measures soil moisture; powered for only 100 ms per reading to save the battery</dd></div>
-            <div><dt>U2</dt><dd><b>BH1750 light sensor</b>Light drives how fast a pot dries, so it feeds the forecast</dd></div>
-            <div><dt>U3</dt><dd><b>SHT31 air sensor</b>Temperature and humidity tell hot-and-sunny drying apart from a fault</dd></div>
-            <div><dt>BT1</dt><dd><b>2000 mAh LiPo</b>Runs the node off-grid; the cited power budget puts it near a year per charge</dd></div>
-          </dl>
-          <ul class="tags"><li>C</li><li>ESP-IDF</li><li>MQTT over TLS</li><li>Go</li><li>TimescaleDB</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
-            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
-            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">35 / python computer vision</span>
-          <h3><a href="https://github.com/battlettt/signature-mirror">Signature Mirror</a></h3>
-          <p class="meta">Drone's-eye camouflage check, visible and thermal &middot; runs offline on a laptop, field demo written</p>
-          <p class="desc">
-            Photograph a vehicle, tent or fighting position from where a scout or drone would see it,
-            box what you are hiding, and add a FLIR Lepton thermal frame if you have one. Nine
-            visible measurements (CIEDE2000 colour, colour mix, texture, straight edges, outline,
-            saliency, shine) feed a model fitted on real images, then the app names each
-            <em>tell</em> with a fix and estimates the range at which common drone cameras have
-            enough pixels to spot it. The model learned from camouflaged animals and everyday
-            salient objects, not military photos, and the thermal score is a rule rather than a
-            fitted model; the repository says both.
-          </p>
-          <ul class="ai-stats">
-            <li><b>0.883</b><span>ROC AUC, cross-validated on 978 real images with ground-truth masks</span></li>
-            <li><b>0.828</b><span>AUC on a dataset it never trained on (COD10K)</span></li>
-            <li><b>100 &rarr; 22</b><span>bundled sample: an exposed vehicle, then the same scene netted and cooled</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>C1</dt><dd><b>Phone or USB webcam</b>Takes the visible photo from the observer's position</dd></div>
-            <div><dt>C2</dt><dd><b>FLIR Lepton 3.5 on a PureThermal board</b>Streams radiometric frames, a temperature for every pixel, so the app can say how far above the background the target runs</dd></div>
-            <div><dt>U1</dt><dd><b>Laptop</b>Runs the analysis with no network, so it works in the field</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>OpenCV</li><li>Thermal imaging</li><li>Logistic regression</li><li>FastAPI</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/signature-mirror">Source</a></li>
-            <li><a href="https://github.com/battlettt/signature-mirror/blob/main/results/eval.md">Evaluation</a></li>
-            <li><a href="https://github.com/battlettt/signature-mirror/blob/main/HARDWARE_DEMO.md">Field demo</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">36 / python sensor logging</span>
-          <h3><a href="https://github.com/battlettt/lot-witness">Lot Witness</a></h3>
-          <p class="meta">Storage-climate record for every ammunition lot &middot; demo on real Petawawa weather, logger firmware written</p>
-          <p class="desc">
-            Propellant uses up its stabilizer faster when it is hot, but surveillance testing is
-            scheduled by calendar age. Cheap loggers in each magazine and container feed a server
-            that follows every lot through its moves, integrates the heat it has lived through
-            (Arrhenius kinetics, with gaps in logging counted against it), corrects itself to any
-            lab results, and ranks lots in <em>issue order</em>: least life left goes first. The
-            weather is real ERA5 history for CFB Petawawa; the storage sites, lots and lab results
-            are simulated from it, and the kinetic profiles are illustrative until replaced with
-            a propellant's own test data.
-          </p>
-          <ul class="ai-stats">
-            <li><b>2x</b><span>faster ageing in an unshaded container than in a climate-controlled magazine, despite a colder average</span></li>
-            <li><b>33 h</b><span>of 25 &deg;C storage life used by one hour at the container's 48 &deg;C peak</span></li>
-            <li><b>OK &rarr; Overdue</b><span>two lab results move a 40 mm lot from 45 years left to past its threshold</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32 board</b>Wakes every 10 minutes, keeps up to 1,000 readings while Wi-Fi is down, posts them with its own token</dd></div>
-            <div><dt>U2</dt><dd><b>Sensirion SHT45</b>Measures temperature to 0.1 &deg;C and humidity, the two things that age propellant</dd></div>
-            <div><dt>J1</dt><dd><b>USB loggers (optional)</b>Existing Elitech, Lascar or HOBO loggers work too: their CSV exports import as they are</dd></div>
-            <div><dt>BT1</dt><dd><b>18650 cell</b>Deep sleep between readings lets a node run off-grid in a magazine</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>ESP32</li><li>Arrhenius kinetics</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/lot-witness">Source</a></li>
-            <li><a href="https://github.com/battlettt/lot-witness#measured-results">Results</a></li>
-            <li><a href="https://github.com/battlettt/lot-witness/blob/main/HARDWARE_DEMO.md">Logger build</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">37 / python flood sensing</span>
-          <h3><a href="https://github.com/battlettt/sandbag-sense">Sandbag Sense</a></h3>
-          <p class="meta">Seepage and creep alarms for temporary flood walls &middot; real 2019 Ottawa River levels, simulated wall</p>
-          <p class="desc">
-            Sandbag walls built in a flood are watched by people walking them, and seeps start
-            between patrols. One node every 20 m measures moisture at the landward toe and the
-            lean of the wall. Each node learns its own segment's response to the river, then a
-            CUSUM flags moisture rising faster than the water explains, and the
-            <em>inverse-velocity</em> method forecasts when an accelerating lean will fail. Every
-            hour on the timeline uses only data up to that hour. The river is real Water Survey
-            of Canada data; the wall, sensors and failures are simulated.
-          </p>
-          <ul class="ai-stats">
-            <li><b>219 / 219</b><span>injected wall failures warned before breach across 200 simulated floods</span></li>
-            <li><b>23.8 h</b><span>median warning before breach, time to move a section and bags</span></li>
-            <li><b>0.19%</b><span>of healthy-wall hours with a false alarm, about one per two floods</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32 board</b>Reads both sensors every 10 minutes, buffers while offline, posts over a phone hotspot</dd></div>
-            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Pushed into the landward toe where seepage shows first; powered only while reading</dd></div>
-            <div><dt>U2</dt><dd><b>ADXL345 accelerometer</b>Strapped to a stake through the top course, so it leans when the wall does</dd></div>
-            <div><dt>BT1</dt><dd><b>18650 cell</b>Runs the node for a flood season without mains power</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Change detection</li><li>ESP32</li><li>Hydrometric data</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/sandbag-sense">Source</a></li>
-            <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/results/eval.md">Evaluation</a></li>
-            <li><a href="https://github.com/battlettt/sandbag-sense/blob/main/HARDWARE_DEMO.md">Node build</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">38 / python radio, receive only</span>
-          <h3><a href="https://github.com/battlettt/emcon-mirror">EMCON Mirror</a></h3>
-          <p class="meta">Hear your command post the way the enemy does &middot; synthetic captures, RTL-SDR demo written</p>
-          <p class="desc">
-            A $40 receiver a kilometre out records what a command post radiates; EMCON Mirror
-            finds every emitter in the sweep, its power, airtime and schedule, estimates how far
-            a ground direction finder and a drone-borne receiver could detect it, and flags
-            phones and consumer radios that should not be on. Sliders show what cutting power,
-            traffic or the schedule would buy. It never transmits and never decodes content.
-            The accuracy figures come from simulated captures with known emitters; real
-            recordings are the next test, and the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>0</b><span>false emitters in 200 captures; every emitter 20 dB above the noise found</span></li>
-            <li><b>1.3 dB</b><span>median error estimating transmit power when the antenna height is known</span></li>
-            <li><b>92 &rarr; 20</b><span>demo post's detectability by ground DF after four fixes; a drone still hears it</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives only: rtl_power sweeps the bands every 2 seconds and records the energy in each slice</dd></div>
-            <div><dt>A1</dt><dd><b>Dipole or discone antenna</b>Hears VHF nets, UHF links and phone uplinks from one spot</dd></div>
-            <div><dt>U2</dt><dd><b>Laptop</b>Runs the analysis and the what-if sliders</dd></div>
-            <div><dt>X1</dt><dd><b>Two FRS walkie-talkies</b>Play the command post's net in the demo, on licence-free channels</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>Software-defined radio</li><li>RF propagation</li><li>FastAPI</li><li>Canvas</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/emcon-mirror">Source</a></li>
-            <li><a href="https://github.com/battlettt/emcon-mirror#measured-results">Results</a></li>
-            <li><a href="https://github.com/battlettt/emcon-mirror/blob/main/HARDWARE_DEMO.md">Receiver demo</a></li>
-          </ul>
-        </article>
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">39 / python audio forensics</span>
-          <h3><a href="https://github.com/battlettt/codec-ghost">Codec Ghost</a></h3>
-          <p class="meta">Deepfake voices on a radio net &middot; measured on public datasets, FRS demo written</p>
-          <p class="desc">
-            Telephone networks already screen for synthetic speech; nothing published covers
-            Codec2, analog FM or HF radio. Codec Ghost cuts a radio net into transmissions and
-            scores each one for a deepfake voice after it has passed through those channels,
-            then measures how badly a lab-grade detector holds up there. It never generates or
-            clones a voice: every spoofed clip comes from published anti-spoofing datasets.
-          </p>
-          <ul class="ai-stats">
-            <li><b>21% &rarr; 47%</b><span>a lab-grade detector's error rate, clean audio vs Codec2 radio; 50% is a coin toss</span></li>
-            <li><b>6 pts</b><span>error cut on Codec2 after fine-tuning with simulated radio channels in the loop</span></li>
-            <li><b>0&ndash;100%</b><span>spoofs let through at one threshold, by channel: each net type needs its own</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>RTL-SDR Blog V4</b>Receives FRS channel 8 and hands the demodulated audio to the detector</dd></div>
-            <div><dt>A1</dt><dd><b>Telescopic dipole</b>Arms set to about 15 cm, a quarter wave at 467 MHz</dd></div>
-            <div><dt>X1</dt><dd><b>Two FRS radios</b>Stand in for the net; one plays the test clips on air</dd></div>
-            <div><dt>U2</dt><dd><b>Laptop</b>Runs rtl_fm, the detector and the live dashboard</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Speech anti-spoofing</li><li>Codec2</li><li>Software-defined radio</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/codec-ghost">Source</a></li>
-            <li><a href="https://github.com/battlettt/codec-ghost#results">Results</a></li>
-            <li><a href="https://github.com/battlettt/codec-ghost/blob/main/HARDWARE_DEMO.md">Radio demo</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">40 / python evidence custody</span>
-          <h3><a href="https://github.com/battlettt/evidence-grade">Evidence Grade</a></h3>
-          <p class="meta">Ship tracks that stand up in court &middot; replay demo runs, Pi build written</p>
-          <p class="desc">
-            When a ship dumps oil or fishes illegally, AIS positions are often the main witness.
-            Evidence Grade signs each AIS message as it arrives, chains it to the last one, writes
-            it to an append-only log and anchors that log with third-party time-stamps. An
-            independent verifier then names the exact check and record that fail if anything was
-            altered. It is built toward the electronic-records rules in the Canada Evidence Act;
-            that is a design goal, not legal advice.
-          </p>
-          <ul class="ai-stats">
-            <li><b>7 / 7</b><span>tampering methods caught, from one edited record to a full rewrite by an insider holding the keys</span></li>
-            <li><b>16</b><span>checks the verifier runs, each naming the record that fails</span></li>
-            <li><b>1 click</b><span>evidence packet per vessel: track, custody chain, results and method statement</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Receives, signs and logs every message; serves the verifier</dd></div>
-            <div><dt>U2</dt><dd><b>ATECC608B secure element</b>Holds the signing key so it cannot be copied off the receiver</dd></div>
-            <div><dt>U3</dt><dd><b>u-blox GNSS with PPS</b>Gives a trusted clock to check every time-stamp against</dd></div>
-            <div><dt>U4</dt><dd><b>RTL-SDR or dAISy</b>Receives AIS at 162 MHz; the SDR also keeps raw IQ for an expert to re-check</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>COSE signatures</li><li>Merkle log</li><li>RFC 3161</li><li>AIS</li><li>Raspberry Pi</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/evidence-grade">Source</a></li>
-            <li><a href="https://github.com/battlettt/evidence-grade#threat-model">Threat model</a></li>
-            <li><a href="https://github.com/battlettt/evidence-grade/blob/main/HARDWARE_DEMO.md">Receiver build</a></li>
-          </ul>
-        </article>
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">41 / python radio, receive only</span>
-          <h3><a href="https://github.com/battlettt/jamwatch">JamWatch</a></h3>
-          <p class="meta">GNSS jamming map from aircraft broadcasts &middot; simulated traffic, receiver build written</p>
-          <p class="desc">
-            Airliners report in their ADS-B broadcasts how sure they are of their own position, and
-            that number drops when GPS is jammed. JamWatch reads it from a 1090 MHz receiver, gives
-            each aircraft one vote per map cell, learns and drops aircraft whose avionics always
-            report low, and only colours a cell red when a Beta-binomial test is confident. It then
-            places the jammer from <em>who was hit at which altitude</em>, since a ground jammer reaches
-            an airliner far further than a light aircraft, and checks for spoofing. Receive only.
-            The traffic and jammers are simulated; the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>0 vs 103</b><span>false red cells per jammer-free scenario, against the usual 10% rule</span></li>
-            <li><b>3.8 km</b><span>median error placing a jammer (averaging the bad reports: 27.1 km)</span></li>
-            <li><b>99.5%</b><span>of teleport-style spoofed aircraft caught; slow drag-off only 39%, stated as the limit</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>FlightAware Pro Stick Plus</b>Receives 1090 MHz ADS-B through its built-in filter and amplifier</dd></div>
-            <div><dt>A1</dt><dd><b>1090 MHz outdoor antenna and arrestor</b>Height sets range: every metre up adds aircraft at the horizon</dd></div>
-            <div><dt>U2</dt><dd><b>Raspberry Pi 5</b>Runs readsb and the map, rewritten every 5 minutes as GeoJSON</dd></div>
-            <div><dt>U3</dt><dd><b>u-blox NEO-M9N GNSS</b>The ground node: its own jamming indicator confirms what the aircraft show</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>ADS-B</li><li>Bayesian statistics</li><li>GNSS integrity</li><li>Raspberry Pi</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/jamwatch">Source</a></li>
-            <li><a href="https://github.com/battlettt/jamwatch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/jamwatch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">42 / python acoustic sensing</span>
-          <h3><a href="https://github.com/battlettt/city-watch">City Watch</a></h3>
-          <p class="meta">Passive drone detection on rooftops &middot; simulated fly-bys, node build and ESP32 firmware written</p>
-          <p class="desc">
-            Each rooftop node hears a drone three ways: its Remote ID broadcast, a jump in Wi-Fi
-            traffic on one channel (counted, never read), and the ladder of tones its propellers
-            make. Evidence adds up second by second, so a busy phone hotspot alone can never raise
-            an alert, engines and rooftop air-conditioners are learned and ignored, and a drone
-            whose sound comes from a different direction than its broadcast claims is flagged as a
-            <em>Remote ID mismatch</em>. Nodes share detections over LoRa to cross bearings. It never
-            interferes with a drone. The audio is simulated; the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>67% vs 50%</b><span>of 48 simulated fly-bys caught, fused against the best single sensor</span></li>
-            <li><b>0</b><span>false alerts in 20 drone-free minutes with an air-conditioner, mower, birds and a hotspot</span></li>
-            <li><b>~100 m</b><span>rotor-sound range in city noise, the stated limit of one node</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>MK1</dt><dd><b>ReSpeaker USB 4-mic array</b>Hears the rotor harmonics and gives their bearing from four raw microphone channels</dd></div>
-            <div><dt>U1</dt><dd><b>ESP32-C3</b>Receives Remote ID broadcasts over Bluetooth and Wi-Fi Beacon</dd></div>
-            <div><dt>U2</dt><dd><b>ESP32-S3</b>Counts Wi-Fi frames per channel, never their contents</dd></div>
-            <div><dt>U3</dt><dd><b>Raspberry Pi 5</b>Fuses the three once a second and logs every decision</dd></div>
-            <div><dt>U4</dt><dd><b>RFM95W LoRa radio</b>Shares 24-byte detections with other roofs to cross bearings</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>Signal processing</li><li>Remote ID</li><li>ESP32</li><li>LoRa</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/city-watch">Source</a></li>
-            <li><a href="https://github.com/battlettt/city-watch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/city-watch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">43 / python supply-chain provenance</span>
-          <h3><a href="https://github.com/battlettt/maple-trace">Maple Trace</a></h3>
-          <p class="meta">Tags that prove a part is genuine &middot; NXP test vectors matched, simulated supply chain, station build written</p>
-          <p class="desc">
-            Each part carries an NTAG 424 DNA tag that writes a fresh, AES-signed URL every time it
-            is read, with keys that never leave the chip. A Raspberry Pi reader station checks that
-            message and its read counter, then the part's custody record: where it was made and every
-            hand-over since, each event hash-chained and signed with a key held in an ATECC608 secure
-            element. It catches cloned tags, <em>replayed URLs</em>, edited or rolled-back records and
-            genuine tags moved onto fakes. Two attacks still get through, and the benchmark measures
-            them. The cryptography matches NXP's published examples; the supply chain is simulated,
-            and the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>100% vs 6.7%</b><span>of 3,750 simulated attacks caught, against a UID allow-list</span></li>
-            <li><b>0 / 9,786</b><span>genuine scans wrongly rejected</span></li>
-            <li><b>8 / 8</b><span>NXP AN12196 worked examples matched byte for byte</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Runs the reader station, keeps the custody records and checks every tap</dd></div>
-            <div><dt>U2</dt><dd><b>PN532 NFC reader</b>Reads each tag's signed URL over I2C</dd></div>
-            <div><dt>U3</dt><dd><b>ATECC608 secure element</b>Makes and keeps the station's P-256 signing key; the key never leaves the chip</dd></div>
-            <div><dt>U4</dt><dd><b>SSD1306 OLED</b>Shows PASS or FAIL, and why, to the person holding the part</dd></div>
-            <div><dt>T1</dt><dd><b>NTAG 424 DNA tags</b>One per part; each signs every read with its own AES key and a counter</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>NFC</li><li>AES-CMAC</li><li>ECDSA</li><li>Raspberry Pi</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/maple-trace">Source</a></li>
-            <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/maple-trace/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">44 / python early warning</span>
-          <h3><a href="https://github.com/battlettt/lentus-eye">Lentus Eye</a></h3>
-          <p class="meta">Solar fire and flash-flood post &middot; real air and stream data, simulated fires, firmware compiles</p>
-          <p class="desc">
-            A solar post with a thermal camera on a hillside, a particle sensor in the air and an
-            ultrasonic probe over a creek, reporting every 5 minutes over LoRa. Each pixel learns
-            what it normally reads at that time of day, so a rock that bakes every afternoon is not
-            news but a hotspot that stays and grows is. Smoke is judged against neighbouring nodes,
-            so <em>regional wildfire haze</em> cancels out. Every alert says why it fired. The air
-            comes from real 2023 Toronto smoke-season data and the creek levels are real; the fires
-            are simulated, and the repository says so. It was never tested with real fire.
-          </p>
-          <ul class="ai-stats">
-            <li><b>26 / 26</b><span>simulated hillside fires caught, a median 15 minutes after ignition (hot-pixel rule: 30)</span></li>
-            <li><b>0.15 vs 0.98</b><span>false heat alerts per camera-day on clear days, against a 60 C hottest-pixel rule</span></li>
-            <li><b>1.45 to 0.36</b><span>false smoke alerts per node-day on real wildfire-haze days, against a 35 ug/m3 rule</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32-S3 Feather</b>Wakes every 5 minutes, reads the sensors, sends the report and sleeps</dd></div>
-            <div><dt>U2</dt><dd><b>MLX90640 thermal camera</b>A 32 by 24 heat picture of the slope; stays on so its readings stay stable</dd></div>
-            <div><dt>U3</dt><dd><b>SPS30 particle sensor</b>Measures PM2.5 for 30 seconds each cycle to smell smoke</dd></div>
-            <div><dt>U4</dt><dd><b>JSN-SR04T ultrasonic probe</b>Waterproof; measures the distance down to the water to catch a fast rise</dd></div>
-            <div><dt>U5</dt><dd><b>RFM95W LoRa radio</b>Sends the 26-byte report and a coarse heat frame to the gateway at 915 MHz</dd></div>
-            <div><dt>U6</dt><dd><b>bq24074 solar charger</b>Charges a 6600 mAh pack from a 6 V panel; 8 days with no sun</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>Sensor fusion</li><li>ESP32</li><li>LoRa</li><li>Thermal imaging</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/lentus-eye">Source</a></li>
-            <li><a href="https://github.com/battlettt/lentus-eye/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-        <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">45 / python ground monitoring</span>
-          <h3><a href="https://github.com/battlettt/permafrost-sentinel">Permafrost Sentinel</a></h3>
-          <p class="meta">Thaw and ground-movement watch for northern runways &middot; real ECCC weather, simulated ground, parts list ready</p>
-          <p class="desc">
-            A solar node at the edge of a runway reads five temperature probes buried down to 2 m and
-            an inclinometer on a post, sends one 29-byte LoRa packet an hour, and sleeps in between.
-            The server works out how deep the ground has thawed between the probes, forecasts the
-            season's deepest thaw with the <em>Stefan equation</em>, catches frost heave and thaw
-            settlement in the tilt after correcting for temperature, and drops probes that have
-            disconnected, stuck or drifted. The air temperatures are 22 years of real Inuvik and
-            Iqaluit records; the ground under them is a heat-conduction simulator, nothing has been
-            buried yet, and the repository says so.
-          </p>
-          <ul class="ai-stats">
-            <li><b>3.2 cm vs 23.1 cm</b><span>daily thaw-depth error, against reading the deepest warm probe</span></li>
-            <li><b>110 / 110</b><span>simulated heave and settlement events caught, median 4 days, 0 false alarms (0.5 degree threshold: 75)</span></li>
-            <li><b>13.3 cm vs 68.8 cm</b><span>error forecasting the season's deepest thaw from 15 July</span></li>
-          </ul>
-          <p class="hw-bom-h">How the hardware is used</p>
-          <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32-S3 PowerFeather V2</b>Wakes once an hour, reads everything, sends, then cuts power to the sensors and sleeps</dd></div>
-            <div><dt>U2</dt><dd><b>RFM95W LoRa radio, 915 MHz</b>Sends the 29-byte reading to a gateway; buried in the canister because it is only rated to -20 C</dd></div>
-            <div><dt>U3</dt><dd><b>Murata SCA3300 inclinometer</b>Sits on the post and measures tilt to a few thousandths of a degree as the ground heaves or settles</dd></div>
-            <div><dt>T1&ndash;T5</dt><dd><b>DS18B20 probes at 0.25 to 2.0 m</b>Give the temperature profile that locates the thaw front</dd></div>
-            <div><dt>BT1</dt><dd><b>LiFePO4 cell with a 103AT thermistor</b>Runs about 480 mAh a year; the charger refuses to charge it below 0 C</dd></div>
-            <div><dt>PV1</dt><dd><b>6 V solar panel</b>Tops the cell up in summers when the canister thaws</dd></div>
-          </dl>
-          <ul class="tags"><li>Python</li><li>ESP32-S3</li><li>LoRa</li><li>Heat transfer</li><li>CUSUM</li></ul>
-          <ul class="go">
-            <li><a href="https://github.com/battlettt/permafrost-sentinel">Source</a></li>
-            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/docs/HARDWARE.md">Parts and build</a></li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="hw-next rv">
-        <h3>Unpopulated footprints</h3>
-        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does, and each has a draft manual in the <a class="hw-inline" href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">build book</a>.</p>
-        <ul class="hw-dnp">
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Northern Medic</h4><p class="what">Casualty vitals and cold-chain monitoring</p><p class="uses">A vitals patch (heart rate, SpO2, skin temperature) and fridge probes report over a mesh to a triage screen</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>SpaceWatch</h4><p class="what">Backyard satellite tracking that flags manoeuvres</p><p class="uses">Telescope, astronomy camera and a GPS-timed shutter measure where satellites really are</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>BeaconHunter</h4><p class="what">Finds distress beacons for search and rescue</p><p class="uses">A drone-mounted antenna array and SDR take bearings on 406 MHz beacons, receive only</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>ColdCell</h4><p class="what">Self-heating battery for Arctic drones</p><p class="uses">Heater, cell temperature probes and a fuel-gauge chip keep the pack warm and predict its health</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>IceShield</h4><p class="what">Sea-ice hazard navigation for ships</p><p class="uses">A ship camera and marine radar are fused with satellite radar images of the ice ahead</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>Ottawa Protocol</h4><p class="what">Humanitarian demining rover, detection only</p><p class="uses">Metal detector, magnetometer and thermal camera on a rover, fused by ML; tested on inert targets only</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>EMSEC Auditor</h4><p class="what">Finds data leaking from your own rooms as radio</p><p class="uses">An SDR and near-field probes scan screens and cables for unintended emissions</p></li>
-        <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
   </details>
 </main>
 

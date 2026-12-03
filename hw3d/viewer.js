@@ -1,7 +1,8 @@
 // Interactive 3D viewer for the Hardware chapter. Loaded only when someone presses "View in 3D".
 import * as T from './three.module.min.js';
 
-const MODELS = { thirsty: () => import('./models/thirsty.js') };
+const FILES = { pi: ['maple-trace', 'jamwatch', 'evidence-grade', 'city-watch', 'aurora-picket'], esp: ['sandbag-sense', 'lot-witness', 'lentus-eye', 'permafrost-sentinel'], laptop: ['signature-mirror', 'emcon-mirror', 'codec-ghost'], planned: ['polaris-nav', 'northern-medic', 'spacewatch', 'beaconhunter', 'coldcell', 'iceshield', 'ottawa-protocol', 'emsec-auditor', 'rangerlink'] };
+const load = id => { for (const f in FILES) if (FILES[f].includes(id)) return import(`./models/${f}.js`).then(m => m.models[id]); return import('./models/thirsty.js'); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
@@ -11,7 +12,7 @@ function loadCss() {
 }
 
 export async function open(id, opener) {
-  const [model] = await Promise.all([MODELS[id](), loadCss()]);
+  const [model] = await Promise.all([load(id), loadCss()]);
   const info = model.info, D = el('dialog', 'hw3d'); D.setAttribute('aria-labelledby', 'hw3d-t');
   D.innerHTML = `<div class="hw3d-stage"><canvas tabindex="0" role="img"></canvas><p class="hw3d-hint">Drag to spin, scroll or pinch to zoom, click a part</p><p class="hw3d-err" hidden>This browser could not start 3D graphics. The parts list still works.</p>
   <div class="hw3d-tools"><label>Pull apart<input type="range" min="0" max="100" value="0"></label><button type="button" data-a="reset">Reset view</button></div></div>
@@ -100,7 +101,7 @@ function start(canvas, model, info, onPick, hint) {
   const ro = new ResizeObserver(size); ro.observe(canvas); size();
   const X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), q = new T.Quaternion();
   const turn = (dx, dy) => { pivot.quaternion.premultiply(q.setFromAxisAngle(Y, dx)).premultiply(q.setFromAxisAngle(X, dy)); dirty = true; };
-  const zoom = f => { dist = T.MathUtils.clamp((want || dist) * f, fit * .12, fit * 2.2); want = null; dirty = true; };
+  const zoom = f => { dist = T.MathUtils.clamp((want || dist) * f, fit * .02, fit * 2.2); want = null; dirty = true; };
   const touched = () => { spin = false; hint.classList.add('off'); };
 
   // pointer: one finger or mouse turns in any direction, two fingers zoom, a tap picks
@@ -133,7 +134,7 @@ function start(canvas, model, info, onPick, hint) {
   function zoomTo(p) {
     const b = new T.Box3(), q0 = pivot.quaternion.clone(); touched(); pivot.quaternion.identity(); root.position.set(0, 0, 0); root.updateMatrixWorld(true); pivot.updateMatrixWorld(true);
     meshes.forEach(o => { if (o.userData.id === p) b.expandByObject(o); });
-    pivot.quaternion.copy(q0); b.getCenter(focusWant); want = T.MathUtils.clamp(b.getSize(v).length() / 2 / rad0 * fit * 1.25, fit * .14, fit * 1.3); dirty = true;
+    pivot.quaternion.copy(q0); b.getCenter(focusWant); want = T.MathUtils.clamp(b.getSize(v).length() / 2 / rad0 * fit * 1.25, fit * .03, fit * 1.3); dirty = true;
   }
   const grow = () => exWant * .42;   // step back as the parts spread out
   function explode(t) { const was = 1 + grow(); exWant = t; touched(); want = (want || dist) * (1 + grow()) / was; dirty = true; }
@@ -147,7 +148,7 @@ function start(canvas, model, info, onPick, hint) {
     if (want) { dist += (want - dist) * k; if (Math.abs(want - dist) < .2) { dist = want; want = null; } dirty = true; }
     if (focus.distanceToSquared(focusWant) > .01) { focus.lerp(focusWant, k); dirty = true; }
     if (!dirty) return; dirty = false;
-    root.position.copy(focus).negate(); cam.position.set(0, -dist * .025, dist); cam.updateMatrixWorld(); R.render(scene, cam);
+    root.position.copy(focus).negate(); cam.position.set(0, -dist * .025, dist); cam.near = Math.max(.5, dist * .05); cam.far = dist + rad0 * 8; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); R.render(scene, cam);
   }
   raf = requestAnimationFrame(frame);
   function dispose() {
