@@ -18,7 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23111'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f6f5f1'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,600;1,400;1,500&family=Schibsted+Grotesk:wght@400;500;600&family=Ubuntu+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
 <style>
 /* ════════════════════════════════════════════════════════════════════
    Frame: editorial (ink on paper) for masthead, hero, footer.
@@ -1237,6 +1240,213 @@ html{scroll-padding-top:4.5rem}
 }
 /* ═══════════════════════ end ANIMATION SYSTEM ═══════════════════════ */
 </style>
+<style id="vibe-upgrade">
+/* ════════════════════════════════════════════════════════════════════
+   VISUAL & INTERACTION UPGRADE  ·  additive only, chapter worlds intact
+   1. Apache ECharts portfolio map (#stats) in the editorial frame
+   2. Anime.js staggered entrances & spring micro-interactions
+   3. React Bits-inspired 3D tilt glare + pixel shimmer (vanilla JS/CSS)
+   4. Watermelon UI & KokonutUI-inspired header, card & button polish
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── KokonutUI-inspired button & disclosure polish ── */
+.btn,.archive__btn,.try button,#hardware .hw-3d button,#security .sec-replay button{
+  position:relative;overflow:hidden;
+  transition:transform .28s var(--ease),background .22s ease,color .22s ease,border-color .22s ease,box-shadow .28s var(--ease);
+}
+.btn::after,.archive__btn::after,.try button::after,#hardware .hw-3d button::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);
+  transform:translateX(-125%);transition:transform .65s var(--ease);
+}
+.btn:hover::after,.archive__btn:hover::after,.try button:hover::after,#hardware .hw-3d button:hover::after{transform:translateX(125%)}
+.btn:hover{box-shadow:0 8px 20px -12px rgba(20,20,19,.45)}
+.btn svg{transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateY(2px)}
+.try button:hover{transform:translateY(-2px);box-shadow:0 8px 18px -12px rgba(20,20,19,.45)}
+.try button:active,#hardware .hw-3d button:active,#security .sec-replay button:active{transform:translateY(1px) scale(.98)}
+#hardware .hw-3d button:hover{transform:translateY(-1px)}
+#security .sec-replay button:hover{transform:translateY(-1px)}
+
+/* KokonutUI-style tactile pill on "More" disclosures, inheriting each chapter's palette */
+.more>summary{
+  padding:.35rem .95rem .35rem .85rem;border-radius:999px;
+  border:1px solid color-mix(in srgb,currentColor 26%,transparent);
+  background:color-mix(in srgb,currentColor 5%,transparent);
+  transition:background .22s ease,border-color .22s ease,transform .22s var(--ease);
+}
+.more>summary:hover{
+  text-decoration:none;
+  border-color:color-mix(in srgb,currentColor 52%,transparent);
+  background:color-mix(in srgb,currentColor 11%,transparent);
+}
+.more>summary:active{transform:scale(.98)}
+.more[open]>summary{
+  border-color:color-mix(in srgb,currentColor 45%,transparent);
+  background:color-mix(in srgb,currentColor 9%,transparent);
+}
+#security .more>summary{border-radius:2px;font-family:"Space Mono",var(--mono);font-size:.8125rem}
+#hardware .more>summary{border-radius:3px;font-family:"IBM Plex Mono",monospace;font-size:.8125rem}
+
+/* ── Watermelon UI-inspired section header & card polish ── */
+.op-head{padding-bottom:clamp(2rem,4.5vw,2.75rem)}
+.op-kick{
+  display:inline-flex;align-items:center;gap:.65rem;width:fit-content;
+  padding:.35rem .85rem;border-radius:999px;
+  border:1px solid var(--op-line);background:rgba(255,255,255,.03);
+}
+.fx-head{
+  max-width:none;display:grid;gap:1rem 3.5rem;align-items:end;
+  padding-bottom:clamp(1.75rem,3.5vw,2.5rem);border-bottom:1px solid color-mix(in srgb,var(--fx-ink) 20%,transparent);
+}
+.fx-kick{grid-column:1 / -1;margin-bottom:0 !important}
+.fx-head h2{margin:0}
+.fx-head > p:last-child{margin:0;max-width:36rem}
+@media (min-width:62rem){
+  .fx-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+
+/* Chapter index card rows: subtle KokonutUI lift + right arrow cue */
+.chidx a{
+  position:relative;padding:1.15rem 1.75rem 1.15rem .75rem;border-radius:8px;
+  transition:background .22s ease,color .2s ease,transform .25s var(--ease);
+}
+.chidx a::after{
+  content:"\2192";content:"\2192" / "";position:absolute;right:.75rem;top:50%;
+  transform:translate(-4px,-50%);opacity:0;font-size:1rem;color:var(--accent);
+  transition:opacity .22s ease,transform .25s var(--ease);
+}
+.chidx a:hover{background:var(--paper-2);transform:translateX(3px)}
+.chidx a:hover::after{opacity:1;transform:translate(0,-50%)}
+.chidx i{transition:transform .3s var(--spring)}
+
+/* Subtle ledger row polish */
+.ledger > div{transition:border-color .25s ease}
+.ledger > div:hover{border-bottom-color:var(--ink)}
+
+/* ── React Bits-inspired 3D tilt + spotlight glare + pixel shimmer ── */
+.rb-tilt{
+  --mx:50%;--my:50%;--rb-glare:0;
+  will-change:transform;
+  transform-style:preserve-3d;
+}
+.rb-tilt::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  opacity:var(--rb-glare);transition:opacity .3s var(--ease);
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 62%);
+}
+#opus .op-shot.rb-tilt::after{
+  background:radial-gradient(440px circle at var(--mx) var(--my),rgba(242,184,75,.16),transparent 60%);
+}
+#product .bx.rb-tilt{overflow:hidden}
+#product .bx.rb-tilt::after{
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.32),transparent 60%);
+}
+#hardware .hw-built .ai-card.rb-tilt{overflow:hidden}
+#hardware .hw-built .ai-card.rb-tilt::after{
+  /* hardware card already uses ::after for its corner mounting hole, so use .rb-sheen span */
+  background:radial-gradient(circle,#0b2a1e 0 32%,var(--gold) 36% 62%,transparent 66%);
+  opacity:1;inset:auto;top:.7rem;right:.7rem;width:.85rem;height:.85rem;border-radius:50%;z-index:auto;
+}
+.rb-sheen{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  opacity:var(--rb-glare,0);transition:opacity .3s var(--ease);
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(233,200,106,.16),transparent 60%);
+}
+.px-host{position:relative;overflow:hidden}
+.px-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:.9}
+
+/* ── Apache ECharts visual stats section (#stats, editorial frame) ── */
+#stats{
+  position:relative;
+  background:var(--paper);color:var(--ink);
+  border-top:1px solid var(--ink);
+  padding:4.5rem 0;
+  overflow:clip;
+}
+@media (max-width:40rem){#stats{padding:3.25rem 0}}
+.stats-head{
+  display:grid;gap:1.25rem 3rem;align-items:end;
+  padding-bottom:clamp(1.5rem,3.5vw,2.25rem);
+  border-bottom:1px solid var(--rule);
+  margin-bottom:clamp(1.5rem,3.5vw,2.25rem);
+}
+@media (min-width:60rem){
+  .stats-head{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+}
+.stats-kick{
+  display:inline-flex;align-items:center;gap:.6rem;width:fit-content;
+  margin:0 0 .9rem;padding:.28rem .75rem;border-radius:999px;
+  border:1px solid var(--rule);background:var(--paper-2);
+  font-family:var(--mono);font-size:.8125rem;color:var(--ink-2);
+}
+.stats-kick i{width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+.stats-head h2{
+  margin:0;font-family:var(--serif);font-weight:500;
+  font-size:clamp(2.25rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;
+}
+.stats-sub{margin:0;font-size:clamp(1rem,1.6vw,1.0625rem);line-height:1.55;color:var(--ink-2);max-width:34rem;text-wrap:pretty}
+.stats-sub strong{color:var(--ink);font-weight:600}
+
+.stats-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:1rem 1.5rem;margin-bottom:1.25rem;
+}
+/* KokonutUI-inspired segmented pill switch */
+.stats-tabs{
+  display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;
+  border-radius:999px;border:1px solid var(--rule);background:var(--paper-2);
+  max-width:100%;
+}
+.stats-tab{
+  appearance:none;border:0;background:transparent;color:var(--ink-2);
+  font:500 .875rem var(--sans);padding:.55rem 1rem;border-radius:999px;
+  min-height:2.5rem;cursor:pointer;white-space:nowrap;
+  transition:background .22s ease,color .22s ease,transform .2s var(--ease);
+}
+.stats-tab:hover{color:var(--ink)}
+.stats-tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.stats-tab:active{transform:scale(.97)}
+.stats-meta{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0;
+  font-family:var(--mono);font-size:.8125rem;color:var(--ink-2);
+}
+.stats-meta span{display:inline-flex;align-items:center;gap:.45rem}
+.stats-meta b{color:var(--ink);font-weight:700}
+
+.stats-card{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;
+  padding:1.5rem;
+}
+@media (max-width:40rem){.stats-card{padding:1rem}}
+.stats-chart{width:100%;height:clamp(22rem,48vh,30rem);min-height:22rem}
+.stats-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.5rem 1.5rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule);
+  font-size:.875rem;color:var(--ink-2);
+}
+.stats-foot p{margin:0}
+.stats-foot code{font-family:var(--mono);font-size:.8125rem;color:var(--ink)}
+.stats-fallback{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap:.5rem 1.25rem;padding:.5rem 0;font-family:var(--mono);font-size:.875rem;color:var(--ink-2);
+}
+.stats-fallback li{display:flex;justify-content:space-between;gap:.75rem;padding:.35rem 0;border-bottom:1px dashed var(--rule)}
+.stats-fallback b{color:var(--ink)}
+.stats-chart--ready .stats-fallback{display:none}
+
+@media (max-width:30rem){
+  .stats-tabs{width:100%;border-radius:14px}
+  .stats-tab{flex:1 1 auto;text-align:center;padding:.55rem .7rem;font-size:.8125rem}
+  .stats-chart{height:25rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .btn::after,.archive__btn::after,.try button::after,#hardware .hw-3d button::after{display:none}
+  .rb-tilt{transform:none!important;will-change:auto}
+  .rb-tilt::after,.rb-sheen,.px-fx{display:none!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#opus">Skip to projects</a>
@@ -2058,6 +2268,57 @@ html{scroll-padding-top:4.5rem}
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>RangerLink</h4><p class="what">Off-grid encrypted messaging for Arctic patrols</p><p class="uses">LoRa radios carry messages between patrol members; a satellite modem takes over out of range</p><p class="hw-3d" hidden><button type="button" data-hw3d="rangerlink" aria-label="View RangerLink draft in 3D">View draft in 3D</button><span></span></p></li>
         </ul>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ PORTFOLIO MAP (Apache ECharts) ═════════
+       Built strictly from the real chapters and live deployment counts already
+       on this page (17 live deployments, 4021 passing tests across 42 repos). -->
+  <section id="stats" aria-labelledby="stats-h">
+    <div class="wrap">
+      <header class="stats-head">
+        <div>
+          <p class="stats-kick"><i aria-hidden="true"></i>Portfolio map</p>
+          <h2 id="stats-h">Where the work lives.</h2>
+        </div>
+        <p class="stats-sub">Every chapter on this page plotted from the real builds below: <strong>17 live deployments</strong> you can open right now, backed by <strong>4,021 passing tests</strong> across forty-two repositories. Select any bar to jump straight to that chapter.</p>
+      </header>
+
+      <div class="stats-bar">
+        <div class="stats-tabs" role="tablist" aria-label="Chart view">
+          <button type="button" class="stats-tab" role="tab" id="tab-builds" aria-selected="true" data-mode="builds">Builds by chapter</button>
+          <button type="button" class="stats-tab" role="tab" id="tab-live" aria-selected="false" data-mode="live">Live deployments (17)</button>
+        </div>
+        <p class="stats-meta">
+          <span><b>17</b> live in browser</span>
+          <span><b>4,021</b> passing tests</span>
+          <span><b>12</b> themed chapters + workshop</span>
+        </p>
+      </div>
+
+      <div class="stats-card">
+        <div id="stats-chart" class="stats-chart" role="img" aria-label="Interactive bar chart showing portfolio builds and live deployments by chapter">
+          <ul class="stats-fallback">
+            <li><span>Hardware</span><b>13</b></li>
+            <li><span>Engineering</span><b>8</b></li>
+            <li><span>Security</span><b>6</b></li>
+            <li><span>AI/ML</span><b>4</b></li>
+            <li><span>Applied AI</span><b>4</b></li>
+            <li><span>Product</span><b>4</b></li>
+            <li><span>Opus 5.5 Workshop</span><b>2</b></li>
+            <li><span>Data</span><b>1</b></li>
+            <li><span>Music</span><b>1</b></li>
+            <li><span>Entrepreneurship</span><b>1</b></li>
+            <li><span>Money Tools</span><b>1</b></li>
+            <li><span>Research</span><b>1</b></li>
+            <li><span>Focus</span><b>1</b></li>
+          </ul>
+        </div>
+        <div class="stats-foot">
+          <p id="stats-status">Click any chapter bar to open that section.</p>
+          <p><code>Apache ECharts</code> · live DOM figures</p>
+        </div>
       </div>
     </div>
   </section>
@@ -3682,6 +3943,578 @@ document.addEventListener('click', function (e) {
         .then(function () { b.removeAttribute('aria-busy'); });
     });
   });
+})();
+</script>
+<!-- ═════════ VISUAL & INTERACTION UPGRADE: ECharts + Anime.js + React Bits vanilla effects ═════════ -->
+<script id="vibe-upgrade-js">
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function boot() {
+    initStatsChart();
+    initAnimeMotion();
+    initReactBitsEffects();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* =====================================================================
+     1. APACHE ECHARTS  ·  real counts read from the page's chapters
+     ===================================================================== */
+  function initStatsChart() {
+    var host = document.getElementById('stats-chart');
+    if (!host || typeof window.echarts === 'undefined') return;
+
+    var statusEl = document.getElementById('stats-status');
+    var rootStyle = getComputedStyle(document.documentElement);
+    function cssVar(name, fallback) {
+      var v = rootStyle.getPropertyValue(name);
+      return (v && v.trim()) ? v.trim() : fallback;
+    }
+
+    /* Live deployments per chapter, verified against the 17 live links on the page */
+    var liveMap = {
+      opus: { count: 2, names: ['Lure', 'Faultline'] },
+      security: { count: 3, names: ['Cybersecurity Portfolio SIEM', 'PhishLens', 'Plugin Warden'] },
+      product: { count: 3, names: ['Fake Company in a Box', 'Memory Time', 'Proximity Bar Hunter'] },
+      ai: { count: 2, names: ['Smishield', 'Model Scout'] },
+      engineering: { count: 2, names: ['PagePilot', 'scrawl'] },
+      'applied-ai': { count: 1, names: ['Course Compass'] },
+      music: { count: 1, names: ['Playlist Analyzer'] },
+      entrepreneurship: { count: 1, names: ['Startup Cost Calculator'] },
+      money: { count: 1, names: ['Co-op Offer Comparator'] },
+      focus: { count: 1, names: ['Focus Session Tracker'] },
+      hardware: { count: 0, names: ['Physical PCBs + 3D models'] },
+      data: { count: 0, names: ['Python CLI'] },
+      research: { count: 0, names: ['Written analysis'] }
+    };
+
+    /* Read chapter build counts directly from .chapters nav + #opus workshop */
+    var rows = [];
+    var opusCount = document.querySelectorAll('#opus .op-item').length;
+    if (opusCount > 0) {
+      rows.push({
+        id: 'opus',
+        label: 'Opus 5.5',
+        builds: opusCount,
+        live: liveMap.opus.count,
+        liveNames: liveMap.opus.names,
+        swatchVar: '--op-acc',
+        fallbackColor: '#d99a26'
+      });
+    }
+
+    var navLinks = document.querySelectorAll('.chapters a[href^="#"]');
+    Array.prototype.forEach.call(navLinks, function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (!id || id === 'work') return;
+      var small = a.querySelector('small');
+      var count = small ? parseInt(small.textContent, 10) : 0;
+      if (!count) return;
+      var label = a.textContent.replace(small ? small.textContent : '', '').trim();
+      var swMatch = (a.getAttribute('style') || '').match(/--sw:\s*var\(([^)]+)\)/);
+      var info = liveMap[id] || { count: 0, names: [] };
+      rows.push({
+        id: id,
+        label: label,
+        builds: count,
+        live: info.count,
+        liveNames: info.names,
+        swatchVar: swMatch ? swMatch[1].trim() : '--accent',
+        fallbackColor: '#b8381c'
+      });
+    });
+
+    if (!rows.length) return;
+
+    var chart = window.echarts.init(host, null, { renderer: 'canvas' });
+    host.classList.add('stats-chart--ready');
+    var mode = 'builds';
+
+    function themeTokens() {
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      rootStyle = getComputedStyle(document.documentElement);
+      return {
+        dark: dark,
+        ink: cssVar('--ink', dark ? '#ecebe6' : '#141413'),
+        ink2: cssVar('--ink-2', dark ? '#b4b2aa' : '#4a4944'),
+        rule: cssVar('--rule', dark ? '#2c2c29' : '#d9d7cf'),
+        paper: cssVar('--paper', dark ? '#131312' : '#f6f5f1'),
+        paper2: cssVar('--paper-2', dark ? '#1b1b19' : '#eeede7')
+      };
+    }
+
+    function render(currentMode) {
+      mode = currentMode;
+      var t = themeTokens();
+      var compact = host.clientWidth < 520;
+      var list = rows.slice();
+      if (mode === 'live') {
+        list = list.filter(function (r) { return r.live > 0; });
+        list.sort(function (a, b) { return (a.live - b.live) || (a.builds - b.builds); });
+      } else {
+        list.sort(function (a, b) { return (a.builds - b.builds) || (a.live - b.live); });
+      }
+
+      var labels = list.map(function (r) {
+        if (compact && r.label === 'Entrepreneurship') return 'Founder';
+        if (compact && r.label === 'Money Tools') return 'Money';
+        return r.label;
+      });
+
+      var seriesData = list.map(function (r) {
+        var col = cssVar(r.swatchVar, r.fallbackColor);
+        return {
+          value: mode === 'live' ? r.live : r.builds,
+          itemStyle: { color: col, borderRadius: [0, 6, 6, 0] },
+          meta: r
+        };
+      });
+
+      chart.setOption({
+        animation: !reduce,
+        animationDuration: 620,
+        animationEasing: 'cubicOut',
+        grid: {
+          left: compact ? 92 : 136,
+          right: compact ? 38 : 54,
+          top: 12,
+          bottom: 24,
+          containLabel: false
+        },
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow', shadowStyle: { color: t.dark ? 'rgba(255,255,255,0.04)' : 'rgba(20,20,19,0.04)' } },
+          backgroundColor: t.dark ? '#1e1e1c' : '#ffffff',
+          borderColor: t.rule,
+          borderWidth: 1,
+          textStyle: { color: t.ink, fontFamily: '"Schibsted Grotesk", sans-serif', fontSize: 13 },
+          formatter: function (params) {
+            var p = params && params[0];
+            if (!p || !p.data || !p.data.meta) return '';
+            var m = p.data.meta;
+            var lines = ['<strong>' + m.label + '</strong>'];
+            if (mode === 'live') {
+              lines.push(m.live + (m.live === 1 ? ' live deployment' : ' live deployments'));
+              if (m.liveNames && m.liveNames.length) {
+                lines.push('<span style="opacity:.8">' + m.liveNames.join(', ') + '</span>');
+              }
+            } else {
+              var unit = m.id === 'hardware' ? 'built boards (+9 planned)' : (m.builds === 1 ? 'build' : 'builds');
+              lines.push(m.builds + ' ' + unit);
+              if (m.live > 0) {
+                lines.push('<span style="opacity:.8">' + m.live + ' live in browser</span>');
+              }
+            }
+            lines.push('<span style="opacity:.65;font-size:11px">Click bar to jump to chapter</span>');
+            return lines.join('<br>');
+          }
+        },
+        xAxis: {
+          type: 'value',
+          minInterval: 1,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { color: t.rule, type: 'dashed' } },
+          axisLabel: { color: t.ink2, fontFamily: '"Ubuntu Mono", monospace', fontSize: 12 }
+        },
+        yAxis: {
+          type: 'category',
+          data: labels,
+          axisLine: { lineStyle: { color: t.rule } },
+          axisTick: { show: false },
+          axisLabel: {
+            color: t.ink,
+            fontFamily: '"Schibsted Grotesk", sans-serif',
+            fontSize: compact ? 12 : 13,
+            fontWeight: 500
+          }
+        },
+        series: [{
+          type: 'bar',
+          barMaxWidth: compact ? 16 : 20,
+          data: seriesData,
+          label: {
+            show: true,
+            position: 'right',
+            distance: 8,
+            color: t.ink,
+            fontFamily: '"Ubuntu Mono", monospace',
+            fontWeight: 700,
+            fontSize: 12
+          },
+          emphasis: {
+            focus: 'self',
+            itemStyle: { opacity: 1 }
+          }
+        }]
+      }, true);
+    }
+
+    chart.on('click', function (params) {
+      var m = params && params.data && params.data.meta;
+      if (!m || !m.id) return;
+      if (statusEl) statusEl.textContent = 'Opening ' + m.label + '...';
+      if (m.id === 'opus' || m.id === 'hardware') {
+        var sec = document.getElementById(m.id);
+        if (sec) sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        var box = document.getElementById('work');
+        if (box && !box.open) box.open = true;
+        location.hash = '#' + m.id;
+      }
+    });
+
+    var tabs = document.querySelectorAll('.stats-tab');
+    Array.prototype.forEach.call(tabs, function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.dataset.mode;
+        if (!next || next === mode) return;
+        Array.prototype.forEach.call(tabs, function (b) {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        render(next);
+        if (statusEl) {
+          statusEl.textContent = next === 'live'
+            ? 'Showing the 17 live deployments across chapters. Click any bar to open.'
+            : 'Click any chapter bar to open that section.';
+        }
+      });
+    });
+
+    render('builds');
+
+    var resizeTimer;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        chart.resize();
+        render(mode);
+      }, 140);
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(onResize).observe(host);
+    } else {
+      window.addEventListener('resize', onResize);
+    }
+
+    var darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+    if (darkMQ.addEventListener) {
+      darkMQ.addEventListener('change', function () { render(mode); });
+    }
+  }
+
+  /* =====================================================================
+     2. ANIME.JS  ·  staggered card entrances & spring micro-interactions
+     ===================================================================== */
+  function initAnimeMotion() {
+    if (reduce || typeof window.anime !== 'function') return;
+    var anime = window.anime;
+
+    function clearInline(targets) {
+      for (var i = 0; i < targets.length; i++) {
+        targets[i].style.transform = '';
+        targets[i].style.opacity = '';
+        targets[i].dataset.animeDone = '1';
+      }
+    }
+
+    function staggerReveal(group, selector) {
+      if (!group || group.dataset.animeGroupDone) return;
+      var items = Array.prototype.slice.call(group.querySelectorAll(selector)).filter(function (el) {
+        return !el.dataset.animeDone && el.offsetParent !== null;
+      });
+      if (!items.length) return;
+      group.dataset.animeGroupDone = '1';
+
+      /* Ensure legacy reveal classes are marked in so CSS never re-hides after inline cleanup */
+      if (group.classList && group.classList.contains('anim-ch')) group.classList.add('anim-in');
+      for (var j = 0; j < items.length; j++) {
+        if (items[j].classList.contains('rv')) items[j].classList.add('in');
+        if (items[j].classList.contains('anim-rv')) items[j].classList.add('anim-in');
+      }
+
+      /* Safety sweep: guarantee final visible state even if interrupted */
+      var guard = setTimeout(function () { clearInline(items); }, 1500);
+      anime({
+        targets: items,
+        translateY: [18, 0],
+        scale: [0.985, 1],
+        opacity: [0, 1],
+        duration: 500,
+        delay: anime.stagger(40, { start: 20 }),
+        easing: 'easeOutCubic',
+        complete: function () {
+          clearTimeout(guard);
+          clearInline(items);
+        }
+      });
+    }
+
+    /* Gentle initial stagger for the hero ledger rows (above the fold) */
+    var ledgerRows = Array.prototype.slice.call(document.querySelectorAll('.hero .ledger > div'));
+    if (ledgerRows.length) {
+      var ledgerGuard = setTimeout(function () { clearInline(ledgerRows); }, 1400);
+      anime({
+        targets: ledgerRows,
+        translateY: [12, 0],
+        opacity: [0, 1],
+        duration: 580,
+        delay: anime.stagger(90, { start: 120 }),
+        easing: 'easeOutCubic',
+        complete: function () {
+          clearTimeout(ledgerGuard);
+          clearInline(ledgerRows);
+        }
+      });
+    }
+
+    /* Observe card groups for staggered entrances on scroll */
+    var groupSpecs = [
+      { container: '#opus .op-bench', cards: '.op-item' },
+      { container: '#featured .fx-wall:not(.fx-wall--two)', cards: '.fx-ex' },
+      { container: '#featured .fx-wall--two', cards: '.fx-ex' },
+      { container: '#hardware .hw-built', cards: '.ai-card' }
+    ];
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          var target = entries[i].target;
+          io.unobserve(target);
+          staggerReveal(target, target.dataset.animeCards);
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+
+      groupSpecs.forEach(function (spec) {
+        var el = document.querySelector(spec.container);
+        if (!el) return;
+        el.dataset.animeCards = spec.cards;
+        io.observe(el);
+      });
+    }
+
+    /* Stagger cards inside #work when the workshop opens or a chapter tab is picked */
+    var workBox = document.getElementById('work');
+    if (workBox) {
+      workBox.addEventListener('toggle', function () {
+        if (!workBox.open) return;
+        var idx = workBox.querySelector('.chidx');
+        if (idx && idx.offsetParent !== null) {
+          delete idx.dataset.animeGroupDone;
+          Array.prototype.forEach.call(idx.querySelectorAll('a'), function (a) { delete a.dataset.animeDone; });
+          staggerReveal(idx, 'a');
+        }
+      });
+
+      function animateActiveChapter() {
+        setTimeout(function () {
+          var active = workBox.querySelector('.ch.on');
+          if (!active) return;
+          active.classList.add('anim-in');
+          Array.prototype.forEach.call(active.querySelectorAll('.rv'), function (el) { el.classList.add('in'); });
+          Array.prototype.forEach.call(active.querySelectorAll('.anim-rv'), function (el) { el.classList.add('anim-in'); });
+          delete active.dataset.animeGroupDone;
+          var cardSel = '.sx, .ai-card, .bx, .np';
+          Array.prototype.forEach.call(active.querySelectorAll(cardSel), function (c) { delete c.dataset.animeDone; });
+          staggerReveal(active, cardSel);
+        }, 70);
+      }
+      window.addEventListener('hashchange', animateActiveChapter);
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.chidx a, .chapters a');
+        if (link) animateActiveChapter();
+      });
+    }
+
+    /* Hover micro-interactions (pointer: fine only) */
+    if (!finePointer) return;
+
+    function bindPop(selector, childSel, animIn, animOut) {
+      var els = document.querySelectorAll(selector);
+      Array.prototype.forEach.call(els, function (el) {
+        var target = childSel ? el.querySelector(childSel) : el;
+        if (!target) return;
+        el.addEventListener('mouseenter', function () {
+          anime.remove(target);
+          anime(Object.assign({ targets: target }, animIn));
+        });
+        el.addEventListener('mouseleave', function () {
+          anime.remove(target);
+          anime(Object.assign({ targets: target }, animOut, {
+            complete: function () { target.style.transform = ''; }
+          }));
+        });
+      });
+    }
+
+    bindPop('.chidx a', 'i', { scale: 1.35, rotate: 8, duration: 320, easing: 'easeOutElastic(1, .6)' }, { scale: 1, rotate: 0, duration: 240, easing: 'easeOutQuad' });
+    bindPop('.chapters a', 'i', { scale: 1.35, duration: 260, easing: 'easeOutBack' }, { scale: 1, duration: 200, easing: 'easeOutQuad' });
+    bindPop('.fx-ex', '.fx-no b', { translateY: -3, duration: 280, easing: 'easeOutCubic' }, { translateY: 0, duration: 240, easing: 'easeOutQuad' });
+    bindPop('.hero .btn', 'svg', { translateY: 3, duration: 280, easing: 'easeOutBack' }, { translateY: 0, duration: 220, easing: 'easeOutQuad' });
+  }
+
+  /* =====================================================================
+     3. REACT BITS ADAPTATIONS IN VANILLA JS/CSS (NO REACT)
+        - TiltedCard + SpotlightCard glare on gallery frames, Opus shots,
+          Product bento tiles, and Hardware PCB modules
+        - PixelCard shimmer canvas on Security reports & Opus shots
+        - DecryptedText hover decode on Security command links
+     ===================================================================== */
+  function initReactBitsEffects() {
+    if (reduce || !finePointer) return;
+
+    /* 3a. 3D Perspective Tilt + Pointer Glare */
+    var tiltConfigs = [
+      { sel: '#featured .fx-frame', maxDeg: 4.5, lift: -5, useSheenEl: false },
+      { sel: '#opus .op-shot', maxDeg: 3.5, lift: -4, useSheenEl: false },
+      { sel: '#product .bx', maxDeg: 3.0, lift: -6, useSheenEl: false },
+      { sel: '#hardware .hw-built .ai-card', maxDeg: 2.2, lift: -3, useSheenEl: true }
+    ];
+
+    tiltConfigs.forEach(function (cfg) {
+      var nodes = document.querySelectorAll(cfg.sel);
+      Array.prototype.forEach.call(nodes, function (el) {
+        el.classList.add('rb-tilt');
+        if (cfg.useSheenEl && !el.querySelector('.rb-sheen')) {
+          var sheen = document.createElement('span');
+          sheen.className = 'rb-sheen';
+          sheen.setAttribute('aria-hidden', 'true');
+          el.appendChild(sheen);
+        }
+
+        var rafId = 0;
+        var lastEv = null;
+
+        function update() {
+          rafId = 0;
+          if (!lastEv) return;
+          var r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = (lastEv.clientX - r.left) / r.width;
+          var py = (lastEv.clientY - r.top) / r.height;
+          var rx = (0.5 - py) * cfg.maxDeg * 2;
+          var ry = (px - 0.5) * cfg.maxDeg * 2;
+          el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          el.style.setProperty('--rb-glare', '1');
+          el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(' + cfg.lift + 'px)';
+        }
+
+        el.addEventListener('mousemove', function (e) {
+          lastEv = e;
+          if (!rafId) rafId = requestAnimationFrame(update);
+        });
+        el.addEventListener('mouseleave', function () {
+          lastEv = null;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          el.style.setProperty('--rb-glare', '0');
+          el.style.transform = '';
+        });
+      });
+    });
+
+    /* 3b. PixelCard Shimmer Canvas on hover (Security scan reports + Opus frames) */
+    function attachPixelShimmer(selector, colorRgb, cellSize) {
+      var hosts = document.querySelectorAll(selector);
+      Array.prototype.forEach.call(hosts, function (host) {
+        host.classList.add('px-host');
+        var cv = document.createElement('canvas');
+        cv.className = 'px-fx';
+        cv.setAttribute('aria-hidden', 'true');
+        host.appendChild(cv);
+        var ctx = cv.getContext('2d');
+        if (!ctx) return;
+
+        var pixels = [];
+        var animId = 0;
+
+        function triggerBurst() {
+          var w = host.clientWidth, h = host.clientHeight;
+          if (!w || !h) return;
+          cv.width = w;
+          cv.height = h;
+          pixels = [];
+          var cols = Math.ceil(w / cellSize);
+          var rows = Math.ceil(h / cellSize);
+          /* Spawn pixels along the perimeter and corners so text stays legible */
+          for (var i = 0; i < 42; i++) {
+            var edge = i % 4;
+            var gx, gy;
+            if (edge === 0) { gx = (Math.random() * cols) | 0; gy = (Math.random() * 2) | 0; }
+            else if (edge === 1) { gx = (Math.random() * cols) | 0; gy = Math.max(0, rows - 1 - ((Math.random() * 2) | 0)); }
+            else if (edge === 2) { gx = (Math.random() * 2) | 0; gy = (Math.random() * rows) | 0; }
+            else { gx = Math.max(0, cols - 1 - ((Math.random() * 2) | 0)); gy = (Math.random() * rows) | 0; }
+            pixels.push({
+              x: gx * cellSize,
+              y: gy * cellSize,
+              life: 1,
+              decay: 0.025 + Math.random() * 0.035,
+              delay: (Math.random() * 14) | 0,
+              peak: 0.35 + Math.random() * 0.45
+            });
+          }
+          if (!animId) animId = requestAnimationFrame(step);
+        }
+
+        function step() {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          var alive = false;
+          for (var i = 0; i < pixels.length; i++) {
+            var p = pixels[i];
+            if (p.delay > 0) { p.delay--; alive = true; continue; }
+            p.life -= p.decay;
+            if (p.life <= 0) continue;
+            alive = true;
+            var alpha = Math.sin(p.life * Math.PI) * p.peak;
+            ctx.fillStyle = 'rgba(' + colorRgb + ',' + alpha.toFixed(3) + ')';
+            ctx.fillRect(p.x, p.y, cellSize - 1, cellSize - 1);
+          }
+          if (alive) {
+            animId = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            animId = 0;
+          }
+        }
+
+        host.addEventListener('mouseenter', triggerBurst);
+      });
+    }
+
+    attachPixelShimmer('#security .report', '95,216,148', 5);
+    attachPixelShimmer('#opus .op-shot', '242,184,75', 6);
+
+    /* 3c. DecryptedText hover ripple on Security action links */
+    var glyphs = '01ABCDEF!#%*+-/';
+    var secLinks = document.querySelectorAll('#security .sx .go a, #security .sec-replay button');
+    Array.prototype.forEach.call(secLinks, function (el) {
+      var original = el.textContent;
+      var running = false;
+      el.addEventListener('mouseenter', function () {
+        if (running) return;
+        running = true;
+        el.setAttribute('aria-label', original);
+        var frame = 0, total = Math.min(18, 6 + original.length);
+        (function tick() {
+          var out = '';
+          for (var i = 0; i < original.length; i++) {
+            var lock = (i / original.length) * (total - 5) + 3;
+            out += (frame >= lock || original[i] === ' ') ? original[i] : glyphs[(Math.random() * glyphs.length) | 0];
+          }
+          el.textContent = out;
+          if (++frame <= total) requestAnimationFrame(tick);
+          else { el.textContent = original; running = false; }
+        })();
+      });
+    });
+  }
 })();
 </script>
 </body>
