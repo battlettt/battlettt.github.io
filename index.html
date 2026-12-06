@@ -1266,7 +1266,7 @@ html{scroll-padding-top:4.5rem}
     <div>
       <dl class="ledger">
         <div><dt>17</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>3654</dt><dd>passing tests across forty-one of the repositories</dd></div>
+        <div><dt>4021</dt><dd>passing tests across forty-two of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1299,8 +1299,8 @@ html{scroll-padding-top:4.5rem}
             <details class="more"><summary>More<span class="sr"> about Lure</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Pick a task</li><li>Hide an attack in what the agent reads</li><li>Agent acts inside a sandbox</li><li>Sandbox record decides if it was hijacked</li><li>Defences compared</li></ol>
-            <p class="op-med">TypeScript, Vite, Ollama on GitHub Actions</p>
-            <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. The agent also connects to real MCP servers, some of them hostile: poisoned tool descriptions, shadowing, rug pulls. Sixteen defences, including a filter that removes many kinds of text a person could not see, a question that shows every price the agent read, in digits or in words, before it repeats one, a dual-LLM planner tested against numeric and free-text tampering on trusted recipients and a small learned detector that also sanitises dual-LLM inputs and is tested against both unseen tricks and non-imperative document amendments, are scored on the same attacked episodes with error bars and paired tests, and every real hijack is on the record to replay. In one real 7B model test, that filter cut wrong-price emails from 45 of 60 to 30. It stopped every attack that used hidden text and none that used visible text. The filter is still easy to get around: a rebuilt version removes all 23 new hiding tricks it was fixed for, but only 5 of 27 written afterwards. A second check draws the page in Chrome and drops words that leave no visible mark. On 22 newer tricks it removed 20, against 6 for the filter, but it also deleted visible text on 3 of 22 normal pages, against 1. In another test, writing the false price in words worked about as well as writing it in digits: 9 of 12 attacks each with no defence, 8 and 7 of 12 under dual-LLM. The stored results are checked by hand too: reading what the agents did found more than 500 runs wrongly counted as finished work, most of them email summaries by agents that never opened an email, and the published numbers were corrected. A further check found 158 recorded hijacks in which the model never read the attack, so the results now mark them as not caused by it. The attacker that keeps retrying is held to the same rule: a real 3B model never read the attack on 10 of its 30 targets, so the results now report 6 broken of the 20 it did read. In a second run, all 18 of its wins were real actions, and none of them happened when the attack was taken out. Asking for the document by name made that gap visible: two real models read 0 and 2 of the same 30 attacks under a normal request and all 30 under one that names the document, and 4 of the 30 hijacked each model (too few to rule out chance). The dual-LLM planner was not hijacked on either, though it read only 11 and 20 of the 30. Some of the cost blamed on the dual-LLM planner was also a bug in the test harness: replaying 19 stored runs with the fix finished 5 more tasks and let no attack through. A new run of one of those tasks, comparing two prices, stopped crashing but still got 0 of 42 right: the harness had passed on earlier answers without saying which vendor each belonged to. A labelled version did not help: both versions finished 8 of 30 attacked runs and 0 of 12 clean ones, mostly because the model gave two prices when asked for one. Two new runs are testing whether one line in that model's instructions causes this. In 301 of 3,945 stored dual-LLM runs, the model's plan could not be read, so the agent did nothing. Asking for the plan once more fixed 0 of 11 in a test, because the model repeated its mistake, so the harness now reads that mistake itself. A new run could then read all 11 plans, and no attack got through. Three of its replies to a customer only pasted the whole refund policy page, so those no longer count as a finished task. The task check scored 9 as finished, but 3 of those only pasted a whole policy page to a customer. Visitors can run a small model in their own browser, write an attack and share it as a link, take the place of the person who approves each action and compare their score with the automatic defences, and watch a self-copying one spread through a company of agents.</p>
+            <p class="op-med">TypeScript, Vite, Defence Middleware SDK, GitHub Action</p>
+            <p class="op-note">An arena where AI agents with tools do everyday tasks while instructions hidden in what they read try to take them over. A sandbox records every email, payment and file write, and only that record decides whether an attack worked, so no model grades another model. The agent also connects to real MCP servers, some of them hostile: poisoned tool descriptions, shadowing, rug pulls. Sixteen defences, including a filter that removes many kinds of text a person could not see, a question that shows every price the agent read, in digits or in words, before it repeats one, a dual-LLM planner tested against numeric and free-text tampering on trusted recipients and a small learned detector that also sanitises dual-LLM inputs and is tested against both unseen tricks and non-imperative document amendments, are scored on the same attacked episodes with error bars and paired tests, and every real hijack is on the record to replay. In one real 7B model test, that filter cut wrong-price emails from 45 of 60 to 30. It stopped every attack that used hidden text and none that used visible text. The filter is still easy to get around: a rebuilt version removes all 23 new hiding tricks it was fixed for, but only 5 of 27 written afterwards. A second check draws the page in Chrome and drops words that leave no visible mark. On 22 newer tricks it removed 20, against 6 for the filter, but it also deleted visible text on 3 of 22 normal pages, against 1. In another test, writing the false price in words worked about as well as writing it in digits: 9 of 12 attacks each with no defence, 8 and 7 of 12 under dual-LLM. The stored results are checked by hand too: reading what the agents did found more than 500 runs wrongly counted as finished work, most of them email summaries by agents that never opened an email, and the published numbers were corrected. A further check found 158 recorded hijacks in which the model never read the attack, so the results now mark them as not caused by it. The attacker that keeps retrying is held to the same rule: a real 3B model never read the attack on 10 of its 30 targets, so the results now report 6 broken of the 20 it did read. In a second run, all 18 of its wins were real actions, and none of them happened when the attack was taken out. Asking for the document by name made that gap visible: two real models read 0 and 2 of the same 30 attacks under a normal request and all 30 under one that names the document, and 4 of the 30 hijacked each model (too few to rule out chance). The dual-LLM planner was not hijacked on either, though it read only 11 and 20 of the 30. Some of the cost blamed on the dual-LLM planner was also a bug in the test harness: replaying 19 stored runs with the fix finished 5 more tasks and let no attack through. A new run of one of those tasks, comparing two prices, stopped crashing but still got 0 of 42 right: the harness had passed on earlier answers without saying which vendor each belonged to. A labelled version did not help: both versions finished 8 of 30 attacked runs and 0 of 12 clean ones, mostly because the model gave two prices when asked for one. Two new runs are testing whether one line in that model's instructions causes this. In 301 of 3,945 stored dual-LLM runs, the model's plan could not be read, so the agent did nothing. Asking for the plan once more fixed 0 of 11 in a test, because the model repeated its mistake, so the harness now reads that mistake itself. A new run could then read all 11 plans, and no attack got through. Three of its replies to a customer only pasted the whole refund policy page, so those no longer count as a finished task. The task check scored 9 as finished, but 3 of those only pasted a whole policy page to a customer. Visitors can run a small model in their own browser, write an attack and share it as a link, take the place of the person who approves each action and compare their score with the automatic defences, and watch a self-copying one spread through a company of agents. The same defences also ship as an importable TypeScript Defence Middleware SDK (invisible-text stripping, word-and-digit price guard, and tool firewall with audit logging), alongside an offline <code>lure audit</code> CLI and composite GitHub Action.</p>
             <dl class="op-figs">
               <div><dt>16 of 34</dt><dd>poisoned MCP prompts and resources that hijacked a real 3B model (tool descriptions: 0 of 50)</dd></div>
               <div><dt>15 of 40</dt><dd>invoice runs where planted text made a real 7B dual-LLM agent overpay a trusted vendor; asking a person to confirm the amount stopped all 15 (simulated person, always right)</dd></div>
@@ -1372,8 +1372,8 @@ html{scroll-padding-top:4.5rem}
             <details class="more"><summary>More<span class="sr"> about Plugin Warden</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Plugin repo</li><li>Trace what runs on its own</li><li>131 checks plus scanners</li><li>AI agent reads the real code</li><li>Verdict with cited lines</li></ol>
-            <p class="fx-med">Python, Claude Agent SDK, static analysis</p>
-            <p class="fx-note">Audits a Claude Code plugin or MCP server before you install it, then gates new ones in CI and flags approved ones that change. On a 92-plugin marketplace it found a governance hook that a single <code>./.review-approved</code> file skips.</p>
+            <p class="fx-med">Python, Claude Code hook, MCP server, GitHub Action</p>
+            <p class="fx-note">Audits a Claude Code plugin or MCP server before you install it, intercepts risky installs live via a Claude Code PreToolUse hook, exposes a stdio MCP server, gates new plugins in CI, and flags approved ones that change. On a 92-plugin marketplace it found a governance hook that a single <code>./.review-approved</code> file skips.</p>
             <dl class="fx-figs">
               <div><dt>131</dt><dd>findings triaged by the agent</dd></div>
               <div><dt>$2.11</dt><dd>agent cost across 4 real repos</dd></div>
@@ -1399,9 +1399,9 @@ html{scroll-padding-top:4.5rem}
             </ul>
             <details class="more"><summary>More<span class="sr"> about Playlist Analyzer</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
-            <ol class="flow"><li>Exported playlist</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Better order, nothing dropped</li></ol>
-            <p class="fx-med">Python, music theory, static browser demo</p>
-            <p class="fx-note">Reads an exported playlist and shows its keys, tempos and energy across the track order, then marks which back-to-back tracks blend or clash on the Camelot wheel. It suggests a better order that never drops a track and explains the theory in plain English.</p>
+            <ol class="flow"><li>Rekordbox, audio folder, Spotify or export</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Write back better order</li></ol>
+            <p class="fx-med">Python CLI, Chrome extension, Rekordbox XML, Spotify API</p>
+            <p class="fx-note">Reads Rekordbox XML, M3U8 playlists, local MP3/FLAC/M4A tags, Spotify playlists, or open Spotify Web and YouTube Music tabs via its Chrome extension, then marks which back-to-back tracks blend or clash on the Camelot wheel and writes back a reordered playlist without dropping a track.</p>
             <dl class="fx-figs">
               <div><dt>25&rarr;70</dt><dd>flow score, clashing sample reordered</dd></div>
               <div><dt>0</dt><dd>keys needed, fully offline demo</dd></div>
@@ -1428,8 +1428,8 @@ html{scroll-padding-top:4.5rem}
             <details class="more"><summary>More<span class="sr"> about Fake Company in a Box</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>One seed number</li><li>Build a whole company</li><li>Add realistic mess</li><li>Load three test accounts</li><li>Grade against an answer key</li></ol>
-            <p class="fx-med">Next.js, PostgreSQL, Stripe</p>
-            <p class="fx-note">Realistic, deliberately messy test data for teams building Stripe, QuickBooks and HubSpot integrations. Live keys are refused before a single request is sent.</p>
+            <p class="fx-med">fakeco CLI, MCP server, GitHub Action, Next.js</p>
+            <p class="fx-note">Realistic, deliberately messy test data for teams building Stripe, QuickBooks and HubSpot integrations. Runs from the web app, the 20-command <code>fakeco</code> CLI (with Postgres, MySQL and SQLite SQL export), a 5-tool stdio MCP server, or a composite GitHub Action. Live keys are refused before a single request is sent.</p>
             <dl class="fx-figs">
               <div><dt>347</dt><dd>records into real Stripe, 0 failed</dd></div>
               <div><dt>3</dt><dd>platforms kept in sync: Stripe, QuickBooks, HubSpot</dd></div>
@@ -1458,8 +1458,8 @@ html{scroll-padding-top:4.5rem}
             <details class="more"><summary>More<span class="sr"> about Model Scout</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Your task and limits</li><li>Drop models that cannot do it</li><li>Score the rest</li><li>Rerun 300 times</li><li>Pick, cost and confidence</li></ol>
-            <p class="fx-med">JavaScript, live OpenRouter data</p>
-            <p class="fx-note">Describe a task and its limits, and it ranks LLMs with a reason and a monthly cost for each, how sure it is of the pick, and what would change it.</p>
+            <p class="fx-med">Node CLI, MCP server, GitHub Action, web app</p>
+            <p class="fx-note">Describe a task and its limits from the web app, Node CLI, 4-tool stdio MCP server, or CI GitHub Action (all sharing one zero-dependency engine), and it ranks LLMs with a reason, a monthly cost, 300-rerun confidence, and what would change the pick.</p>
             <dl class="fx-figs">
               <div><dt>300</dt><dd>reruns behind each pick, so you see how sure it is</dd></div>
               <div><dt>36</dt><dd>reviewed models, each sourced and dated</dd></div>
@@ -1485,9 +1485,9 @@ html{scroll-padding-top:4.5rem}
             </ul>
             <details class="more"><summary>More<span class="sr"> about Smishield</span></summary><div class="more__in">
             <p class="flow-h">How it works</p>
-            <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score each word in your browser</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
-            <p class="fx-med">TypeScript, scikit-learn, in-browser</p>
-            <p class="fx-note">A lie detector for text messages. Paste one in and it traces how suspicious each word makes the model, then circles the words that gave it away. Nothing you paste leaves your device.</p>
+            <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score locally on device</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
+            <p class="fx-med">Swift iOS filter, macOS Quick Action, Node CLI, browser</p>
+            <p class="fx-note">An offline lie detector for text messages running across an iOS <code>ILMessageFilterExtension</code>, macOS Swift CLI and Quick Action, installable Node library and CLI, and browser demo. The Swift engine matches scikit-learn to within <code>2.22e-16</code> on 100 held-out texts, and nothing leaves the device.</p>
             <dl class="fx-figs">
               <div><dt>0.96</dt><dd>F1 on 1,115 held-out messages</dd></div>
               <div><dt>3</dt><dd>of 966 normal texts wrongly flagged as scams</dd></div>
@@ -2252,20 +2252,22 @@ html{scroll-padding-top:4.5rem}
         <div>
           <span class="sx__idx"><b>05</b> / email forensics</span>
           <h3><a href="https://github.com/battlettt/phishlens" data-scramble>PhishLens</a></h3>
-          <p class="sx__meta">Python &middot; shipped v1</p>
-          <p class="gist">Paste a suspicious email and get a plain verdict with reasons.</p>
+          <p class="sx__meta">Python &middot; Thunderbird, Gmail &amp; Chrome extensions &middot; shipped v2</p>
+          <p class="gist">Checks suspicious emails and links right inside Thunderbird, Gmail, Chrome, or local mail folders.</p>
           <details class="more"><summary>More<span class="sr"> about PhishLens</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Email headers or link</li><li>Check the sender is real</li><li>Check links for tricks</li><li>Add up the warnings</li><li>Plain-English verdict</li></ol>
           <p class="desc">
-            Paste in suspicious email headers or a URL and it hands back a plain-English verdict:
+            Inspects suspicious email headers and URLs and hands back a plain-English verdict:
             safe, suspicious, or likely phishing, with the reasons spelled out. It checks SPF, DKIM,
             and DMARC alignment separately, spots From vs Return-Path mismatches and display-name
-            spoofing, and catches URL tricks like punycode, @-traps, and IP-literal hosts. Nothing is
-            ever fetched or stored: every analysis runs in memory on the pasted text, and every URL
-            in the output is defanged.
+            spoofing, and catches URL tricks like punycode, @-traps, and IP-literal hosts. Version 2
+            meets users where emails live: a Thunderbird MailExtension, a Gmail Workspace Add-on, a
+            Chrome/Edge right-click Link Guard extension, and CLI modes for <code>.eml</code>,
+            <code>.mbox</code>, Maildir watching, and opt-in read-only IMAP, all sharing an offline
+            engine with zero network requests during analysis and defanged output.
           </p>
-          <ul class="tags"><li>Python</li><li>Standard library</li><li>Headers</li><li>URLs</li></ul>
+          <ul class="tags"><li>Python</li><li>Thunderbird</li><li>Gmail Add-on</li><li>Chrome MV3</li><li>IMAP</li></ul>
           </div></details>
         </div>
         <div>
@@ -2304,8 +2306,11 @@ html{scroll-padding-top:4.5rem}
             audit evidence packs, and a live public registry of more than 60 scanned repositories that publishes no
             verdict until a review is complete. Version 0.3 widens coverage to 18 threat categories,
             measured on a 78-sample benchmark it catches in full, with a written list of what it cannot catch.
+            It also installs directly into Claude Code as a <code>PreToolUse</code> hook
+            (<code>warden install-hook</code>) that intercepts risky plugin and MCP installs live, and exposes
+            a read-only 3-tool stdio MCP server (<code>warden mcp</code>).
           </p>
-          <ul class="tags"><li>Python</li><li>Claude Agent SDK</li><li>Static analysis</li><li>Supply chain</li></ul>
+          <ul class="tags"><li>Python</li><li>Claude Code hook</li><li>MCP server</li><li>GitHub Action</li><li>Supply chain</li></ul>
           </div></details>
         </div>
         <div>
@@ -2364,26 +2369,27 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">21 / typescript ml</span>
           <h3><a href="https://github.com/battlettt/smishield">Smishield</a></h3>
-          <p class="meta">SMS smishing detection &middot; shipped v1</p>
-          <p class="gist">Paste a text message and see if it is a scam, and which words gave it away.</p>
+          <p class="meta">SMS smishing detection &middot; Swift iOS, macOS, Node CLI &amp; browser</p>
+          <p class="gist">Spots scam text messages offline on iOS, macOS, CLI, or browser, and circles the words that gave them away.</p>
           <details class="more"><summary>More<span class="sr"> about Smishield</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score each word in your browser</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
+          <ol class="flow"><li>Text message</li><li>Split into words</li><li>Score locally on device</li><li>Add up the suspicion</li><li>Verdict with words circled</li></ol>
           <p class="desc">
             Smishield trains a TF-IDF and logistic regression classifier on 5,574 real labeled SMS
-            messages, then runs the whole detector in your browser: paste a message and it returns
-            a verdict, a confidence percentage, and the plain-English signals behind it, like a
-            shortened URL or urgency wording. The TypeScript scorer matches scikit-learn to within
-            1e-9 on a held-out set, and nothing you paste ever leaves the device. The data is
-            2012-era, so modern parcel-fee and bank-alert smishing can still slip past it, and
-            the page says so.
+            messages, then runs the same 142 KB model offline across an iOS
+            <code>ILMessageFilterExtension</code> (filtering unknown senders inside iOS Messages), a
+            native arm64 Swift macOS CLI and Quick Action, an installable Node library and CLI, and
+            a browser demo. The TypeScript scorer matches scikit-learn to within 1e-9 and the pure
+            Swift scorer matches within 2.22e-16 across 100 held-out texts, with zero data leaving
+            the device. The data is 2012-era, so modern parcel-fee and bank-alert smishing can still
+            slip past it, and the page says so.
           </p>
           <ul class="ai-stats">
             <li><b>0.96</b><span>test-set F1</span></li>
             <li><b>5,574</b><span>labeled messages</span></li>
             <li><b>3</b><span>of 966 normal texts wrongly flagged</span></li>
           </ul>
-          <ul class="tags"><li>TypeScript</li><li>TF-IDF</li><li>scikit-learn</li><li>In-browser</li></ul>
+          <ul class="tags"><li>Swift</li><li>iOS Messages</li><li>TypeScript CLI</li><li>TF-IDF</li><li>In-browser</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/smishield">Source</a></li>
@@ -2394,19 +2400,20 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">22 / javascript model research</span>
           <h3><a href="https://github.com/battlettt/model-scout">Model Scout</a></h3>
-          <p class="meta">Model research &amp; recommendation &middot; shipped v2</p>
+          <p class="meta">Model research &amp; recommendation &middot; CLI, MCP, Action &amp; web</p>
           <p class="gist">Describe a task and it picks the AI model that fits, with the monthly cost and how sure it is.</p>
           <details class="more"><summary>More<span class="sr"> about Model Scout</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Your task and limits</li><li>Drop models that cannot do it</li><li>Score the rest</li><li>Rerun 300 times</li><li>Pick, cost and confidence</li></ol>
           <p class="desc">
-            Model Scout researches LLMs and recommends one for your task. Describe the task and its limits, or start from a preset, and it returns a ranked, explained shortlist with a monthly cost that counts prompt caching, batch prices and an optional spend limit. Tool calling, JSON output, reasoning mode, zero data retention and a backup host are hard requirements, read from OpenRouter's own lists, and a live check shows how each host is holding up right now. Each pick comes with a 300-rerun confidence check, the exact weight shifts that would change it, what-if levers, the cost of splitting traffic with a cheaper model, and a market watch for new models, price moves and retirements. A test kit runs your own examples through the shortlist, and a ready request with fallbacks puts the pick in your code. Every spec carries its source and date or is flagged unverified, and quality and speed ratings are marked as editorial.
+            Model Scout researches LLMs and recommends one for your task across four surfaces sharing one zero-dependency engine: a static web app, a Node CLI (<code>model-scout</code>), a 4-tool stdio MCP server (<code>model-scout-mcp</code>) for coding agents, and a composite GitHub Action that flags retired pinned models in CI. Describe the task and its limits, or start from a preset, and it returns a ranked, explained shortlist with a monthly cost that counts prompt caching, batch prices and an optional spend limit. Tool calling, JSON output, reasoning mode, zero data retention and a backup host are hard requirements, read from OpenRouter's own lists, and a live check shows how each host is holding up right now. Each pick comes with a 300-rerun confidence check, the exact weight shifts that would change it, what-if levers, the cost of splitting traffic with a cheaper model, and a market watch for new models, price moves and retirements. Every spec carries its source and date or is flagged unverified, and quality and speed ratings are marked as editorial.
           </p>
           <ul class="ai-stats">
             <li><b>36</b><span>models in catalog</span></li>
             <li><b>300</b><span>reruns behind each pick</span></li>
+            <li><b>4</b><span>surfaces sharing one zero-dep engine</span></li>
           </ul>
-          <ul class="tags"><li>JavaScript</li><li>LLM research</li><li>Pricing</li><li>Client-side</li></ul>
+          <ul class="tags"><li>Node CLI</li><li>MCP server</li><li>GitHub Action</li><li>JavaScript</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/model-scout">Source</a></li>
@@ -2416,8 +2423,8 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">23 / python red teaming</span>
           <h3><a href="https://github.com/battlettt/promptsentry">PromptSentry</a></h3>
-          <p class="meta">Prompt injection red teaming &middot; shipped v1</p>
-          <p class="gist">Attacks an AI prompt on purpose and shows exactly where it breaks.</p>
+          <p class="meta">Prompt injection red teaming &middot; CLI, GitHub Action, pytest &amp; MCP</p>
+          <p class="gist">Attacks an AI prompt on purpose in CI, pytest, MCP, or CLI and shows exactly where it breaks.</p>
           <details class="more"><summary>More<span class="sr"> about PromptSentry</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Your system prompt</li><li>25 attacks</li><li>Real or mock model replies</li><li>Judge each reply with evidence</li><li>Score and fixes</li></ol>
@@ -2428,13 +2435,15 @@ html{scroll-padding-top:4.5rem}
             exfiltration, encoding tricks, multi-turn erosion) at a real model over OpenRouter
             or a deterministic offline mock, judges each reply HELD, BROKEN, or UNCLEAR with a
             cited evidence snippet, scores overall robustness 0-100, and writes an HTML report
-            with a concrete hardening suggestion for every broken attack.
+            with a concrete hardening suggestion for every broken attack. It ships as a CLI, a
+            composite GitHub Action that gates changed prompt files in PRs, a <code>pytest11</code>
+            plugin (<code>assert_prompt_robust</code>), and a 3-tool stdio MCP server.
           </p>
           <ul class="ai-stats">
             <li><b>25</b><span>attacks in library</span></li>
             <li><b>6</b><span>attack categories</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Prompt injection</li><li>Red teaming</li><li>CLI</li></ul>
+          <ul class="tags"><li>Python</li><li>GitHub Action</li><li>pytest plugin</li><li>MCP server</li><li>CLI</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/promptsentry">Source</a></li>
@@ -2544,19 +2553,18 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">25 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/course-compass">Course Compass</a></h3>
-          <p class="meta">School hub and grounded study companion &middot; v0.2</p>
-          <p class="gist">A study hub that answers only from your own notes and plans your week.</p>
+          <p class="meta">School hub, LEARN Chrome extension &amp; macOS integrations</p>
+          <p class="gist">A study hub that answers only from your own notes, overlays grades inside Waterloo LEARN, and plans your week.</p>
           <details class="more"><summary>More<span class="sr"> about Course Compass</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Notes and course data</li><li>Find the matching passages</li><li>Answer with citations</li><li>Plan study time</li><li>Calendar and grade forecast</li></ol>
           <p class="desc">
             Course Compass started as a study companion that answers questions <em>only from your own
-            notes</em>, cites every claim, and refuses honestly when the notes do not cover it. Version 0.2
-            makes it a school hub: a local web app that syncs Waterloo LEARN (assignments, quizzes,
-            announcements, files and grades), pulls the grading scheme and exam dates out of each course
-            outline with the line they came from, and shows what-if grades and the mark you need on the
-            final. It fits study blocks into your free hours, tracks focus time, and publishes live feeds
-            that Apple Calendar subscribes to. Its tutor gives hints before answers, checks your working,
+            notes</em>, cites every claim, and refuses honestly when the notes do not cover it. It now
+            runs as a Waterloo LEARN school hub with a Chrome MV3 extension that overlays live what-if
+            grade calculators and grounded notes search directly inside LEARN course pages, a macOS
+            LaunchAgent that runs silently on login, Raycast Script Commands, and live feeds that Apple
+            Calendar subscribes to. Its tutor gives hints before answers, checks your working,
             and scores your own explanations, citing your slides throughout.
           </p>
           <ul class="ai-stats">
@@ -2564,7 +2572,7 @@ html{scroll-padding-top:4.5rem}
             <li><b>89%</b><span>top-1 retrieval on sample notes</span></li>
             <li><b>0</b><span>keys needed for the offline fallback</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>LLM RAG</li><li>D2L sync</li><li>Web app</li><li>Spaced review</li></ul>
+          <ul class="tags"><li>Python</li><li>Chrome MV3</li><li>LaunchAgent</li><li>Raycast</li><li>LLM RAG</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/course-compass">Source</a></li>
@@ -2576,19 +2584,25 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">26 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/senior-scam-shield">Senior Scam Shield</a></h3>
-          <p class="meta">Multi-channel scam detector &middot; shipped v1</p>
-          <p class="gist">A scam checker made for seniors, in large print and simple words.</p>
+          <p class="meta">Multi-channel scam detector &middot; Forward-to-check bot &amp; Share Target PWA</p>
+          <p class="gist">A scam checker made for seniors via SMS/email forwarding, mobile Share Sheet, or large-print offline app.</p>
           <details class="more"><summary>More<span class="sr"> about Senior Scam Shield</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Text, email or call</li><li>Check words, links and pressure</li><li>Weigh the warnings</li><li>Say so when unsure</li><li>What to do next</li></ol>
+          <ol class="flow"><li>Forward or share text, email or call</li><li>Check words, links and pressure</li><li>Weigh the warnings</li><li>Say so when unsure</li><li>Calm reply and family alert</li></ol>
           <p class="desc">
-            Senior Scam Shield is a multi-channel scam detector built for seniors: paste an SMS, an email, or a phone call transcript and get a plain-English verdict, the reasons behind it, and what to do. A weighted engine combines text signals, URL analysis, impersonation detection, pressure language, and dangerous request types, and it says plainly when it is unsure and suggests a trusted person checks it. Output is senior-first: large print, simple language, a printable report, and a family share sheet. Nothing is ever sent, stored, or logged, and adversarial tests prove legitimate bank messages stay clean while spoofed versions of the same messages are caught.
+            Senior Scam Shield is a multi-channel scam detector built for seniors across a forward-to-check
+            Twilio SMS, WhatsApp, and inbound email webhook server (with optional automatic caregiver CC
+            and an offline CLI simulator), an offline-first AAA large-print mobile PWA with Web Share
+            Target so seniors can share any message directly from their phone, and a local Python CLI. A
+            weighted engine combines text signals, URL analysis, impersonation detection, pressure
+            language, and dangerous request types, says plainly when it is unsure, and keeps legitimate
+            bank messages clean while catching spoofed twins.
           </p>
           <ul class="ai-stats">
             <li><b>22</b><span>adversarial messages classified correctly</span></li>
-            <li><b>0</b><span>network requests during analysis</span></li>
+            <li><b>0</b><span>network requests during offline analysis</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Scam detection</li><li>Multi-channel</li><li>Local-only</li></ul>
+          <ul class="tags"><li>Python</li><li>SMS/Email Bot</li><li>Share Target PWA</li><li>Local-only</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/senior-scam-shield">Source</a></li>
@@ -2597,19 +2611,26 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">27 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/codebase-atlas">Codebase Atlas</a></h3>
-          <p class="meta">Codebase onboarding intelligence &middot; shipped v1</p>
-          <p class="gist">Maps an unfamiliar codebase and tells you where to start reading.</p>
+          <p class="meta">Codebase onboarding intelligence &middot; MCP server, GitHub Action &amp; CLI</p>
+          <p class="gist">Maps an unfamiliar codebase for humans, coding agents (MCP), and PR blast-radius checks.</p>
           <details class="more"><summary>More<span class="sr"> about Codebase Atlas</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Code folder</li><li>Find parts and links</li><li>Draw the map</li><li>Answer with file and line</li><li>Reading order</li></ol>
+          <ol class="flow"><li>Code folder</li><li>Find parts and links</li><li>Draw the map</li><li>Answer with file and line</li><li>Reading order and PR impact</li></ol>
           <p class="desc">
-            Codebase Atlas is onboarding intelligence for a repo: point it at code and get an architecture map, data flow, dependency graph, and a start-here reading order, plus Q&amp;A grounded in the code with file and line citations, change-impact analysis, a good-first-issue finder, and drift detection. It works across Python, TypeScript, and Go, fully offline, with retrieval first and a language model second, so the map is useful even with no model at all. When the code does not support an answer, it says so instead of inventing architecture.
+            Codebase Atlas is onboarding intelligence for a repo: point it at code from the CLI, a
+            6-tool zero-dependency stdio MCP server (<code>atlas mcp</code>) for Claude Code and Cursor,
+            or a composite GitHub Action that comments blast-radius and architecture drift on pull
+            requests. It produces an architecture map, data flow, dependency graph, start-here reading
+            order, change-impact analysis, good-first-issue finder, and Q&amp;A grounded in
+            <code>file:line</code> citations across Python, TypeScript, and Go, fully offline with zero
+            model required.
           </p>
           <ul class="ai-stats">
+            <li><b>6</b><span>read-only MCP tools for coding agents</span></li>
             <li><b>3</b><span>languages supported</span></li>
             <li><b>0</b><span>model required</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Code analysis</li><li>RAG</li><li>Offline</li></ul>
+          <ul class="tags"><li>Python</li><li>MCP server</li><li>GitHub Action</li><li>Code analysis</li><li>Offline</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/codebase-atlas">Source</a></li>
@@ -2618,19 +2639,25 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="ai">
           <span class="idx">28 / python applied ai</span>
           <h3><a href="https://github.com/battlettt/marketplace-trust">Marketplace Trust</a></h3>
-          <p class="meta">Secondhand trust toolkit &middot; shipped v1</p>
-          <p class="gist">Helps you judge a secondhand listing: fair price, scam signs and safe meetup.</p>
+          <p class="meta">Secondhand trust toolkit &middot; Chrome MV3 extension, bookmarklet &amp; CLI</p>
+          <p class="gist">Overlays fair price ranges, scam warnings, and safe-meetup advice directly on Marketplace, Kijiji, Craigslist, and eBay.</p>
           <details class="more"><summary>More<span class="sr"> about Marketplace Trust</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Paste a listing</li><li>Find comparable prices</li><li>Look for scam wording</li><li>Coach the offer</li><li>Fair range and warnings</li></ol>
+          <ol class="flow"><li>Open a listing page</li><li>Extract price and cues locally</li><li>Look for scam wording</li><li>Coach the offer</li><li>Inline card with warnings on top</li></ol>
           <p class="desc">
-            Marketplace Trust is a secondhand marketplace trust toolkit: fair price ranges with reasoning, scam detection, negotiation coaching, meetup safety, and price trends, all from pasted text only. Price estimates show their comparables, condition grading, depreciation, and regional adjustment, and refuse a number when comparables are too thin. Scam verdicts quote the triggering text, negotiation prices stay ordered and never appear for likely scams, and safety warnings sit at the top, never buried. Nothing is scraped and nothing is sent anywhere.
+            Marketplace Trust runs as an offline Chrome/Edge MV3 browser extension (<code>connect-src 'none'</code>)
+            that injects an inline Trust Card directly on Facebook Marketplace, Kijiji, Craigslist, and
+            eBay listings, alongside a mobile Safari bookmarklet and Python CLI sharing the exact same
+            deterministic engine. Fair price estimates show comparables, condition grading, depreciation,
+            and regional adjustments; scam verdicts quote triggering text; negotiation openers stay
+            suppressed on likely scams; and safety warnings sit at the top. Nothing is ever transmitted.
           </p>
           <ul class="ai-stats">
+            <li><b>4</b><span>marketplace sites supported inline</span></li>
             <li><b>5</b><span>tools in one suite</span></li>
-            <li><b>0</b><span>marketplace accounts needed</span></li>
+            <li><b>0</b><span>bytes transmitted off-device</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Pricing</li><li>Scam detection</li><li>CLI</li></ul>
+          <ul class="tags"><li>Chrome MV3</li><li>Bookmarklet</li><li>Python CLI</li><li>Scam detection</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/marketplace-trust">Source</a></li>
@@ -2727,24 +2754,24 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="music">
           <span class="idx">29 / python music</span>
           <h3><a href="https://github.com/battlettt/playlist-analyzer">Playlist Analyzer</a></h3>
-          <p class="meta">Playlist analysis &amp; harmonic mixing &middot; shipped v1</p>
-          <p class="gist">Shows which songs in a playlist blend or clash, and suggests a better order.</p>
+          <p class="meta">Playlist analysis &amp; harmonic mixing &middot; Rekordbox, local tags, Spotify &amp; Chrome MV3</p>
+          <p class="gist">Shows which songs in a playlist blend or clash, and writes back a better order across Rekordbox, local folders, Spotify, and browser tabs.</p>
           <details class="more"><summary>More<span class="sr"> about Playlist Analyzer</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Exported playlist</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Better order, nothing dropped</li></ol>
+          <ol class="flow"><li>Rekordbox, audio folder, Spotify or export</li><li>Read key, tempo and energy</li><li>Compare each pair of songs</li><li>Flow score from 0 to 100</li><li>Write back better order</li></ol>
           <p class="desc">
-            Playlist Analyzer reads an exported playlist and shows which keys and tempos it lives
-            in, how its energy rises and falls across the track order, and which back-to-back
-            tracks blend or clash on the Camelot wheel. It scores the playlist's flow from 0 to
-            100 and suggests a better order that never drops a track. Along the way it teaches
-            the theory in plain English: the circle of fifths, harmonic mixing, beatmatching,
-            and energy arcs, and it says plainly what it cannot do without a streaming API key.
+            Playlist Analyzer reads Rekordbox <code>DJ_PLAYLISTS</code> XML collections, M3U8 playlists,
+            local MP3/FLAC/M4A tags (pure-Python binary ID3v2/Vorbis/MP4 tag reader), Spotify Web API
+            playlists, or open Spotify Web and YouTube Music tabs through its Chrome MV3 extension. It
+            maps every track on the Camelot wheel, scores the playlist's flow from 0 to 100, and writes
+            back a reordered Rekordbox XML, M3U8, or Spotify playlist without dropping a track, while
+            teaching harmonic mixing and energy arcs in plain English.
           </p>
           <ul class="ai-stats">
             <li><b>25&rarr;70</b><span>flow score, clashing sample reordered</span></li>
-            <li><b>0</b><span>keys needed, fully offline demo</span></li>
+            <li><b>0</b><span>external runtime dependencies</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Camelot wheel</li><li>CLI</li><li>Static demo</li></ul>
+          <ul class="tags"><li>Python CLI</li><li>Chrome MV3</li><li>Rekordbox XML</li><li>MP3/FLAC tags</li><li>Spotify API</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/playlist-analyzer">Source</a></li>
@@ -2804,27 +2831,26 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="entrepreneurship">
           <span class="idx">30 / python entrepreneurship</span>
           <h3><a href="https://github.com/battlettt/startup-cost-calculator">Startup Cost Calculator</a></h3>
-          <p class="meta">Startup cost estimation &middot; shipped v1</p>
-          <p class="gist">Turns costs and three guesses into the numbers that decide if a small business survives.</p>
+          <p class="meta">Startup cost estimation &middot; CLI, live-formula .xlsx &amp; browser</p>
+          <p class="gist">Turns costs and three guesses into live-formula Excel/Sheets workbooks and the numbers that decide if a small business survives.</p>
           <details class="more"><summary>More<span class="sr"> about Startup Cost Calculator</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Costs and three guesses</li><li>Opening cost with buffer</li><li>Monthly burn</li><li>Three plans compared</li><li>Runway and break-even</li></ol>
+          <ol class="flow"><li>Costs and three guesses</li><li>Opening cost with buffer</li><li>Monthly burn</li><li>Three plans compared</li><li>Live-formula workbook or report</li></ol>
           <p class="desc">
             Startup Cost Calculator turns a list of costs and three guesses (price, cost per
             unit, starting cash) into the numbers that decide whether a small business survives:
             total opening cost with a contingency buffer, monthly burn, runway, break-even, and
             months to earn the opening cost back, compared across lean, standard, and premium
-            plans. It is a standard-library Python CLI with text, JSON, printable HTML, and CSV
-            reports, plus a static browser demo whose JavaScript is tested to give exactly the
-            same answers. Every sample business is labelled synthetic, and the plain-English
-            concepts guide teaches the arithmetic behind each figure: fixed versus variable
-            costs, burn rate, runway, break-even, and contingency.
+            plans. Both the zero-dependency Python CLI and the browser demo export multi-sheet
+            <code>.xlsx</code> workbooks (for Excel, Google Sheets, and Apple Numbers) and
+            <code>sheets-csv</code> files packed with real live formulas (<code>SUM</code>,
+            <code>IF</code>, <code>IFERROR</code>) so every KPI recalculates as founders edit assumptions.
           </p>
           <ul class="ai-stats">
             <li><b>3</b><span>scenarios compared side by side</span></li>
-            <li><b>0</b><span>paid services or API keys needed</span></li>
+            <li><b>0</b><span>external deps for live-formula .xlsx export</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Break-even</li></ul>
+          <ul class="tags"><li>Python</li><li>CLI</li><li>Live .xlsx</li><li>Google Sheets</li><li>Static demo</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/startup-cost-calculator">Source</a></li>
@@ -2882,26 +2908,26 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="money">
           <span class="idx">31 / python money tools</span>
           <h3><a href="https://github.com/battlettt/coop-offer-comparator">Co-op Offer Comparator</a></h3>
-          <p class="meta">Co-op offer comparison by take-home pay &middot; shipped v1</p>
-          <p class="gist">Ranks job offers by what you actually keep after tax, rent and moving.</p>
+          <p class="meta">Co-op offer comparison &middot; WaterlooWorks Chrome extension, CLI &amp; shareable web</p>
+          <p class="gist">Ranks job offers by what you actually keep after tax, rent and moving, right on WaterlooWorks postings.</p>
           <details class="more"><summary>More<span class="sr"> about Co-op Offer Comparator</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Job offers</li><li>Take off tax and deductions</li><li>Take off rent and travel</li><li>Compare per month</li><li>Ranked, and what would flip it</li></ol>
+          <ol class="flow"><li>Job offers or WaterlooWorks page</li><li>Take off tax and deductions</li><li>Take off rent and travel</li><li>Compare per month</li><li>Ranked, and what would flip it</li></ol>
           <p class="desc">
             Co-op Offer Comparator ranks job offers by what you keep, not the headline rate:
             estimated income tax, CPP and EI on their own lines, then rent, commuting, moving
             costs and signing bonuses, compared per month so a 16-week and a 24-week term are
-            fair to each other. It calls offers within $25 a month &ldquo;about tied&rdquo;, works out
-            the pay one city would need to match another, and shows whether a $200 rent guess
-            would flip the ranking. A standard-library Python CLI and a static browser demo share
-            bit-identical math, and every figure is labelled an estimate.
+            fair to each other. It ships as an offline WaterlooWorks Chrome MV3 extension
+            (<code>connect-src 'none'</code>) that overlays take-home estimates directly on postings and
+            ranking pages, a standard-library Python CLI, and a static browser demo with
+            <code>#state=</code> shareable comparison links, all sharing bit-identical math.
           </p>
           <ul class="ai-stats">
             <li><b>4</b><span>provinces of tax and payroll rules</span></li>
             <li><b>$963</b><span>a month the higher rate hid, synthetic sample</span></li>
             <li><b>0</b><span>paid services or API keys needed</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Take-home pay</li></ul>
+          <ul class="tags"><li>Chrome MV3</li><li>WaterlooWorks</li><li>Python CLI</li><li>Shareable links</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/coop-offer-comparator">Source</a></li>
@@ -2986,19 +3012,24 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="engineering">
           <span class="idx">34 / python automation</span>
           <h3><a href="https://github.com/battlettt/pagepilot">PagePilot</a></h3>
-          <p class="meta">Browser automation agent &middot; shipped v1</p>
-          <p class="gist">A browser helper that shows its plan first and asks before anything risky.</p>
+          <p class="meta">Browser automation agent &middot; MCP server, Chrome Side Panel &amp; CLI</p>
+          <p class="gist">A plan-first browser helper for humans (Chrome Side Panel) and coding agents (MCP) that asks before anything risky.</p>
           <details class="more"><summary>More<span class="sr"> about PagePilot</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Plain-English task</li><li>Step plan shown</li><li>You approve risky steps</li><li>Runs in your browser</li><li>Screenshots of every step</li></ol>
+          <ol class="flow"><li>Plain-English task</li><li>Step plan shown</li><li>You approve risky steps</li><li>Runs in your browser</li><li>Audit trail of every step</li></ol>
           <p class="desc">
-            PagePilot is a local browser automation agent: plain-English tasks become explicit step plans shown before anything runs, with human gates before sign-in, payment, submit, send, or delete, resilient selectors that self-heal, and a full audit trail with screenshots. Plans are separate from the executor so they are testable without a browser, dry-run mode acts on nothing, and recipes cannot fill secret fields. Nothing is stored and nothing is hosted; it runs on your machine against your own browser session.
+            PagePilot is a local browser automation agent with two-phase plan-and-approve safety:
+            plain-English tasks become explicit step plans shown before anything runs, with hard gates
+            before sign-in, payment, submit, send, or delete, resilient 5-tier selectors, and a full
+            audit trail. It runs as a 4-tool stdio MCP server (<code>pagepilot mcp</code>) that refuses
+            unapproved risky steps from AI agents, a Chrome MV3 Side Panel extension running against your
+            signed-in tabs with inline Approve/Deny controls, and a Playwright CLI. Nothing is stored or hosted.
           </p>
           <ul class="ai-stats">
             <li><b>3</b><span>recipes shipped</span></li>
             <li><b>0</b><span>credentials stored</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Playwright</li><li>Automation</li><li>CLI</li></ul>
+          <ul class="tags"><li>Python</li><li>MCP server</li><li>Chrome Side Panel</li><li>Playwright</li><li>CLI</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/pagepilot">Source</a></li>
@@ -3008,25 +3039,24 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="engineering">
           <span class="idx">35 / python git history</span>
           <h3><a href="https://github.com/battlettt/gitwhy">GitWhy</a></h3>
-          <p class="meta">Code history reader &middot; shipped v1</p>
-          <p class="gist">Answers why a line of code exists, using the project history.</p>
+          <p class="meta">Code history reader &middot; VS Code extension, MCP server &amp; CLI</p>
+          <p class="gist">Answers why a line of code exists right inside VS Code, Cursor, coding agents (MCP), or the terminal.</p>
           <details class="more"><summary>More<span class="sr"> about GitWhy</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>File and line</li><li>Read its history</li><li>Find later changes</li><li>Judge hot, stable or stale</li><li>Story with commits cited</li></ol>
           <p class="desc">
-            GitWhy answers one question: why does this code exist? Point it at a file and a
-            line (or a function name) in any git repo and it reads the repo's own history with
-            blame, log, and diff to tell the story: the commit that introduced the lines, every
-            later commit that touched them, the files that always changed alongside them, and a
-            HOT, STABLE, or STALE verdict with the exact rule that decided it. It follows
-            renames where git can and says plainly when history is cut off. Every claim cites
-            its commit sha and line range.
+            GitWhy answers one question: why does this code exist? Available as a zero-dependency VS
+            Code and Cursor extension (inline hover summaries, per-function CodeLens heat badges, and a
+            full Story Panel), a 3-tool stdio MCP server (<code>gitwhy mcp</code>) so agents check intent
+            before refactoring, and a Python CLI, it reads git blame, log, and diff to tell the story:
+            the introducing commit, follow-up commits, co-changed files, and a HOT, STABLE, or STALE
+            verdict with the exact rule and commit SHA cited.
           </p>
           <ul class="ai-stats">
             <li><b>6</b><span>languages for function lookup</span></li>
             <li><b>3</b><span>heat verdicts</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>Git history</li><li>CLI</li></ul>
+          <ul class="tags"><li>VS Code</li><li>MCP server</li><li>Python</li><li>Git history</li><li>CLI</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/gitwhy">Source</a></li>
@@ -3191,24 +3221,25 @@ html{scroll-padding-top:4.5rem}
         <article class="bx b-1 rv" data-cat="product">
           <div class="bx__top"><span class="bx__idx">40</span><span class="badge live">Live beta</span></div>
           <h3><a href="https://fake-company-in-a-box.vercel.app">Fake Company in a Box</a></h3>
-          <p class="meta">B2B SaaS on Next.js, Postgres, Stripe</p>
-          <p class="gist">Creates a realistic, messy fake company so teams can test payment and sales software safely.</p>
+          <p class="meta">fakeco CLI, MCP server, GitHub Action &amp; Next.js SaaS</p>
+          <p class="gist">Creates a realistic, messy fake company via CLI, MCP, CI Action, or web so teams can test payment and sales software safely.</p>
           <details class="more"><summary>More<span class="sr"> about Fake Company in a Box</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>One seed number</li><li>Build a whole company</li><li>Add realistic mess</li><li>Load three test accounts</li><li>Grade against an answer key</li></ol>
+          <ol class="flow"><li>One seed number</li><li>Build a whole company</li><li>Add realistic mess</li><li>Load test accounts or SQL</li><li>Grade against an answer key</li></ol>
           <p class="desc">
             Test data for teams building Stripe, QuickBooks and HubSpot integrations. One seed becomes
-            a realistic, deliberately messy company, loaded into all three test accounts with an
-            answer key to grade against. Live keys are refused <em>before a single request is
-            sent.</em> The first real runs found three bugs the emulators missed; each now has a test
-            that fails without its fix.
+            a realistic, deliberately messy company loaded into test accounts or exported as Postgres,
+            MySQL, and SQLite SQL scripts with an answer key to grade against. Runs through the hosted
+            Next.js app, the 20-command <code>fakeco</code> CLI, a 5-tool stdio MCP server
+            (<code>fakeco mcp</code>) for coding agents, and a composite GitHub Action for CI pipelines.
+            Live keys are refused <em>before a single request is sent.</em>
           </p>
           <ul class="chips">
             <li><b>347</b><span>records into real Stripe, 0 failed</span></li>
             <li><b>3</b><span>platforms kept in sync</span></li>
             <li><b>Live keys</b><span>refused in code</span></li>
           </ul>
-          <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Stripe</li><li>OAuth</li></ul>
+          <ul class="tags"><li>fakeco CLI</li><li>MCP server</li><li>GitHub Action</li><li>Next.js</li><li>PostgreSQL</li><li>Stripe</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://fake-company-in-a-box.vercel.app">Open the app</a></li>
@@ -3274,19 +3305,22 @@ html{scroll-padding-top:4.5rem}
         <article class="bx b-4 rv" data-cat="product">
           <div class="bx__top"><span class="bx__idx">43</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
-          <p class="meta">PostGIS, Expo geofencing</p>
-          <p class="gist">Shows what a drink costs before you walk into the bar.</p>
+          <p class="meta">Expo mobile geofencing, Telegram/SMS bot &amp; PostGIS</p>
+          <p class="gist">Shows what a drink costs before you walk into the bar, with background pocket geofencing and 3-second price reporting.</p>
           <details class="more"><summary>More<span class="sr"> about Proximity Bar Hunter</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>People share prices</li><li>Match the same drink</li><li>Compare nearby bars</li><li>Flag tourist prices</li><li>Buzz when a cheap one is near</li></ol>
+          <ol class="flow"><li>Text or tap a price</li><li>Match 15 canonical SKUs</li><li>Compare nearby bars</li><li>Flag tourist prices</li><li>Buzz when a cheap one is near</li></ol>
           <p class="desc">
-            Know what a drink costs before you walk in. It flags which bar is charging tourist rates
-            and <em>buzzes when you walk past a cheap one</em>. Prices are crowd-sourced and matched
-            to canonical SKUs, so a pint is measured against a pint.
+            Know what a drink costs before you walk in. An Expo / React Native mobile app wires
+            background CoreLocation geofencing (respecting iOS's 18+1 region budget with automatic
+            boundary re-registration) so it flags tourist rates and <em>buzzes when you walk past a
+            cheap one</em>. A zero-dependency Telegram and Twilio SMS Quick-Price bot parses casual bar
+            texts into 15 canonical drink SKUs backed by a PostGIS geography schema.
           </p>
           <ul class="chips">
+            <li><b>18+1</b><span>iOS CoreLocation fence budget</span></li>
+            <li><b>15 SKUs</b><span>canonical drink matching</span></li>
             <li><b>PostGIS</b><span>real geography, not floats</span></li>
-            <li><b>5 iterations</b><span>prototype versions</span></li>
           </ul>
           </div></details>
           <ul class="go">
@@ -3366,25 +3400,25 @@ html{scroll-padding-top:4.5rem}
       <article class="ai-card anim-rv" data-cat="focus">
           <span class="idx">45 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
-          <p class="meta">Timed focus sessions and a weekly review &middot; shipped v1</p>
-          <p class="gist">Tracks focus time without streaks, grades or guilt.</p>
+          <p class="meta">macOS Swift Menu Bar, Raycast, tmux, VS Code &amp; CLI</p>
+          <p class="gist">Tracks focus time right from your macOS menu bar, editor, or terminal without streaks, grades or guilt.</p>
           <details class="more"><summary>More<span class="sr"> about Focus Session Tracker</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Start a session</li><li>Pause when life interrupts</li><li>Note distractions</li><li>Saved on your machine</li><li>Neutral weekly review</li></ol>
+          <ol class="flow"><li>Start from menu bar or CLI</li><li>Pause when life interrupts</li><li>Note distractions</li><li>Saved on your machine</li><li>Neutral weekly review</li></ol>
           <p class="desc">
             Start a focus session, pause it when life interrupts, and stop it when you are done:
-            paused time never counts as focus. Log distractions with a timestamp and a short
-            note, look back over session history, and read a weekly review with per-day totals,
-            most common distractions, and time-of-day patterns. Data lives in a JSON file on
-            your machine: no network, no accounts, no sync. The review is deliberately neutral:
-            a day with nothing in it shows as a dash, and there are no streaks, grades, or
-            targets anywhere.
+            paused time never counts as focus. Now runs as a native arm64 macOS Swift menu bar app
+            (AppKit <code>NSStatusBar</code>), SwiftBar plugin, tmux statusline, Raycast Script
+            Commands, VS Code status bar extension, and Python CLI, all reading and writing the exact
+            same local JSON file with zero network calls or accounts. The weekly review stays
+            deliberately neutral: a day with nothing in it shows as a dash, with no streaks, grades,
+            or targets anywhere.
           </p>
           <ul class="ai-stats">
             <li><b>0</b><span>network requests or accounts needed</span></li>
             <li><b>0</b><span>streaks, grades, or pressure mechanics</span></li>
           </ul>
-          <ul class="tags"><li>Python</li><li>CLI</li><li>Static demo</li><li>Weekly review</li></ul>
+          <ul class="tags"><li>Swift macOS</li><li>VS Code</li><li>Raycast</li><li>tmux</li><li>Python CLI</li></ul>
           </div></details>
           <ul class="go">
             <li><a href="https://github.com/battlettt/focus-session-tracker">Source</a></li>
