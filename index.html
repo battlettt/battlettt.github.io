@@ -1022,12 +1022,6 @@ footer a:hover{color:var(--accent)}
 #hardware .ai-card .go a:hover{color:var(--fg);text-decoration-color:currentColor}
 @media (max-width:40rem){#hardware .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
 /* built boards stack; each lists its parts as silkscreen reference designators (U1, H1...) */
-/* the build book link: a gold pad with a silkscreen caption */
-#hardware .hw-book{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:-.75rem 0 2.25rem;max-width:60ch}
-#hardware .hw-book a{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border:1.5px solid var(--gold);border-radius:3px;font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--gold);background:rgba(11,42,30,.6);transition:background .2s var(--ease),color .2s var(--ease)}
-#hardware .hw-book a::after{content:"\2197";font-size:.85em}
-#hardware .hw-book a:hover{background:var(--gold);color:#0f3b2a}
-#hardware .hw-book span{color:var(--dim);font-size:.875rem;flex:1 1 16rem}
 /* opens the 3D viewer (hw3d/), shown only when scripts run */
 #hardware .hw-3d{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1.25rem 0 0}
 #hardware .hw-3d[hidden]{display:none}
@@ -1039,8 +1033,6 @@ footer a:hover{color:var(--accent)}
 #hardware .hw-dnp .hw-3d button{background:none;border:1.5px solid var(--gold);color:var(--gold);font-weight:500;font-size:.875rem}
 #hardware .hw-dnp .hw-3d button:hover{background:var(--gold);color:#0f3b2a}
 #hardware .hw-3d span{color:var(--dim);font-size:.875rem;flex:1 1 12rem}
-#hardware .hw-inline{color:var(--cu-2);text-decoration:underline;text-decoration-color:rgba(227,168,101,.45);text-underline-offset:3px}
-#hardware .hw-inline:hover{color:var(--fg)}
 #hardware .hw-built{display:grid;gap:clamp(2.5rem,5vw,3.5rem)}
 /* six boards: two per row on wide screens, each card's parts list drops to one column */
 @media (min-width:72rem){#hardware .hw-built{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.75rem,3vw,2.5rem)}#hardware .hw-built .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
@@ -1712,7 +1704,6 @@ html{scroll-padding-top:4.5rem}
         <p class="fig">Fig. 1 <b>&bull;</b> parts and wires</p>
         <h2 id="hw-h">Software that needs <span>a soldering iron.</span></h2>
         <p class="thesis">Five flagship builds that only mean something once wired to a sensor. The code runs first on a laptop against simulated parts, every board lists what each part does, and each has a 3D model you can spin, pull apart and click. Eight more field, RF and vision builds live inside the workshop below, sorted by chapter.</p>
-        <p class="hw-book"><a href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">Open the build book</a><span>Step-by-step assembly for every board here, built and planned, picture first like a model kit manual.</span></p>
       </div>
 
       <div class="hw-built">
@@ -1756,7 +1747,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/aurora-picket">Source</a></li>
             <li><a href="https://github.com/battlettt/aurora-picket/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/aurora-picket/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
@@ -1796,7 +1786,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/jamwatch">Source</a></li>
             <li><a href="https://github.com/battlettt/jamwatch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/jamwatch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
@@ -1878,7 +1867,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/permafrost-sentinel">Source</a></li>
             <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/permafrost-sentinel/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
@@ -1920,7 +1908,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
             <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
-            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/hardware.md">Wiring and parts</a></li>
           </ul>
           </div></details>
         </article>
@@ -2405,7 +2392,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/maple-trace">source</a></li>
             <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">benchmark</a></li>
-            <li><a href="https://github.com/battlettt/maple-trace/blob/main/docs/HARDWARE.md">parts-and-build</a></li>
           </ul>
         </div>
       </article>
@@ -3550,7 +3536,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/city-watch">Source</a></li>
             <li><a href="https://github.com/battlettt/city-watch/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/city-watch/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
@@ -3591,7 +3576,6 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/lentus-eye">Source</a></li>
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
@@ -3599,7 +3583,7 @@ html{scroll-padding-top:4.5rem}
         <article class="ai-card anim-rv" data-cat="engineering">
           <span class="idx">46 / python window observatory</span>
           <h3><a href="https://github.com/battlettt/skytruth-live">SkyTruth Live</a></h3>
-          <p class="meta">24/7 window-sill GNSS jamming observatory &middot; local 1090 MHz ADS-B, public feeds &amp; NOTAMs &middot; Lego manual ST-14</p>
+          <p class="meta">24/7 window-sill GNSS jamming observatory &middot; local 1090 MHz ADS-B, public feeds &amp; NOTAMs</p>
           <p class="gist">Turns a $45 window-mounted 1090 MHz radio and public ADS-B feeds into an always-on GPS jamming map cross-checked against FAA and NAV CANADA NOTAMs.</p>
           <p class="hw-3d" hidden><button type="button" data-hw3d="skytruth-live" aria-label="View SkyTruth Live in 3D">View in 3D</button><span></span></p>
           <details class="more"><summary>More<span class="sr"> about SkyTruth Live</span></summary><div class="more__in">
@@ -3611,7 +3595,7 @@ html{scroll-padding-top:4.5rem}
             and excludes ICAO tail numbers whose avionics chronically report low GPS quality, runs Beta-binomial
             cell voting at 95% confidence, weights low-altitude hits to localize the ground jammer, and tags every
             jammed cell against published FAA and NAV CANADA GPS-test NOTAM zones. Ships with a zero-dependency Python
-            CLI, standalone HTML map exporter, 3D hardware model, and a Lego-style picture-first build manual (Set ST-14).
+            CLI, standalone HTML map exporter, and interactive 3D hardware model.
             Benchmarks below are measured on the deterministic Southern Ontario corridor simulator; live local radio
             and public API ingestion are wired and tested against real readsb fixtures.
           </p>
@@ -3632,13 +3616,12 @@ html{scroll-padding-top:4.5rem}
           <ul class="go">
             <li><a href="https://github.com/battlettt/skytruth-live">Source</a></li>
             <li><a href="https://github.com/battlettt/skytruth-live/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
-            <li><a href="https://github.com/battlettt/skytruth-live/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>
         <div class="hw-next rv">
         <h3>Unpopulated footprints</h3>
-        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does, and each has a draft manual in the <a class="hw-inline" href="https://claude.ai/artifact/LQCpGBoN31i9BiUag6f1CQ">build book</a>.</p>
+        <p>Planned builds, marked DNP the way a circuit board marks a part that is not fitted yet. None of these exist yet; each lists the hardware it will need and what that hardware does.</p>
         <details class="more more--dnp"><summary>See the planned builds</summary>
         <ul class="hw-dnp">
         <li><span class="dnp" aria-hidden="true">DNP</span><h4>Polaris Nav</h4><p class="what">GPS-free navigation near the magnetic pole</p><p class="uses">Camera star tracker, sun compass and IMU give heading and position where GPS and magnetic compasses fail</p><p class="hw-3d" hidden><button type="button" data-hw3d="polaris-nav" aria-label="View Polaris Nav draft in 3D">View draft in 3D</button><span></span></p></li>
