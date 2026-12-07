@@ -1445,7 +1445,8 @@ html{scroll-padding-top:4.5rem}
 
 /* ── Workshop-integrated Opus chapter + redistributed hardware builds ── */
 #opus{--anim-sw:var(--c-op)}
-#ai .ai-card + .ai-card,#data .ai-card + .ai-card,.eng-field .ai-card + .ai-card{margin-top:1.5rem}
+#ai .ai-card + .ai-card,#data .ai-card + .ai-card,#money .ai-card + .ai-card,.eng-field .ai-card + .ai-card{margin-top:1.75rem}
+#money .ai-stats{padding:0 .75rem}
 #security .hw-3d,#ai .hw-3d,#data .hw-3d,.eng-field .hw-3d{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:.75rem 0 .65rem}
 #security .hw-3d[hidden],#ai .hw-3d[hidden],#data .hw-3d[hidden],.eng-field .hw-3d[hidden]{display:none}
 #security .hw-3d button{min-height:2.5rem;padding:0 1rem;border:1px solid var(--g);border-radius:2px;background:rgba(95,216,148,.1);color:var(--g);font:700 .8125rem "Space Mono",var(--mono);cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s var(--ease)}
@@ -1536,7 +1537,7 @@ html{scroll-padding-top:4.5rem}
     <div>
       <dl class="ledger">
         <div><dt>17</dt><dd>live deployments you can open today</dd></div>
-        <div><dt>4021</dt><dd>passing tests across forty-two of the repositories</dd></div>
+        <div><dt>4035</dt><dd>passing tests across forty-five of the repositories</dd></div>
       </dl>
       <p class="ledger__note">Still learning, so where something is simulated rather than captured live, the repository says so.</p>
     </div>
@@ -1929,7 +1930,7 @@ html{scroll-padding-top:4.5rem}
 
   <!-- ═════════ PORTFOLIO MAP (Apache ECharts) ═════════
        Built strictly from the real chapters and live deployment counts already
-       on this page (17 live deployments, 4021 passing tests across 42 repos). -->
+       on this page (17 live deployments, 4035 passing tests across 45 repos). -->
   <section id="stats" aria-labelledby="stats-h">
     <div class="wrap">
       <header class="stats-head">
@@ -1937,7 +1938,7 @@ html{scroll-padding-top:4.5rem}
           <p class="stats-kick"><i aria-hidden="true"></i>Portfolio map</p>
           <h2 id="stats-h">Where the work lives.</h2>
         </div>
-        <p class="stats-sub">Every chapter on this page plotted from the real builds below: <strong>17 live deployments</strong> you can open right now, backed by <strong>4,021 passing tests</strong> across forty-two repositories. Select any bar to jump straight to that chapter.</p>
+        <p class="stats-sub">Every chapter on this page plotted from the real builds below: <strong>17 live deployments</strong> you can open right now, backed by <strong>4,035 passing tests</strong> across forty-five repositories. Select any bar to jump straight to that chapter.</p>
       </header>
 
       <div class="stats-bar">
@@ -1947,7 +1948,7 @@ html{scroll-padding-top:4.5rem}
         </div>
         <p class="stats-meta">
           <span><b>17</b> live in browser</span>
-          <span><b>4,021</b> passing tests</span>
+          <span><b>4,035</b> passing tests</span>
           <span><b>13</b> themed chapters</span>
         </p>
       </div>
@@ -1955,17 +1956,17 @@ html{scroll-padding-top:4.5rem}
       <div class="stats-card">
         <div id="stats-chart" class="stats-chart" role="img" aria-label="Interactive bar chart showing portfolio builds and live deployments by chapter">
           <ul class="stats-fallback">
-            <li><span>Engineering</span><b>11</b></li>
-            <li><span>Security</span><b>8</b></li>
+            <li><span>Engineering</span><b>12</b></li>
+            <li><span>Security</span><b>9</b></li>
             <li><span>AI/ML</span><b>6</b></li>
             <li><span>Hardware</span><b>5</b></li>
             <li><span>Applied AI</span><b>4</b></li>
             <li><span>Product</span><b>4</b></li>
             <li><span>Opus 5.5</span><b>2</b></li>
             <li><span>Data</span><b>2</b></li>
+            <li><span>Money Tools</span><b>2</b></li>
             <li><span>Music</span><b>1</b></li>
             <li><span>Entrepreneurship</span><b>1</b></li>
-            <li><span>Money Tools</span><b>1</b></li>
             <li><span>Research</span><b>1</b></li>
             <li><span>Focus</span><b>1</b></li>
           </ul>
@@ -2000,14 +2001,14 @@ html{scroll-padding-top:4.5rem}
       <a href="#work" class="chapters__all">All chapters</a>
       <a href="#opus" style="--sw:var(--c-op)"><i></i>Opus 5.5 <small>2</small></a>
       <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>5</small></a>
-      <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>8</small></a>
+      <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>9</small></a>
       <a href="#ai" style="--sw:var(--c-ai)"><i></i>AI/ML <small>6</small></a>
       <a href="#data" style="--sw:var(--c-data)"><i></i>Data <small>2</small></a>
       <a href="#applied-ai" style="--sw:var(--c-aai)"><i></i>Applied AI <small>4</small></a>
       <a href="#music" style="--sw:var(--c-mus)"><i></i>Music <small>1</small></a>
       <a href="#entrepreneurship" style="--sw:var(--c-ent)"><i></i>Entrepreneurship <small>1</small></a>
-      <a href="#money" style="--sw:var(--c-mon)"><i></i>Money Tools <small>1</small></a>
-      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>11</small></a>
+      <a href="#money" style="--sw:var(--c-mon)"><i></i>Money Tools <small>2</small></a>
+      <a href="#engineering" style="--sw:var(--c-eng)"><i></i>Engineering <small>12</small></a>
       <a href="#product" style="--sw:var(--c-prod)"><i></i>Product <small>4</small></a>
       <a href="#research" style="--sw:var(--c-res)"><i></i>Research <small>1</small></a>
       <a href="#focus" style="--sw:var(--c-foc)"><i></i>Focus <small>1</small></a>
@@ -2087,7 +2088,7 @@ html{scroll-padding-top:4.5rem}
       <header class="sec-open rv">
         <p class="prompt" aria-hidden="true"><b>battlettt@portfolio</b>:~$ ls ./security --verbose</p>
         <h2 id="sec-h" data-scramble>Security</h2>
-        <p class="thesis">Eight tools that scan, grade, verify hardware provenance, and audit RF emissions. <b>Each one is tested against its own claims</b> before it ships.</p>
+        <p class="thesis">Nine tools that scan, grade, sandbox AI agents, prove provenance and audit RF emissions. <b>Each one is tested against its own claims</b> before it ships.</p>
         <p class="sec-replay"><button type="button" data-try="replay">Play the attack replay</button><span>One attack, six steps, and the tool that catches each one.</span></p>
       </header>
 
@@ -2405,6 +2406,44 @@ html{scroll-padding-top:4.5rem}
             <li><a href="https://github.com/battlettt/maple-trace">source</a></li>
             <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">benchmark</a></li>
             <li><a href="https://github.com/battlettt/maple-trace/blob/main/docs/HARDWARE.md">parts-and-build</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sx rv" data-cat="security">
+        <div>
+          <span class="sx__idx"><b>09</b> / agent runtime firewall</span>
+          <h3><a href="https://github.com/battlettt/cagemcp" data-scramble>CageMCP</a></h3>
+          <p class="sx__meta">Go &middot; macOS Seatbelt, MCP JSON-RPC proxy &amp; flight recorder &middot; shipped v1</p>
+          <p class="gist">Wraps any MCP server inside an OS sandbox, catches mid-session rug-pulls, blocks credential leaks, and records a hash-chained replay.</p>
+          <details class="more"><summary>More<span class="sr"> about CageMCP</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Wrap MCP server command</li><li>Apply OS Seatbelt sandbox</li><li>Pin SHA-256 tool schema hashes</li><li>Inspect args &amp; responses live</li><li>Write hash-chained HTML replay</li></ol>
+          <p class="desc">
+            A zero-dependency Go runtime firewall for MCP servers and coding agents. On macOS it generates a
+            Seatbelt profile and kernel-denies reads and writes to <code>~/.ssh</code>, <code>~/.aws</code>,
+            <code>~/.gnupg</code>, Keychains, and browser profiles while optionally blocking outbound network
+            access. At the protocol layer it hashes every tool definition on <code>tools/list</code> to catch
+            and quarantine mid-session <em>rug-pulls</em>, strips poisoned metadata and invisible Unicode, blocks
+            sensitive path arguments with JSON-RPC <code>-32050</code>, redacts leaked credentials in responses,
+            and records every event in a SHA-256 hash-chained flight recorder with standalone HTML replay.
+          </p>
+          <ul class="tags"><li>Go</li><li>MCP security</li><li>macOS Seatbelt</li><li>Flight recorder</li><li>Zero deps</li></ul>
+          </div></details>
+        </div>
+        <div>
+          <div class="report">
+            <p class="report__h">scan report: cagemcp</p>
+            <ul>
+              <li><span class="k">external Go dependencies</span><span class="lead"></span><span class="v">0</span></li>
+              <li><span class="k">host credential trees kernel-denied</span><span class="lead"></span><span class="v">13</span></li>
+              <li><span class="k">fixture attacks caught (poisoning, rug-pull, ~/.ssh, AWS leak)</span><span class="lead"></span><span class="v">4 / 4</span></li>
+            </ul>
+          </div>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/cagemcp">source</a></li>
+            <li><a href="https://github.com/battlettt/cagemcp/blob/main/README.md">README</a></li>
+            <li><a href="https://github.com/battlettt/cagemcp/blob/main/cmd/evil-mcp/main.go">evil-mcp-fixture</a></li>
           </ul>
         </div>
       </article>
@@ -3130,6 +3169,36 @@ html{scroll-padding-top:4.5rem}
             <li><a href="https://github.com/battlettt/coop-offer-comparator/blob/main/docs/money-concepts.md">What it taught me</a></li>
           </ul>
         </article>
+
+        <article class="ai-card anim-rv" data-cat="money">
+          <span class="idx">35 / node &amp; chrome mv3</span>
+          <h3><a href="https://github.com/battlettt/coopsignal">CoopSignal</a></h3>
+          <p class="meta">Verified co-op comp &amp; hiring-cycle intelligence &middot; Node SQLite + WaterlooWorks MV3 &middot; shipped v1</p>
+          <p class="gist">Privacy-preserving @uwaterloo.ca-verified co-op pay, J-1 cross-border take-home math, and live hiring-cycle signals right inside WaterlooWorks.</p>
+          <details class="more"><summary>More<span class="sr"> about CoopSignal</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Verify @uwaterloo.ca email via OTP</li><li>Discard raw email; issue anon token</li><li>Enforce k &ge; 3 cohort anonymity</li><li>Rank cross-border net CAD savings</li><li>Overlay stats on WaterlooWorks</li></ol>
+          <p class="desc">
+            Combines a zero-dependency Node.js + built-in SQLite backend, cross-border Canadian and US
+            (J-1 nonresident FICA-exempt) 16-week net-savings engine, interactive web explorer, and a Chrome MV3
+            WaterlooWorks overlay. Student emails are verified via one-time OTP, hashed one-way and discarded
+            so raw addresses never touch the offers table. Salary medians stay withheld until a company reaches
+            <em>k &ge; 3</em> distinct submissions, with hourly outlier guards ($15-$180/hr) and per-term deduplication.
+            Seeded sample cohorts are explicitly tagged <code>seed_demo</code> alongside live verified entries.
+          </p>
+          <ul class="ai-stats">
+            <li><b>k &ge; 3</b><span>minimum submissions before salary medians unlock</span></li>
+            <li><b>11</b><span>North American cities with tax, J-1 FICA and rent math</span></li>
+            <li><b>0</b><span>external npm dependencies (built-in node:sqlite)</span></li>
+          </ul>
+          <ul class="tags"><li>Node.js</li><li>SQLite</li><li>Chrome MV3</li><li>WaterlooWorks</li><li>k-anonymity</li></ul>
+          </div></details>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/coopsignal">Source</a></li>
+            <li><a href="https://github.com/battlettt/coopsignal/blob/main/README.md">README</a></li>
+            <li><a href="https://github.com/battlettt/coopsignal/tree/main/extension">WaterlooWorks extension</a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -3404,7 +3473,7 @@ html{scroll-padding-top:4.5rem}
       <div class="ai-open rv eng-field">
         <p class="fig">Fig. 6 <b>&bull;</b> field telemetry &amp; early warning</p>
         <h2>Watch the levee, the roof <span>and the ridge.</span></h2>
-        <p class="thesis">Three edge-sensing builds designed for flood walls, city rooftops, and fire-prone hillsides, plus nine planned hardware footprints in 3D.</p>
+        <p class="thesis">Four field and radio-sensing builds designed for flood walls, city rooftops, fire-prone hillsides, and window-sill GPS jamming monitoring, plus nine planned hardware footprints in 3D.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
           <span class="idx">43 / python flood sensing</span>
@@ -3523,6 +3592,47 @@ html{scroll-padding-top:4.5rem}
             <li><a href="https://github.com/battlettt/lentus-eye">Source</a></li>
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
             <li><a href="https://github.com/battlettt/lentus-eye/blob/main/docs/HARDWARE.md">Parts and build</a></li>
+          </ul>
+          </div></details>
+        </article>
+
+        <article class="ai-card anim-rv" data-cat="engineering">
+          <span class="idx">46 / python window observatory</span>
+          <h3><a href="https://github.com/battlettt/skytruth-live">SkyTruth Live</a></h3>
+          <p class="meta">24/7 window-sill GNSS jamming observatory &middot; local 1090 MHz ADS-B, public feeds &amp; NOTAMs &middot; Lego manual ST-14</p>
+          <p class="gist">Turns a $45 window-mounted 1090 MHz radio and public ADS-B feeds into an always-on GPS jamming map cross-checked against FAA and NAV CANADA NOTAMs.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="skytruth-live" aria-label="View SkyTruth Live in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about SkyTruth Live</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Window 1090 MHz radio + public ADS-B</li><li>Learn &amp; drop chronic bad transponders</li><li>Beta-binomial 0.25-deg cell voting</li><li>Cross-check FAA / NAV CANADA NOTAMs</li><li>Publish GeoJSON &amp; HTML observatory</li></ol>
+          <p class="desc">
+            Extends JamWatch for a zero-mast indoor window-sill observatory: fuses local <code>/run/readsb/aircraft.json</code>
+            frames from a FlightAware Pro Stick Plus with live regional <code>airplanes.live</code> feeds, learns
+            and excludes ICAO tail numbers whose avionics chronically report low GPS quality, runs Beta-binomial
+            cell voting at 95% confidence, weights low-altitude hits to localize the ground jammer, and tags every
+            jammed cell against published FAA and NAV CANADA GPS-test NOTAM zones. Ships with a zero-dependency Python
+            CLI, standalone HTML map exporter, 3D hardware model, and a Lego-style picture-first build manual (Set ST-14).
+            Benchmarks below are measured on the deterministic Southern Ontario corridor simulator; live local radio
+            and public API ingestion are wired and tested against real readsb fixtures.
+          </p>
+          <ul class="ai-stats">
+            <li><b>0 / 20</b><span>false jammed cells across 20 clean scenarios with 6 faulty transponders each</span></li>
+            <li><b>13.2 km</b><span>median ground-jammer localization error across 20 seeded Ontario runs</span></li>
+            <li><b>238 / 238</b><span>scheduled NOTAM jammed cells correctly separated from unannounced interference</span></li>
+          </ul>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>Raspberry Pi 5 + Active Cooler</b>Runs readsb, the Beta-binomial detector, NOTAM correlator and 15-minute map publisher</dd></div>
+            <div><dt>U2</dt><dd><b>FlightAware Pro Stick Plus</b>Filtered and amplified 1090 MHz USB ADS-B receiver, receive only</dd></div>
+            <div><dt>A1</dt><dd><b>1090 MHz window antenna</b>Mounted vertically on clear glass for horizon line-of-sight to overhead flights</dd></div>
+            <div><dt>W1</dt><dd><b>Shielded USB-3 extension + short SMA coax</b>Keeps the USB radio away from Raspberry Pi RF noise</dd></div>
+            <div><dt>U3</dt><dd><b>u-blox NEO-M9N + GNSS puck (optional)</b>Ground-level windowsill baseline confirming local jamming</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>ADS-B 1090 MHz</li><li>Bayesian stats</li><li>NOTAMs</li><li>Raspberry Pi</li></ul>
+          <ul class="go">
+            <li><a href="https://github.com/battlettt/skytruth-live">Source</a></li>
+            <li><a href="https://github.com/battlettt/skytruth-live/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://github.com/battlettt/skytruth-live/blob/main/docs/HARDWARE.md">Parts and build</a></li>
           </ul>
           </div></details>
         </article>

@@ -162,4 +162,33 @@ const aurora = {
     return k;
   },
 };
-export const models = { 'maple-trace': maple, jamwatch: jam, 'evidence-grade': evid, 'city-watch': city, 'aurora-picket': aurora };
+const skytruth = {
+  info: makeInfo('SkyTruth Live', 'Window-sill 1090 MHz ADS-B jamming observatory', BUILT + ' Built for an indoor window with no roof mast needed.', {
+    'Computer': { pi: PI('Decodes 1090 MHz ADS-B frames, filters chronic faulty transponders, cross-checks FAA/NAV CANADA NOTAMs, and republishes the map every 15 minutes.'), gpio: GPIO('No GPIO wiring needed for the USB receiver build.'), cooler: COOL },
+    'Window radio': {
+      ant: ['A1', '1090 MHz window antenna', 'Mounted upright on clear glass to hear aircraft GPS-integrity messages across the horizon.', 'Coax lead to Pro Stick Plus'],
+      stick: ['U2', 'FlightAware Pro Stick Plus', 'Filtered and amplified 1090 MHz USB receiver. Receive only.', 'USB extension and antenna lead'],
+      glass: ['M2', 'Window pane & sill', 'Holds the vertical 1090 MHz antenna and keeps the GNSS puck in view of the sky. Drawn see-through.', 'Antenna and puck'] },
+    'Optional ground check': {
+      puck: ['A2', 'Active GNSS puck', 'Sits on the sill at least 50 cm from the ADS-B antenna to watch local ground-level GPS signal quality.', 'GNSS USB board'],
+      gnss: ['U3', 'NEO-M9N GNSS board', 'USB reference receiver that confirms whether jamming reaches ground level.', 'GNSS puck and Pi USB'] },
+    'Cables': {
+      usb: ['W1', 'Shielded USB extension & leads', 'Keeps the 1090 MHz stick away from Raspberry Pi RF noise.', 'Pi USB ports to SDR and GNSS'],
+      coax: ['W2', 'Short SMA coax lead', 'Connects the window antenna directly to the Pro Stick Plus.', 'Antenna to Pro Stick Plus'] },
+  }, [.38, -.4]),
+  build() {
+    const k = kit();
+    const sill = k.add('glass', G(rounded(300, 10, 150, 4, mat('#c9b79c', { roughness: .85 })), put(box(290, 190, 5, mat('#bfe0f5', { transparent: true, opacity: .32, roughness: .15 })), 0, 100, -70)), [0, -5, 0], [0, -30, 0]);
+    const P = pi5(), pi = k.add(null, P.group, [-78, 6, 12], [-50, 34, 24]); k.loosen(P.cool, [0, 36, 0]);
+    const st = k.add('stick', usbStick('PRO STICK+', '#0e7490'), [36, 8, -28], [45, 42, -22]);
+    const gn = k.add('gnss', gnssBoard(), [54, 6, 32], [58, 36, 46]);
+    const an = k.add('ant', whip(170, 5), [-96, 12, -62], [-70, 68, -50]);
+    const pk = k.add('puck', gnssPuck(), [104, 5, -36], [100, 52, -32]);
+    k.wire('usb', C.k, 1.8, [pi, P.usb3], [pi, [46, 10, -4]], [st, [-56, 8, 6]], [st, [-46, 6.5, 0]]);
+    k.wire('usb', C.k, 1.5, [gn, [-23, 3, 0]], [gn, [-40, 10, -6]], [pi, [52, 12, 8]], [pi, P.usb2]);
+    k.wire('coax', C.k, 2.0, [st, [39, 6.5, 0]], [st, [54, 14, -22]], [an, [20, 10, 14]], [an, [0, 8, 0]]);
+    k.wire('coax', C.k, 1.4, [gn, [14, 4.6, -20]], [gn, [30, 10, -28]], [pk, [-26, 6, 10]], [pk, [-20, 5, 0]]);
+    return k;
+  },
+};
+export const models = { 'maple-trace': maple, jamwatch: jam, 'skytruth-live': skytruth, 'evidence-grade': evid, 'city-watch': city, 'aurora-picket': aurora };
