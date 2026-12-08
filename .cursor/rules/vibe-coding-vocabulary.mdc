@@ -1,0 +1,12 @@
+---
+description: Vibe Coding terms for portfolio and UI work — use named techniques
+alwaysApply: true
+---
+
+# Vibe Coding vocabulary (portfolio)
+
+Use named design terms from the shared lexicon at `~/.cursor/rules/vibe-coding-vocabulary.mdc`.
+
+This site already uses Film Grain, Bento Grid, Sticky Navigation, Backdrop Blur / Liquid Glass, Scroll Reveal, Staggered + Spring Animation, Text Scramble, Spotlight, 3D Tilt, Hover Lift.
+
+When polishing further, prefer additive hero/interaction terms that fit the editorial frame: Mesh/Aurora Gradient, Gradient Text, Magnetic Button, Count-up, Scroll Progress, Cursor-following Gradient, Text Reveal, Parallax (subtle), Gradient Border. Do not flatten chapter worlds into one generic glass UI.
