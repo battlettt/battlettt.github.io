@@ -1872,42 +1872,46 @@ html{scroll-padding-top:4.5rem}
         </article>
 
         <article class="ai-card anim-rv" data-cat="hardware">
-          <span class="idx">05 / c embedded</span>
-          <h3><a href="https://github.com/battlettt/thirsty">thirsty</a></h3>
-          <p class="meta">ESP32 plant monitor &middot; simulated end to end in CI</p>
-          <p class="gist">A plant monitor that warns you a day before the soil dries out.</p>
-          <p class="hw-3d" hidden><button type="button" data-hw3d="thirsty" aria-label="View thirsty in 3D">View in 3D</button><span></span></p>
-          <details class="more"><summary>More<span class="sr"> about thirsty</span></summary><div class="more__in">
+          <span class="idx">05 / python + c · digital film</span>
+          <h3><a href="https://github.com/battlettt/filmrail">filmrail</a></h3>
+          <p class="meta">DIY digital film plane for a Pentax K1000 &middot; ROLL Phase 1 test mule &middot; simulated end to end in CI</p>
+          <p class="gist">Puts a digital sensor where the film goes, times the curtains with photodiodes, and proves sync before a product cartridge.</p>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="filmrail" aria-label="View filmrail in 3D">View in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about filmrail</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
-          <ol class="flow"><li>Soil, light and air sensors</li><li>Saved on the board</li><li>Uploaded hourly</li><li>Drying curve fitted per pot</li><li>Warning a day early</li></ol>
+          <ol class="flow"><li>Sensor plate on the film rails</li><li>Photodiodes time both curtains</li><li>Sensor streams continuous frames</li><li>Pi stitches and corrects exposure</li><li>microSD + live view for focus</li></ol>
           <p class="desc">
-            An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minutes,
-            buffers the reading in memory that survives deep sleep, and uploads hourly over MQTT
-            with per-device TLS certificates. A reading is forgotten only after the broker
-            acknowledges it, so a dead router loses nothing. The Go backend stores readings in
-            TimescaleDB and fits each pot's drying curve to <em>warn a day before</em> the soil
-            goes dry, through a free self-hosted push service. Drivers sit behind a hardware
-            abstraction layer; OTA updates check a SHA-256 and roll back if the new image
-            cannot publish. Nothing has run on a physical board yet, and the repository says so.
+            A hobbyist digital back for one mechanical body: a cropped donor sensor (HQ Camera first,
+            1-inch later) sits on a plate at the K1000 film plane, two BPW34 photodiodes time the
+            cloth curtains, and an under-camera box holds a Pi Zero 2 W, a Pico, a LiPo and microSD.
+            The camera stays fully mechanical; the original door goes back on for film. This is the
+            open <em>Phase 1 test mule</em> for
+            <a href="https://battlettt.github.io/roll/">ROLL</a> — prove flange focus and shutter
+            sync in public before shrinking into a self-contained 135 cartridge. The detector,
+            pipeline and firmware logic already run against simulated parts in CI; nothing has been
+            fitted yet, and the repository says so.
           </p>
           <ul class="ai-stats">
-            <li><b>99.6%</b><span>of 510 simulated dry spells warned 6+ hours ahead (plain threshold: after)</span></li>
-            <li><b>120 / 120</b><span>readings delivered after a 30-hour Wi-Fi outage, none lost or doubled</span></li>
-            <li><b>~1 year</b><span>estimated on a 2000 mAh battery, from a cited power budget</span></li>
+            <li><b>99.4%</b><span>median light kept at 1/1000–1/125 vs 0% for flash-sync-then-expose (simulated)</span></li>
+            <li><b>100%</b><span>of shots within 1/6 stop of the dial after per-body calibration (uncorrected ~53%)</span></li>
+            <li><b>41</b><span>passing CI tests across the Python pipeline and Pico host firmware</span></li>
           </ul>
           
           <p class="hw-bom-h">How the hardware is used</p>
           <dl class="hw-bom">
-            <div><dt>U1</dt><dd><b>ESP32 board (FireBeetle 2)</b>Wakes every 15 minutes, reads the sensors, buffers readings and uploads over MQTT with TLS</dd></div>
-            <div><dt>P1</dt><dd><b>Capacitive soil probe</b>Measures soil moisture; powered for only 100 ms per reading to save the battery</dd></div>
-            <div><dt>U2</dt><dd><b>BH1750 light sensor</b>Light drives how fast a pot dries, so it feeds the forecast</dd></div>
-            <div><dt>U3</dt><dd><b>SHT31 air sensor</b>Temperature and humidity tell hot-and-sunny drying apart from a fault</dd></div>
-            <div><dt>BT1</dt><dd><b>2000 mAh LiPo</b>Runs the node off-grid; the cited power budget puts it near a year per charge</dd></div>
+            <div><dt>U1</dt><dd><b>Pi HQ Camera / IMX477</b>Stage 1 film-plane sensor; streams continuous frames over CSI-2</dd></div>
+            <div><dt>D1–D2</dt><dd><b>BPW34 photodiodes</b>Time curtain open and close at both ends of the gate</dd></div>
+            <div><dt>U2</dt><dd><b>Raspberry Pi Pico</b>Samples the diodes every 10 µs and sends open/shut messages to the Pi</dd></div>
+            <div><dt>U3</dt><dd><b>Raspberry Pi Zero 2 W</b>Stitches frames, corrects exposure, writes shots, Wi-Fi live view for focus</dd></div>
+            <div><dt>U4</dt><dd><b>PowerBoost 1000C + 2500 mAh LiPo</b>Powers the under-camera box; about four hours armed on the estimated budget</dd></div>
+            <div><dt>M1</dt><dd><b>Aluminium sensor plate + printed door</b>Sets focal-plane height on the outer rails; flex leaves through a light-trapped slot</dd></div>
           </dl>
-          <ul class="tags"><li>C</li><li>ESP-IDF</li><li>MQTT over TLS</li><li>Go</li><li>TimescaleDB</li></ul>
+          <ul class="tags"><li>Python</li><li>RP2040</li><li>Raspberry Pi</li><li>Photodiode sync</li><li>35mm</li><li>ROLL mule</li></ul>
           <ul class="go">
-            <li><a href="https://github.com/battlettt/thirsty">Source</a></li>
-            <li><a href="https://github.com/battlettt/thirsty/blob/main/docs/eval.md">Forecast eval</a></li>
+            <li><a href="https://github.com/battlettt/filmrail">Source</a></li>
+            <li><a href="https://github.com/battlettt/filmrail/blob/main/docs/HARDWARE.md">Build manual</a></li>
+            <li><a href="https://github.com/battlettt/filmrail/blob/main/reports/BENCHMARK.md">Benchmark</a></li>
+            <li><a href="https://battlettt.github.io/roll/">ROLL product site</a></li>
           </ul>
           </div></details>
         </article>

@@ -2,7 +2,11 @@
 import * as T from './three.module.min.js';
 
 const FILES = { pi: ['maple-trace', 'jamwatch', 'skytruth-live', 'evidence-grade', 'city-watch', 'aurora-picket'], esp: ['sandbag-sense', 'lot-witness', 'lentus-eye', 'permafrost-sentinel'], laptop: ['signature-mirror', 'emcon-mirror', 'codec-ghost'], planned: ['polaris-nav', 'northern-medic', 'spacewatch', 'beaconhunter', 'coldcell', 'iceshield', 'ottawa-protocol', 'emsec-auditor', 'rangerlink'] };
-const load = id => { for (const f in FILES) if (FILES[f].includes(id)) return import(`./models/${f}.js`).then(m => m.models[id]); return import('./models/thirsty.js'); };
+const load = id => {
+  if (id === 'filmrail') return import('./models/filmrail.js');
+  for (const f in FILES) if (FILES[f].includes(id)) return import(`./models/${f}.js`).then(m => m.models[id]);
+  return import('./models/thirsty.js');
+};
 import { SIMS } from './sims.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
