@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tape Replay: a volatile market day, lap by lap</title>
+<meta name="description" content="Replay the most volatile crypto market days in five-minute laps, with an abnormality detector tested against scheduled news releases.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h4v4H0zM4 4h4v4H4z' fill='%23d9480f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">Timing sheet <span aria-hidden="true">/</span> BTC and ETH, spot trades on Binance</p>
+  <h1>Tape Replay</h1>
+  <p class="question">What happens, lap by lap, on the most violent days in crypto? And can a detector
+  notice scheduled economic news that nobody told it about?</p>
+  <p class="dek">Each day is cut into 288 five-minute laps. Every lap is compared with the same clock time
+  over the previous four weeks, so "3x" means three times what is normal for that hour. This is a study of
+  past data. It contains no trading signals and no advice.</p>
+</header>
+
+<main>
+  <p id="status" class="status" role="status" hidden></p>
+  <noscript><p class="status">The interactive replay needs JavaScript. The findings below do not.</p></noscript>
+
+  <section id="replay" class="replay" aria-label="Day replay" hidden>
+    <h2 class="sr">Pick a day</h2>
+    <div id="day-picker" class="picker" role="group" aria-label="Featured days"></div>
+    <div id="day-head" class="day-head"></div>
+
+    <div class="transport">
+      <button id="play" type="button" class="play" aria-pressed="false">Play</button>
+      <button id="prev" type="button" aria-label="Previous lap">&#9664;</button>
+      <button id="next" type="button" aria-label="Next lap">&#9654;</button>
+      <label class="scrub"><span class="sr">Lap of the day</span>
+        <input id="scrub" type="range" min="0" max="287" step="1" value="0"></label>
+      <output id="clock" for="scrub" class="clock"></output>
+    </div>
+
+    <div class="grid">
+      <section class="panel tower-panel" aria-labelledby="tower-h">
+        <h2 id="tower-h">Timing tower</h2>
+        <p class="note">All featured days, raced against each other. Ranked by BTC dollar volume so far,
+        as a multiple of a normal day at the same time. Select a row to switch day.</p>
+        <div id="tower" class="tower"></div>
+      </section>
+
+      <section class="panel trace-panel" aria-labelledby="trace-h">
+        <h2 id="trace-h">The day so far</h2>
+        <p class="legend" id="trace-legend"></p>
+        <div id="price-chart" class="chart"></div>
+        <h3>Stints <small>volatility regimes found by changepoint detection</small></h3>
+        <div id="stint-chart" class="chart"></div>
+        <p class="legend stint-legend">
+          <span><i class="key calm">C</i> calm, under 0.8x</span>
+          <span><i class="key normal">N</i> normal, under 1.5x</span>
+          <span><i class="key hot">H</i> hot, under 3x</span>
+          <span><i class="key extreme">X</i> extreme, 3x or more</span>
+        </p>
+        <h3>Volume pace <small>BTC and ETH, each against its own normal day. The band is BTC's usual range</small></h3>
+        <div id="pace-chart" class="chart"></div>
+      </section>
+
+      <section class="panel duel-panel" aria-labelledby="duel-h">
+        <h2 id="duel-h">This lap: BTC against ETH</h2>
+        <div id="duel"></div>
+        <div id="detector"></div>
+      </section>
+
+      <section class="panel feed-panel" aria-labelledby="feed-h">
+        <h2 id="feed-h">Race control</h2>
+        <p class="note">Call-outs up to the current lap, newest first. Select one to jump there.</p>
+        <ol id="feed" class="feed"></ol>
+      </section>
+
+      <section class="panel laps-panel" aria-labelledby="laps-h">
+        <h2 id="laps-h">Lap times</h2>
+        <p class="note">A volume lap ends each time BTC trades another 1/96 of a normal day's dollar volume.
+        A normal lap takes 15 minutes on average. Short bars mean a fast, crowded market. Teal laps rose,
+        orange laps fell, and the black or white bar is the fastest.</p>
+        <p id="lap-summary" class="lap-summary"></p>
+        <div id="lap-chart" class="chart"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="evidence" aria-labelledby="eval-h">
+    <h2 id="eval-h">Does the detector work?</h2>
+    <p>There is no official list of "abnormal" five minutes. There is one kind of event whose time is
+    published in advance by someone else: US inflation (CPI) releases and Federal Reserve rate statements.
+    For each one, the lap that starts at the release should score higher than the lap at the same New York
+    time on a weekday with no release. An AUC of 0.5 is a coin toss and 1.0 is perfect. The detector was
+    chosen on 2021 to 2023 and then scored on 2024 to November 2026.</p>
+    <p id="verdict" class="verdict"></p>
+    <div id="auc-chart" class="chart" role="img" aria-label="AUC by detector with 95 percent intervals. The same numbers are in the table below."></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Detector results table"><!--eval--><table><thead><tr><th scope="col">Detector</th><th scope="col">AUC on held-out years, 95% interval</th><th scope="col">Releases in its top 1% of laps</th><th scope="col">No-release laps in its top 1%</th></tr></thead><tbody><tr><th scope="row">Baseline: size of the 5-minute price move</th><td>0.844 <small>[0.777, 0.902]</small></td><td>22 of 57</td><td>41 of 1410</td></tr><tr><th scope="row">Baseline: volume against the past 24 hours</th><td>0.960 <small>[0.944, 0.973]</small></td><td>33 of 57</td><td>49 of 1410</td></tr><tr><th scope="row">Price move against normal for this time of day</th><td>0.849 <small>[0.785, 0.907]</small></td><td>15 of 57</td><td>21 of 1410</td></tr><tr><th scope="row">Volume against normal for this time of day</th><td>0.952 <small>[0.932, 0.968]</small></td><td>16 of 57</td><td>13 of 1410</td></tr><tr><th scope="row">Composite: volatility, volume, trade count and range (chosen on tuning years)</th><td>0.962 <small>[0.947, 0.976]</small></td><td>21 of 57</td><td>18 of 1410</td></tr><tr><th scope="row">Logistic regression on six features</th><td>0.962 <small>[0.946, 0.975]</small></td><td>19 of 57</td><td>19 of 1410</td></tr></tbody></table><!--/eval--></div>
+    <p id="operating" class="note"></p>
+  </section>
+
+  <section class="evidence" aria-labelledby="days-h">
+    <h2 id="days-h">The featured days</h2>
+    <p>They were picked by a rule, not by hand: the three most volatile BTC days of 2020 to 2023 and the
+    four most volatile of 2024 to November 2026, at least two weeks apart.</p>
+    <!--days--><ul><li><b>2020-03-13</b>: BTC +16.22% on the day, 3.79x normal volume, 161 flagged laps.</li><li><b>2021-01-11</b>: BTC -7.20% on the day, 3.5x normal volume, 23 flagged laps.</li><li><b>2021-05-19</b>: BTC -14.38% on the day, 3.32x normal volume, 54 flagged laps.</li><li><b>2024-03-05</b>: BTC -6.63% on the day, 4.33x normal volume, 24 flagged laps.</li><li><b>2024-08-05</b>: BTC -7.12% on the day, 5.13x normal volume, 77 flagged laps.</li><li><b>2025-01-20</b>: BTC +0.92% on the day, 3.72x normal volume, 25 flagged laps.</li><li><b>2025-10-10</b>: BTC -7.31% on the day, 4.5x normal volume, 30 flagged laps.</li></ul><!--/days-->
+  </section>
+
+  <section class="evidence columns" aria-labelledby="how-h">
+    <div>
+      <h2 id="how-h">How it works</h2>
+      <ol>
+        <li>Download Binance's public one-minute and one-second bars and check each file against its published checksum.</li>
+        <li>Cut every day into five-minute laps and measure volatility, volume, trade count, price range, buy and sell pressure, and price movement per dollar traded.</li>
+        <li>Score each lap against the same clock time over the previous four weeks, never using later data.</li>
+        <li>Pick a detector and its threshold on 2021 to 2023, then score it on later years without changing it.</li>
+        <li>For the featured days, find volatility regimes, bursts and volume laps.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Limits</h2>
+      <ul>
+        <li>The test only asks whether scheduled news is noticed. A flag at another time is not necessarily wrong, and there is no list to check it against.</li>
+        <li>The composite score is not better than a simple volume spike. They tie on AUC, and when each may flag only its top 1% of laps, the volume spike catches more releases, though it also fires on more no-release laps at the same clock times.</li>
+        <li>One exchange, spot market only. Futures liquidations, which drive many crashes, are not in the data.</li>
+        <li>Buy and sell pressure comes from completed trades, not from the order book. "Price impact" is a rough proxy for liquidity.</li>
+        <li>Burst and stint thresholds are chosen to describe a day. They have not been scored against any reference. Stint boundaries are fitted on the whole day's path, so a boundary shown at 10:00 can depend on later laps. Detector flags use only earlier days.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Market data: <a href="https://data.binance.vision/">Binance Vision</a> public datasets, used under
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for a non-commercial
+    project (<a href="https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md">terms</a>).
+    The derived numbers on this page are adapted from those bars and shared under the same licence
+    (<a href="data/LICENSE.txt">notice</a>). Release dates:
+    <a href="https://alfred.stlouisfed.org/release/downloaddates?rid=10&amp;ff=txt">St. Louis Fed (CPI)</a> and
+    <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve (FOMC)</a>.
+    Not affiliated with or endorsed by any of them.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

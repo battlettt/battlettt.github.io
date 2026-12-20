@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecallFold: Structural Trust Atlas for Alzheimer's Disease Proteins</title>
+  <meta name="description" content="Interactive 3D structural biology explorer auditing AlphaFold DB v6 predictions against RCSB PDB experiments across Alzheimer's disease proteins.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("recallfold-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-workbench">Skip to interactive 3D viewer</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">RecallFold</span>
+        <span class="brand-tag">Alzheimer's Protein Trust Atlas</span>
+      </div>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#main-workbench">3D Viewer</a>
+        <a href="#pae-section">PAE &amp; Disorder</a>
+        <a href="#comparison-section">All Proteins</a>
+        <a href="#mutations-section">Point Mutations</a>
+        <a href="#lopo-section">Held-Out Eval</a>
+        <a href="#afserver-section">AF Server Queue</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="medical-pill" role="note">Not medical advice</span>
+        <button id="theme-toggle" class="btn btn-sm" type="button" aria-label="Toggle dark mode">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Inspired by Memory Time &middot; AlphaFold DB v6 vs RCSB PDB</div>
+          <h1>How much can we trust AlphaFold's 3D shapes for Alzheimer's disease proteins?</h1>
+          <p class="hero-lead">
+            An interactive structural audit of proteins from the amyloid, tau, lipid-transport,
+            and microglial pathways. Spin each predicted 3D backbone, colour by confidence, overlay
+            lab-solved X-ray or cryo-EM structures, and inspect where known variants sit and why
+            single-mutation effects still require experimental evidence.
+          </p>
+        </div>
+        <div id="headline-stats" class="headline-stats" aria-live="polite">
+          <div class="stat-card">
+            <div class="stat-label">Status</div>
+            <div class="stat-val">Loading...</div>
+            <div class="stat-sub">Reading pipeline JSON data</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <noscript>
+        <div class="error-banner">
+          JavaScript is disabled, so the interactive 3D viewer cannot run. All verified pipeline outputs are still
+          readable as JSON in <code>web/data/index.json</code> and <code>data/processed/summary.json</code>.
+        </div>
+      </noscript>
+      <div id="load-error" class="error-banner hidden" role="alert"></div>
+
+      <!-- Protein Switcher Strip -->
+      <div id="protein-strip" class="protein-strip" role="tablist" aria-label="Select an Alzheimer's disease protein"></div>
+
+      <!-- Split Screen 3D Workbench -->
+      <section id="main-workbench" class="workbench" aria-label="Interactive 3D structure viewer and plain-language notes">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <div class="control-group">
+              <span class="control-label">Colour</span>
+              <button class="btn btn-sm active" data-color="plddt" type="button">Confidence (pLDDT)</button>
+              <button class="btn btn-sm" data-color="error" type="button">Exp. Error (A)</button>
+              <button class="btn btn-sm" data-color="domain" type="button">Domains</button>
+              <button class="btn btn-sm" data-color="rainbow" type="button">N to C</button>
+            </div>
+            <div class="control-group">
+              <label for="exp-select" class="control-label">Overlay</label>
+              <select id="exp-select" class="select-input" aria-label="Select experimental PDB structure overlay"></select>
+              <button id="toggle-exp" class="btn btn-sm active" type="button" aria-pressed="true">Experiment ON</button>
+              <button id="toggle-vec" class="btn btn-sm" type="button" aria-pressed="false">Mismatch lines</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas
+              id="viewer-canvas"
+              tabindex="0"
+              role="application"
+              aria-label="Interactive 3D protein structure canvas. Drag or use arrow keys to rotate, plus and minus to zoom, R to reset, Space to toggle spin."
+            ></canvas>
+            <div class="canvas-hud-top">
+              <div id="hud-residue" class="hud-badge">Hover any residue or click a variant to inspect</div>
+              <div id="hud-exp" class="hud-badge">Loading structure...</div>
+            </div>
+            <div class="canvas-hud-bottom">
+              <button id="btn-spin" class="btn btn-sm" type="button" aria-pressed="false">Spin</button>
+              <button id="btn-zoom-in" class="btn btn-sm" type="button" aria-label="Zoom in">+</button>
+              <button id="btn-zoom-out" class="btn btn-sm" type="button" aria-label="Zoom out">-</button>
+              <button id="btn-reset" class="btn btn-sm" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="stage-legend">
+            <div id="legend-items" class="legend-items"></div>
+            <div>Drag / arrows to rotate &middot; Scroll to zoom &middot; Teal trace = RCSB lab structure</div>
+          </div>
+        </div>
+
+        <aside class="inspector-card" aria-live="polite">
+          <div class="inspector-header">
+            <h2 id="insp-title">Loading protein...</h2>
+            <div id="insp-meta" class="inspector-meta"></div>
+          </div>
+
+          <div class="plain-box">
+            <p id="insp-plain"></p>
+            <p><strong>What to trust here:</strong> <span id="insp-lesson"></span></p>
+          </div>
+
+          <div id="insp-metrics" class="mini-metrics"></div>
+
+          <div>
+            <div class="section-subhead">Per-residue AlphaFold confidence mix</div>
+            <div id="insp-band-bar" class="band-bar" aria-label="Confidence band proportions"></div>
+            <div id="insp-band-labels" class="band-labels"></div>
+          </div>
+
+          <div>
+            <div class="section-subhead">Jump to a known variant or active site</div>
+            <div id="variant-chips" class="variant-chips"></div>
+          </div>
+
+          <div id="variant-detail" class="variant-detail">
+            Select any variant chip above to zoom the 3D viewer onto that residue and highlight its 4.5 A local heavy-atom contacts.
+          </div>
+        </aside>
+      </section>
+
+      <!-- PAE Heatmap & Disorder Section -->
+      <section id="pae-section" class="atlas-section">
+        <div class="section-header">
+          <div>
+            <h2>Predicted Aligned Error (PAE) &amp; Intrinsic Disorder</h2>
+            <p>
+              High pLDDT means a local neighborhood folds cleanly, but PAE tells you whether two distant
+              domains are positioned accurately relative to each other. Hover the matrix to link pairs in 3D.
+            </p>
+          </div>
+          <div class="control-group">
+            <button id="spotlight-tau" class="btn btn-sm" type="button">Jump to Tau (MAPT) disorder case</button>
+            <button id="spotlight-apoe-hinge" class="btn btn-sm" type="button">Jump to APOE full-length NMR comparison</button>
+          </div>
+        </div>
+
+        <div class="card pae-layout">
+          <div>
+            <div class="section-subhead">PAE matrix (dark teal = confident relative placement, pale = unsure)</div>
+            <canvas id="pae-canvas" aria-label="Predicted Aligned Error matrix"></canvas>
+            <div id="pae-readout" class="pae-readout"></div>
+          </div>
+          <div>
+            <div class="section-subhead">Confidence along sequence (click to inspect in 3D; teal shading = lab coverage)</div>
+            <canvas id="profile-canvas" aria-label="Per-residue pLDDT sequence profile"></canvas>
+            <div id="pae-domain-summary" style="margin-top: 0.9rem;"></div>
+          </div>
+        </div>
+        <div id="apoe-nmr-panel" class="card apoe-nmr-panel"></div>
+      </section>
+
+      <!-- All 8 Proteins Summary Table -->
+      <section id="comparison-section" class="atlas-section">
+        <div class="section-header">
+          <div>
+            <h2>All Proteins in the Audit: Confidence vs Experiment</h2>
+            <p>
+              Agreement uses Kabsch SVD superposition on sequence-aligned C-alpha atoms. RMSD intervals resample blocks of
+              neighbouring residues, because neighbours are not independent. LDDT-Ca needs no superposition. Each protein is compared with one
+              lab structure only. Click any row to load it in 3D. Distances are in angstroms (A, 0.1 nanometre).
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gene</th>
+                <th>Biological axis</th>
+                <th>Length</th>
+                <th>Mean pLDDT</th>
+                <th>Very low (&lt;50)</th>
+                <th>Primary PDB</th>
+                <th>Matched res</th>
+                <th>RMSD (95% CI)</th>
+                <th>LDDT-Ca</th>
+                <th>Intra / Inter PAE</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Honest Point Mutations Section -->
+      <section id="mutations-section" class="atlas-section">
+        <div class="section-header">
+          <div>
+            <h2>Point Mutations: Real Lab Crystals vs AlphaFold's Blind Spot</h2>
+            <p>
+              AlphaFold DB predictions are trained on wild-type evolutionary alignments, so substituting
+              a single amino acid rarely shifts the predicted coordinates reliably. Instead of faking
+              mutant predictions, we compare real matched wild-type and mutant crystal structures from RCSB PDB.
+            </p>
+          </div>
+        </div>
+        <div class="callout-honest">
+          <strong>Honest scientific limit:</strong> AlphaFold does not reliably predict the structural or
+          thermodynamic impact of a single point mutation (Pak et al. 2023; Buel &amp; Walters 2022).
+          Use wild-type structures to map where a variant sits (buried core vs surface binding patch),
+          and rely on matched experimental structures or biophysical assays to measure mutation-induced shifts.
+        </div>
+        <div id="mutant-cards" class="three-col"></div>
+      </section>
+
+      <!-- Held-Out LOPO Cross-Validation Section -->
+      <section id="lopo-section" class="atlas-section">
+        <div class="section-header">
+          <div>
+            <h2>Held-Out Evaluation: Can Confidence Predict Real Deviation?</h2>
+            <p>
+              Leave-One-Protein-Out (LOPO) test: each protein is scored by models trained only on the other proteins,
+              predicting which residues sit more than 2.0 A from the lab structure. Residues inside one protein are
+              not independent, so every interval here comes from resampling whole proteins. With only seven proteins,
+              treat these intervals as wide and the result as encouraging, not proven.
+            </p>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-sm active" data-cohort="excl_tau_7_proteins" type="button">7 folded proteins (main result)</button>
+            <button class="btn btn-sm" data-cohort="all_8_proteins" type="button">Add Tau fibril (stress test)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Model vs Baseline Comparison (LOPO Out-of-Fold)</h3>
+            <p id="lopo-cohort-meta" style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;"></p>
+            <div class="table-wrap" style="box-shadow:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model / Baseline</th>
+                    <th>AUROC (95% CI)</th>
+                    <th>Avg precision</th>
+                    <th>Brier (lower better)</th>
+                  </tr>
+                </thead>
+                <tbody id="lopo-tbody"></tbody>
+              </table>
+            </div>
+            <p id="lopo-macro-note" style="font-size:0.82rem; color:var(--ink-muted); margin:0.75rem 0 0;"></p>
+          </div>
+
+          <div class="card">
+            <h3>Observed Error by AlphaFold pLDDT Band</h3>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">
+              Percentage of matched lab residues more than 2.0 A from AlphaFold, with median C-alpha error. Lab structures only
+              contain residues that could be resolved, so very-low-confidence (disordered) residues are almost absent here.
+            </p>
+            <div id="calibration-bars" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AlphaFold Server Ready-to-Run Complex Queue -->
+      <section id="afserver-section" class="atlas-section">
+        <div class="section-header">
+          <div>
+            <h2>AlphaFold Server Multi-Chain Queue (Not Yet Run)</h2>
+            <p>
+              AlphaFold Server requires a personal Google sign-in, so this pipeline did not run it.
+              Instead, it generated schema-valid JSON batch files in <code>alphafold_server_jobs/</code>
+              using UniProt sequences so complexes can be submitted later. No results from them are shown.
+            </p>
+          </div>
+        </div>
+        <div id="afserver-jobs" class="job-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Medical Disclaimer &amp; Limits</strong>
+        <p id="footer-disclaimer" style="margin-top:0.35rem;"></p>
+        <p>
+          Structural limits: AlphaFold DB models isolated monomers without lipid bilayers, metal ions,
+          chaperones, or post-translational modifications such as tau hyperphosphorylation.
+        </p>
+      </div>
+      <div>
+        <strong>Open Data Sources &amp; Licences</strong>
+        <ul id="footer-sources" style="margin:0.35rem 0 0; padding-left:1.15rem;"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./viewer3d.js"></script>
+  <script src="./pae_chart.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Derived market numbers in this folder and in results/
+
+These files are adapted from Binance Vision spot kline data:
+https://data.binance.vision/
+
+Binance publishes those datasets under Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Dataset terms: https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md
+
+The files here are Adapted Material. One-minute and one-second bars were
+cleaned, cut into five-minute laps, compared with trailing baselines, scored,
+and written out as JSON. The raw bars are not included.
+
+They are shared under the same CC BY-NC-SA 4.0 licence. Non-commercial use
+only. Attribution: Binance Vision. This project is not affiliated with or
+endorsed by Binance.

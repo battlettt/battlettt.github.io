@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crosstalk: who talks across Bluesky communities</title>
+  <meta name="description" content="A public Bluesky sample of AI agents, security, distributed systems and student careers. Communities, bridges, language and topic, with no personal identifiers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#board">Skip to the switchboard</a>
+  <header class="mast">
+    <p class="kicker">Public Jetstream sample · privacy-preserving demo</p>
+    <h1>Crosstalk</h1>
+    <p class="lede">Do conversations about AI agents, prompt injection, distributed systems and student tech careers form communities by language, by topic, or by who actually replies to whom?</p>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="noscript-note">JavaScript is off, so the live switchboard and figures loaded from <code>data/results.json</code> are not shown. The study question, method, limits and privacy notes below still apply.</p>
+    </noscript>
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What the sample shows</h2>
+      <p id="answer" class="answer">Loading the pipeline results. If this line stays, the results file did not load. The question, method, limits and privacy notes below still apply.</p>
+      <dl class="meters" id="meters">
+        <div><dt>Collection window</dt><dd id="m-window">n/a</dd></div>
+        <div><dt>Accounts in the core</dt><dd id="m-nodes">n/a</dd></div>
+        <div><dt>Modularity, real vs rewired</dt><dd id="m-mod">n/a</dd></div>
+        <div><dt>Language agreement (AMI)</dt><dd id="m-lang">n/a</dd></div>
+        <div><dt>Accounts with a topic label</dt><dd id="m-topic">n/a</dd></div>
+      </dl>
+    </section>
+
+    <section id="board" class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Switchboard</h2>
+        <p>Each lamp is a pseudonymous account from the highest-degree hubs, top bridges, and focus-topic accounts in communities of at least 20 accounts. Cables are replies, reposts, quotes and mentions. Pick a community, a colouring, or a bridge.</p>
+      </div>
+      <div class="controls" role="toolbar" aria-label="Graph controls">
+        <label>Colour by
+          <select id="color-by">
+            <option value="community">Community</option>
+            <option value="lang">Language</option>
+            <option value="topic">Topic</option>
+          </select>
+        </label>
+        <label>Community
+          <select id="comm-filter">
+            <option value="top">Largest eight</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+        <label>Minimum cable weight
+          <input id="min-weight" type="range" min="1" max="6" value="1">
+        </label>
+        <button type="button" id="reset-view">Reset view</button>
+      </div>
+      <div class="stage">
+        <canvas id="graph" width="960" height="500" tabindex="0" aria-label="Interaction graph. Use the community filter and bridge list to inspect accounts."></canvas>
+        <aside class="legend" id="legend" aria-live="polite"></aside>
+      </div>
+      <p id="picked" class="picked" role="status">No lamp selected. Tab to a bridge in the list, or click a lamp.</p>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Bridges</h2>
+        <p>Participation coefficient is high when an account splits its ties across communities. These labels are stable pseudonyms, not handles.</p>
+        <ol id="bridges" class="bridges"></ol>
+      </div>
+      <div>
+        <h2>Language and topic mix</h2>
+        <p>Jetstream language counts and focus-topic counts from the same run.</p>
+        <div id="bars" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="live" aria-labelledby="live-title">
+      <h2 id="live-title">Live wire</h2>
+      <p>Connect live and your own browser opens Bluesky's public Jetstream, so Bluesky sees your connection as it would for any client. This page does not store, send on or keep anything. Each event is shown as a kind, a language and a keyword topic, with accounts numbered a1, a2 for this tab only. Handles, DIDs, post text and links are never displayed. If the socket fails or is blocked, the recorded replay plays instead. In the replay, accounts are numbered r1, r2 and carry no timestamps.</p>
+      <div class="controls">
+        <button type="button" id="go-live">Connect live</button>
+        <button type="button" id="go-replay">Play recorded replay</button>
+        <button type="button" id="stop-live">Stop</button>
+        <label>Replay speed
+          <input id="replay-speed" type="range" min="1" max="20" value="8">
+        </label>
+      </div>
+      <p id="live-status" class="picked" role="status">Idle. Recorded replay is ready even if the network is blocked.</p>
+      <canvas id="pulse" width="960" height="180" aria-label="Live or replay event pulses"></canvas>
+      <ul id="ticker" class="ticker" aria-live="polite"></ul>
+    </section>
+
+    <section class="method">
+      <h2>How the measurement works</h2>
+      <ol>
+        <li>Collect public posts and reposts from Bluesky Jetstream with no login, for at least 45 minutes.</li>
+        <li>Backfill topic posts from public AppView search, then pull reply threads for a subset of those posts.</li>
+        <li>Build a directed graph of replies, reposts, quotes and mentions. Fold it to an undirected weighted graph, keep the connected core of accounts with at least two ties, and run Louvain on that.</li>
+        <li>Score bridges with the participation coefficient. Compare modularity with the best Louvain finds on degree-preserving rewires of the same graph.</li>
+        <li>Label language from the post langs field, with a detector fallback. Label topic with keyword rules. Cluster posts with multilingual MiniLM embeddings on CPU.</li>
+        <li>Ask whether community labels line up with language using adjusted mutual information, a label-shuffle null, subsample intervals and Louvain seed stability. Ask whether topic accounts cluster using a matched-draw test, because topic labels are too rare for a graph-wide score.</li>
+      </ol>
+      <h2>Limits</h2>
+      <ul id="limits">
+        <li>One window. The sample is a single weekend evening in UTC (late afternoon in the Americas, night in Europe, early morning in Asia), so it over-represents English and under-represents Japanese. It is not a census and not a typical week.</li>
+        <li>Topic is not measured graph-wide. Keyword topics label under one post in a hundred, so almost every account counts as "other". A low topic score for the full graph says the labels are nearly empty, not that topic does not matter.</li>
+        <li>Topic posts came mostly from keyword search, not the live window, so <span id="lim-focus">the small group of focus-topic accounts</span> is selected by how it was found. Because the keyword rules are English, almost all of those accounts post in English, which collapses language variance inside the subset. Unadjusted NMI also rises by chance when a small group spans many communities, so AMI and matched-draw tests are reported instead of relying on raw NMI.</li>
+        <li>Language is the language tag a client attaches to a post, with a detector as fallback. Only about half of the core accounts wrote a post that was kept, so only they have a label. Accounts that only reposted or were replied to are unlabelled.</li>
+        <li>Louvain is a heuristic on an undirected graph with direction thrown away (<span id="lim-core">only a small share of directed edges are reciprocated, and the core drops single-tie accounts from the giant component</span>). Different runs agree only partly, which is why results are shown across eight seeds.</li>
+        <li>Intervals cover which accounts were labelled. They do not cover the choice of community partition or dependence between neighbouring accounts, so real uncertainty is wider.</li>
+        <li>Jetstream is public posts only. Blocks, mutes, deleted and private posts are invisible.</li>
+      </ul>
+      <h2>Privacy</h2>
+      <p>This demo publishes aggregates and salted pseudonyms. The salt is a random value that stays on the author's machine and is not in the repository, so a label cannot be recomputed from an account's public identifier. It publishes no handles, DIDs, post text, links, avatars, timestamps or exact activity counts, and it hides communities under 20 accounts. The recorded replay cannot be joined to the graph. A pseudonym is a publishing choice, not proof of anonymity: someone who rebuilds the same window of public data could still match the highest-activity accounts by their connections. The raw collection stays off the site.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Crosstalk portfolio demo. Data: Bluesky Jetstream and public AppView. Numbers on this page are read from <code>data/results.json</code>.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

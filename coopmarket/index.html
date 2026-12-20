@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2027 Co-op Pay Stub</title>
+<meta name="description" content="What a 2027 internship or co-op posting is likely to pay, with honest ranges, and how fast postings close.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' fill='%23eef3e9' stroke='%2314261f' stroke-width='2'/%3E%3Cpath d='M9 10h14M9 15h14M9 22h8' stroke='%23b8391f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#estimator">Skip to the estimator</a>
+
+<header class="masthead">
+  <svg class="rosette" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"></svg>
+  <p class="eyebrow">Statement of earnings, expected. Season 2027.</p>
+  <h1>What does a 2027 co-op actually pay?</h1>
+  <p class="lede">An estimate with an honest range, built from 1,278 distinct postings that stated pay, at 548 companies, drawn from 7,547 listings on 2026-12-20. Then: how fast those openings disappear.</p>
+  <dl class="headline">
+    <div><dt>Median posted pay, Canada</dt><dd>$26.30 <span>CAD an hour, n = 542</span></dd></div>
+    <div><dt>Median posted pay, United States</dt><dd>$37.00 <span>USD an hour, n = 736</span></dd></div>
+    <div><dt>Postings closed within 14 days</dt><dd>30% <span>27% to 33%, n = 9,707</span></dd></div>
+  </dl>
+  <nav aria-label="Sections">
+    <a href="#estimator">Estimator</a>
+    <a href="#drivers">What moves pay</a>
+    <a href="#causes">Gaps, not causes</a>
+    <a href="#closing">How fast they close</a>
+    <a href="#proof">Does it work</a>
+    <a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="estimator" aria-labelledby="h-est">
+  <h2 id="h-est">Fill in the stub</h2>
+  <p>Pick a role, a place and a term. The range is what the model expects a new posting like that to say.</p>
+  <div class="estimator">
+    <form class="slips" id="controls" autocomplete="off">
+      <fieldset class="segmented">
+        <legend>Country</legend>
+        <label><input type="radio" name="country" value="Canada" checked><span>Canada</span></label>
+        <label><input type="radio" name="country" value="United States"><span>United States</span></label>
+      </fieldset>
+      <label class="field">Role family<select name="family" disabled><option>Software</option></select></label>
+      <label class="field">City<select name="city" disabled><option>Toronto, ON</option></select></label>
+      <label class="field">Term<select name="term" disabled><option>Summer 2027</option></select></label>
+      <label class="field">Level the posting asks for<select name="level" disabled><option>Undergrad or unstated</option></select></label>
+      <label class="field">Company, if you know it<select name="company" disabled><option value="">A company the model has not seen</option></select></label>
+      <fieldset class="segmented">
+        <legend>How sure should the range be?</legend>
+        <label><input type="radio" name="level_of" value="0.5"><span>50%</span></label>
+        <label><input type="radio" name="level_of" value="0.8" checked><span>80%</span></label>
+        <label><input type="radio" name="level_of" value="0.9"><span>90%</span></label>
+      </fieldset>
+      <noscript><p class="note">Turn scripts on to change these. The stub shows one worked example.</p></noscript>
+    </form>
+
+    <div class="stub" id="stub">
+      <div class="stub-head"><span>Pay stub, estimated</span><span id="stub-where">Software, Toronto, ON, Summer 2027</span></div>
+      <p class="figure" aria-live="polite" aria-atomic="true">
+        <span class="amount" id="median">$29.79</span>
+        <span class="unit" id="unit">CAD an hour, middle estimate</span>
+        <span class="range" id="range">80% range: $19.36 to $45.62</span>
+      </p>
+      <div id="ruler" class="ruler" role="img" aria-label="Range of likely pay on a dollar scale"></div>
+      <p class="note" id="trust">On postings the model had not seen, this kind of range held the real figure 84% of the time.</p>
+      <h3>How the middle figure is built</h3>
+      <table class="ledger"><caption class="sr-only">Steps from the starting figure to the estimate</caption><tbody id="ledger"><tr><th scope="row">Choose above to see each step</th><td></td></tr></tbody></table>
+      <p class="note" id="support"></p>
+    </div>
+  </div>
+</section>
+
+<section id="drivers" aria-labelledby="h-drv">
+  <h2 id="h-drv">What moves pay</h2>
+  <p>The company matters most. Its typical swing (a standard deviation of 0.34 on the log scale) is several times that of the city (0.07) or the role (0.07). What is left over for two similar postings from one employer is small (0.07). So a range is narrow when you name the company and wide when you do not: the typical error on new postings was 4% for companies the model had seen and 21% for new ones.</p>
+
+  <figure class="panel">
+    <figcaption>How much a group with only a few postings is trusted (partial pooling)</figcaption>
+    <p class="note">A group with n postings keeps n / (n + k) of its own average and borrows the rest from everyone else. k is learned from the data: small when groups really differ, large when they look alike.</p>
+    <label class="field slider">Postings in the group: <output id="pool-n">3</output><input type="range" id="pool-range" min="1" max="30" value="3" disabled></label>
+    <div id="pooling" class="bars"></div>
+  </figure>
+
+  <figure class="panel">
+    <figcaption>Role family: percent against a typical role in the same country (dot is the estimate, bar is the 90% interval)</figcaption>
+    <div id="roles" class="whiskers"><p class="note">This chart needs scripts.</p></div>
+  </figure>
+
+  <figure class="panel">
+    <figcaption>City: percent against a typical city in the same country (at least 8 priced postings from 3 companies)</figcaption>
+    <div id="cities" class="whiskers"><p class="note">This chart needs scripts.</p></div>
+  </figure>
+
+  <figure class="panel">
+    <figcaption>Company: percent against a typical employer for the same role, city and term (61 companies with 5 or more priced postings)</figcaption>
+    <p class="note">These are posted figures on the dates read, not offers, and say nothing about the job itself.</p>
+    <details><summary>Show all companies</summary><div id="companies" class="whiskers"><p class="note">This chart needs scripts.</p></div></details>
+  </figure>
+</section>
+
+<section id="causes" aria-labelledby="h-cau">
+  <h2 id="h-cau">A gap is not a cause</h2>
+  <p>Raw averages compare different kinds of posting. Winter postings look much poorer than summer ones (-38% on 53 winter postings), but once country, city, role and employer are in the model the difference is -1%. Much of the raw gap is the mix: 53% of winter postings are Canadian against 21% of summer ones, and they come from different employers. The United States premium drops from +103% to +65% in Canadian dollars when the model averages over roles with city, term, level and company in the fit. The country coefficient alone is +67%. Inside the 13 companies that posted in both countries it is +61%. Comparing the printed numbers without converting gives +15% (1 USD = 1.4426 CAD, Bank of Canada, 2026-12-18).</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Two gaps, measured three ways (interval in brackets)"><table><caption>Two gaps, measured three ways (interval in brackets)</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Raw medians</th><th scope="col">Model, city, term, level and company in the fit</th><th scope="col">Inside the same company only</th></tr></thead><tbody><tr><th scope="row">United States over Canada, in CAD</th><td>+103% (+82% to +131%)</td><td>+65% (+55% to +76%)</td><td>+61% (+39% to +88%), 13 companies</td></tr><tr><th scope="row">Winter over Summer 2027</th><td>-38% (-45% to -3%), 53 winter postings</td><td>-1% (-5% to +4%)</td><td>-5% (-23% to +11%), 10 companies</td></tr></tbody></table></div>
+  <p class="note">None of these is a causal effect. Nobody assigned postings to cities at random, taxes and living costs are ignored, and the same-company comparison rests on 13 employers.</p>
+</section>
+
+<section id="closing" aria-labelledby="h-clo">
+  <h2 id="h-clo">How fast openings close</h2>
+  <p>Half of the 9,707 postings followed were marked inactive within 33 days of being listed. 30% were gone by day 14. This counts postings still open today correctly (Kaplan-Meier). "Closed" means the list maintainers switched the posting off, which is not the same as the role being filled. 10% of postings later reappeared; if those are treated as still open until the closure that stuck, 26% were inactive by day 14. The sample starts with postings listed on or after 1 May 2026, and drops a posting first seen more than 3 days after that listing date.</p>
+  <figure class="panel">
+    <figcaption>Share of postings still open, by days since listing</figcaption>
+    <fieldset class="segmented" id="km-controls">
+      <legend>Compare by</legend>
+      <label><input type="radio" name="km" value="overall" checked disabled><span>Everything</span></label>
+      <label><input type="radio" name="km" value="country" disabled><span>Country</span></label>
+      <label><input type="radio" name="km" value="family" disabled><span>Role family</span></label>
+    </fieldset>
+    <div id="km-picks" class="picks"></div>
+    <div id="km" class="chart"><p class="note">This chart needs scripts. The table below has the figures.</p></div>
+    <label class="field slider">Day: <output id="km-day">14</output><input type="range" id="km-range" min="1" max="120" value="14" disabled></label>
+    <p id="km-read" class="readout" aria-live="polite"></p>
+  </figure>
+  <div class="scroll" tabindex="0" role="region" aria-label="Share of postings closed, by days since they were listed"><table><caption>Share of postings closed, by days since they were listed</caption><thead><tr><th scope="col">Group</th><th scope="col">Postings</th><th scope="col">Closed by day 7</th><th scope="col">Day 14</th><th scope="col">Day 30</th><th scope="col">Day 60</th><th scope="col">Median days</th></tr></thead><tbody><tr><th scope="row">All postings</th><td>9,707</td><td>19%</td><td>30%</td><td>48%</td><td>67%</td><td>33</td></tr><tr><th scope="row">Canada</th><td>1,092</td><td>17%</td><td>31%</td><td>62%</td><td>83%</td><td>23</td></tr><tr><th scope="row">Other or unknown</th><td>526</td><td>21%</td><td>31%</td><td>47%</td><td>66%</td><td>35</td></tr><tr><th scope="row">United States</th><td>8,089</td><td>20%</td><td>30%</td><td>46%</td><td>65%</td><td>36</td></tr><tr><th scope="row">Business, strategy and ops</th><td>267</td><td>19%</td><td>31%</td><td>57%</td><td>77%</td><td>25</td></tr><tr><th scope="row">Data and ML</th><td>3,091</td><td>19%</td><td>30%</td><td>48%</td><td>69%</td><td>32</td></tr><tr><th scope="row">Hardware and electrical</th><td>729</td><td>16%</td><td>24%</td><td>41%</td><td>66%</td><td>41</td></tr><tr><th scope="row">Mechanical, civil and industrial</th><td>670</td><td>23%</td><td>34%</td><td>52%</td><td>70%</td><td>30</td></tr><tr><th scope="row">Other</th><td>502</td><td>20%</td><td>32%</td><td>49%</td><td>72%</td><td>31</td></tr><tr><th scope="row">Product</th><td>418</td><td>15%</td><td>27%</td><td>45%</td><td>66%</td><td>37</td></tr><tr><th scope="row">Quant and trading</th><td>310</td><td>18%</td><td>29%</td><td>45%</td><td>60%</td><td>41</td></tr><tr><th scope="row">Science and health</th><td>234</td><td>19%</td><td>29%</td><td>46%</td><td>60%</td><td>39</td></tr><tr><th scope="row">Security</th><td>371</td><td>20%</td><td>32%</td><td>50%</td><td>62%</td><td>31</td></tr><tr><th scope="row">Software</th><td>2,924</td><td>21%</td><td>31%</td><td>46%</td><td>63%</td><td>37</td></tr></tbody></table></div>
+
+  <figure class="panel">
+    <figcaption>What goes with faster closing (Cox model, comparing postings added to the same list in the same month)</figcaption>
+    <p class="note">Above 1 closes sooner than the reference, below 1 stays up longer. The model ranks pairs of postings correctly only 0.54 of the time, where 0.50 is a coin toss, so these are weak tendencies. For 3 of the 17 comparisons the proportional-hazards check failed (p under 0.01), so read those as averages over time.</p>
+    <div id="cox" class="whiskers"><p class="note">This chart needs scripts.</p></div>
+  </figure>
+
+  <h3>Can you tell in advance?</h3>
+  <p>Barely. Knowing how the company behaved before improves the ranking a little, but no model beat guessing one rate for everyone on the probability score, partly because closing got faster in the test period. The practical advice the data supports: apply early, whatever the posting looks like.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Trained on 3,600 older postings, tested on 4,259 listed since 2026-10-15"><table><caption>Trained on 3,600 older postings, tested on 4,259 listed since 2026-10-15</caption><thead><tr><th scope="col">Predicting: closed within 14 days</th><th scope="col">AUC</th><th scope="col">Brier (lower is better)</th></tr></thead><tbody><tr><th scope="row">Logistic, posting features</th><td>0.54 (0.51 to 0.57)</td><td>0.255</td></tr><tr><th scope="row">Logistic plus company history</th><td>0.60 (0.56 to 0.65)</td><td>0.240</td></tr><tr><th scope="row">Gradient boosting plus company history</th><td>0.60 (0.56 to 0.64)</td><td>0.240</td></tr><tr><th scope="row">Always guess the training rate</th><td>0.50</td><td>0.229</td></tr></tbody></table></div>
+</section>
+
+<section id="proof" aria-labelledby="h-pro">
+  <h2 id="h-pro">Does it work?</h2>
+  <p>A fifth of the priced postings (255) was locked away while the models were tuned on the other 1,023. That split is by posting, so 174 of the test postings came from companies already seen in training and 81 from new companies. The hierarchical model's typical error was 8.6%, against 21.0% for "the median for that country and role". Ridge and lasso were slightly better on squared error (RMSE 0.237 and 0.236 against 0.241). The hierarchical model's median error was lower (8.6% against 9.7% for ridge) and its 80% ranges were tighter (width 1.35 against 1.71).</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Every model on the same 255 held-out postings"><table><caption>Every model on the same 255 held-out postings</caption><thead><tr><th scope="col">Model</th><th scope="col">Typical error</th><th scope="col">RMSE (log)</th><th scope="col">R squared</th><th scope="col">80% range held</th><th scope="col">Range width (high over low)</th></tr></thead><tbody><tr><th scope="row">Overall median</th><td>41.5%</td><td>0.498</td><td>-0.04</td><td>78%</td><td>3.36x</td></tr><tr><th scope="row">Median by country and role</th><td>21.0%</td><td>0.340</td><td>0.51</td><td>80%</td><td>2.24x</td></tr><tr><th scope="row">Lasso</th><td>9.7%</td><td>0.236</td><td>0.77</td><td>81%</td><td>1.72x</td></tr><tr><th scope="row">Ridge</th><td>9.7%</td><td>0.237</td><td>0.76</td><td>81%</td><td>1.71x</td></tr><tr><th scope="row">Ridge plus title words</th><td>11.0%</td><td>0.239</td><td>0.76</td><td>80%</td><td>1.71x</td></tr><tr><th scope="row">Gradient boosting</th><td>12.5%</td><td>0.254</td><td>0.73</td><td>82%</td><td>1.78x</td></tr><tr><th scope="row">Hierarchical Bayes</th><td>8.6%</td><td>0.241</td><td>0.76</td><td>80%</td><td>1.35x</td></tr></tbody></table></div>
+  <p>A range is only useful if it holds as often as it promises. For new postings the 50% range held 58% of the time, the 80% range 80% and the 90% range 88%: slightly generous at 50%, on target at 80%, slightly narrow at 90%.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Coverage in 10-fold cross-validation, 1,278 postings"><table><caption>Coverage in 10-fold cross-validation, 1,278 postings</caption><thead><tr><th scope="col">Promised</th><th scope="col">Held, new posting</th><th scope="col">Held, new company</th></tr></thead><tbody><tr><th scope="row">50% range</th><td>58% (54% to 62%)</td><td>51% (45% to 58%)</td></tr><tr><th scope="row">80% range</th><td>80% (76% to 84%)</td><td>84% (81% to 87%)</td></tr><tr><th scope="row">90% range</th><td>88% (85% to 90%)</td><td>92% (90% to 94%)</td></tr></tbody></table></div>
+</section>
+
+<section id="limits" aria-labelledby="h-lim">
+  <h2 id="h-lim">What this cannot tell you</h2>
+  <ul class="limits">
+    <li><strong>Only 18% of postings had pay we could read.</strong> They are not a random sample: it depends on the job board and on local pay transparency rules. Among the priced postings, 56% stated the pay unit and 17% stated the currency.</li>
+    <li><strong>It is posted pay, not paid pay.</strong> The middle of a posted range, with a 40-hour week and 2,080-hour year assumed for annual figures. Biweekly figures were dropped rather than guessed.</li>
+    <li><strong>One snapshot, one set of feeds.</strong> The pay data is what the tracker held on 2026-12-20, a day when 34 of its feeds reported errors, including one of the largest.</li>
+    <li><strong>Role family comes from the title</strong> by simple rules. Unusual titles land in "Other".</li>
+    <li><strong>Closing times come from two community lists,</strong> mostly technology roles in the United States. They do not describe public service or most Canadian co-op programs.</li>
+    <li><strong>No personal data is here.</strong> Only public posting fields were used, and this page holds totals and model coefficients, not the postings. Named employers appear only with at least 5 priced postings.</li>
+    <li><strong>Closing times are aggregates only.</strong> The two community lists are used for counts, curves and model summaries. Company, title and URL rows from those histories are not published. One of the lists has no licence file.</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="region" aria-label="Pay is missing far more on some job boards than others"><table><caption>Pay is missing far more on some job boards than others</caption><thead><tr><th scope="col">Where the posting lives</th><th scope="col">Postings</th><th scope="col">With usable pay</th></tr></thead><tbody><tr><th scope="row">employer or other site</th><td>4,376</td><td>21%</td></tr><tr><th scope="row">workday</th><td>993</td><td>5%</td></tr><tr><th scope="row">oracle</th><td>494</td><td>0%</td></tr><tr><th scope="row">linkedin</th><td>370</td><td>38%</td></tr><tr><th scope="row">greenhouse</th><td>192</td><td>42%</td></tr><tr><th scope="row">smartrecruiters</th><td>191</td><td>13%</td></tr><tr><th scope="row">lever</th><td>129</td><td>0%</td></tr><tr><th scope="row">ashby</th><td>115</td><td>27%</td></tr><tr><th scope="row">icims</th><td>106</td><td>2%</td></tr><tr><th scope="row">eluta</th><td>73</td><td>0%</td></tr></tbody></table></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Correcting for which postings show pay, as far as visible features allow"><table><caption>Correcting for which postings show pay, as far as visible features allow</caption><thead><tr><th scope="col">Country</th><th scope="col">Median, CAD per hour</th><th scope="col">Re-weighted median</th><th scope="col">Priced postings</th></tr></thead><tbody><tr><th scope="row">Canada</th><td>$26.30</td><td>$26.50</td><td>527</td></tr><tr><th scope="row">United States</th><td>$52.99</td><td>$50.49</td><td>727</td></tr></tbody></table></div>
+  <details><summary>How 7,547 listings became 1,278 priced postings</summary><div class="scroll" tabindex="0" role="region" aria-label="From raw listings to the modelling set"><table><caption>From raw listings to the modelling set</caption><thead><tr><th scope="col">Step</th><th scope="col">Postings</th></tr></thead><tbody><tr><th scope="row">listings</th><td>7,547</td></tr><tr><th scope="row">dropped: title does not name a student role</th><td>45</td></tr><tr><th scope="row">student-role listings</th><td>7,502</td></tr><tr><th scope="row">listings with a pay figure found</th><td>1,410</td></tr><tr><th scope="row">pay rejected: country unknown or outside Canada and the US</th><td>45</td></tr><tr><th scope="row">pay rejected: implausible amount</th><td>11</td></tr><tr><th scope="row">pay rejected: unit unclear</th><td>10</td></tr><tr><th scope="row">pay rejected: not pay (millions)</th><td>5</td></tr><tr><th scope="row">pay rejected: band too wide</th><td>3</td></tr><tr><th scope="row">pay rejected: biweekly not converted</th><td>3</td></tr><tr><th scope="row">pay rejected: two countries, currency not stated</th><td>1</td></tr><tr><th scope="row">usable pay, before de-duplication</th><td>1,329</td></tr><tr><th scope="row">distinct priced postings</th><td>1,278</td></tr><tr><th scope="row">distinct postings, priced or not</th><td>7,040</td></tr></tbody></table></div></details>
+</section>
+</main>
+
+<footer>
+  <p>Method: Bayesian multilevel regression on log hourly pay (company, city and role pooled; Student-t noise; Gibbs sampling, largest R-hat 1.01), ridge, lasso and boosted trees as rivals, company-resampling bootstrap, Kaplan-Meier and Cox models for closing times.</p>
+  <p>Closing history: the public git history of SimplifyJobs/Summer2027-Internships and vanshb03/Summer2027-Internships. Exchange rate: Bank of Canada.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="estimator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

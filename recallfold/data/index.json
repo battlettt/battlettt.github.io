@@ -1,0 +1,5234 @@
+{
+  "project": {
+    "slug": "recallfold",
+    "title": "RecallFold",
+    "subtitle": "How much can we trust AlphaFold structures for Alzheimer's disease proteins?",
+    "medical_disclaimer": "Educational structural biology analysis only. RecallFold is not medical advice, cannot interpret personal genetic test results, and cannot diagnose or guide treatment."
+  },
+  "headline": {
+    "n_proteins": 8,
+    "n_curated_variants": 28,
+    "total_af_residues": 4000,
+    "total_matched_primary_residues": 1591,
+    "n_matched_residues_excl_tau": 1518,
+    "spearman_plddt_vs_error_excl_tau": {
+      "rho": -0.615,
+      "ci_95_protein_bootstrap": [
+        -0.765,
+        -0.342
+      ],
+      "per_protein_rho": {
+        "APOE": -0.417,
+        "APP": -0.537,
+        "BACE1": -0.608,
+        "BIN1": -0.735,
+        "CD33": -0.42,
+        "PSEN1": -0.49,
+        "TREM2": -0.379
+      },
+      "n_residues": 1518
+    },
+    "spearman_plddt_vs_error_all": {
+      "rho": -0.663,
+      "ci_95_protein_bootstrap": [
+        -0.814,
+        -0.403
+      ],
+      "per_protein_rho": {
+        "APOE": -0.417,
+        "APP": -0.537,
+        "BACE1": -0.608,
+        "BIN1": -0.735,
+        "CD33": -0.42,
+        "MAPT": -0.063,
+        "PSEN1": -0.49,
+        "TREM2": -0.379
+      },
+      "n_residues": 1591
+    },
+    "very_high_plddt90_excl_tau": {
+      "n_residues": 1196,
+      "median_error_angstrom": 0.412,
+      "median_error_ci_95": [
+        0.256,
+        0.618
+      ],
+      "pct_deviating_gt_2A": 2.3,
+      "pct_deviating_ci_95": [
+        0.0,
+        8.1
+      ]
+    },
+    "best_folded_rmsd": {
+      "gene": "TREM2",
+      "pdb_id": "5UD7",
+      "rmsd": 0.523,
+      "ci_95": [
+        0.377,
+        0.703
+      ]
+    },
+    "tau_monomer_vs_fibril": {
+      "gene": "MAPT",
+      "pdb_id": "5O3L",
+      "mean_plddt": 49.23,
+      "very_low_pct": 65.6,
+      "matched_residues": 73,
+      "matched_residues_mean_plddt": 68.3,
+      "rmsd": 24.926,
+      "ci_95": [
+        16.852,
+        30.383
+      ],
+      "lddt_ca": 43.43,
+      "tm_score": 0.242
+    },
+    "apoe_full_length_nmr": {
+      "pdb_id": "2L7B",
+      "n_nmr_models": 20,
+      "n_residues_matched": 299,
+      "engineered_substitutions_vs_wild_type": [
+        {
+          "canonical_pos": 275,
+          "af_aa": "F",
+          "exp_aa": "A"
+        },
+        {
+          "canonical_pos": 282,
+          "af_aa": "W",
+          "exp_aa": "R"
+        },
+        {
+          "canonical_pos": 287,
+          "af_aa": "V",
+          "exp_aa": "A"
+        },
+        {
+          "canonical_pos": 297,
+          "af_aa": "L",
+          "exp_aa": "Q"
+        },
+        {
+          "canonical_pos": 305,
+          "af_aa": "V",
+          "exp_aa": "E"
+        }
+      ],
+      "n_domain_residues": 141,
+      "c_domain_residues": 84,
+      "global_rmsd_all_models_range": [
+        37.47,
+        37.82
+      ],
+      "n_domain_rmsd_all_models_range": [
+        2.68,
+        2.86
+      ],
+      "n_domain_lddt_ca_model1": 74.3,
+      "c_domain_rmsd_all_models_range": [
+        32.18,
+        32.98
+      ],
+      "c_domain_lddt_ca_model1": 48.0,
+      "c_domain_rmsd_after_fitting_n_domain_range": [
+        73.97,
+        74.55
+      ],
+      "rotation_between_domain_fits_deg_range": [
+        132.33,
+        137.47
+      ],
+      "c_domain_longest_ca_distance_alphafold": 132.4,
+      "c_domain_longest_ca_distance_nmr_range": [
+        49.44,
+        52.75
+      ],
+      "mean_plddt_n_domain": 90.6,
+      "mean_plddt_c_domain": 72.6,
+      "reading": "Fitting the two domains separately still leaves a large C-terminal difference, so this is not only a hinge angle. AlphaFold draws the C-terminal domain as one long helix; the NMR construct, which carries five substitutions that stop APOE sticking to itself, is compact. They are different states of a protein that changes shape, and neither is a ground truth for the other."
+    }
+  },
+  "proteins": [
+    {
+      "slug": "apoe",
+      "gene": "APOE",
+      "uniprot": "P02649",
+      "full_name": "Apolipoprotein E",
+      "axis": "Lipid transport and clearance",
+      "afdb_version": 6,
+      "sequence_length": 317,
+      "mean_plddt": 75.47,
+      "median_plddt": 78.62,
+      "plddt_iqr": [
+        68.8,
+        91.7
+      ],
+      "plddt_bands": {
+        "very_high_pct": 31.9,
+        "confident_pct": 42.0,
+        "low_pct": 10.1,
+        "very_low_pct": 16.1
+      },
+      "pae_stats": {
+        "mean_global_pae": 19.65,
+        "mean_local_pae_15": 4.86,
+        "mean_long_range_pae_50": 23.16,
+        "mean_intra_ordered_pae": 6.93,
+        "mean_inter_ordered_pae": 26.76,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "N-terminal receptor bundle",
+            "domain_b": "C-terminal lipid-binding domain",
+            "mean_inter_pae": 26.76
+          }
+        ],
+        "domains": [
+          {
+            "name": "Signal peptide",
+            "start": 1,
+            "end": 18,
+            "kind": "signal",
+            "mean_intra_pae": 6.06
+          },
+          {
+            "name": "N-terminal receptor bundle",
+            "start": 42,
+            "end": 182,
+            "kind": "ordered",
+            "mean_intra_pae": 4.54
+          },
+          {
+            "name": "Hinge region",
+            "start": 183,
+            "end": 233,
+            "kind": "disordered",
+            "mean_intra_pae": 14.15
+          },
+          {
+            "name": "C-terminal lipid-binding domain",
+            "start": 234,
+            "end": 317,
+            "kind": "ordered",
+            "mean_intra_pae": 13.66
+          }
+        ]
+      },
+      "plain_summary": "Carries cholesterol and lipids between brain cells and helps clear amyloid-beta. Two single-letter changes create the common E2, E3, and E4 forms that shift late-onset Alzheimer's risk more than any other common gene.",
+      "structural_lesson": "The N-terminal four-helix bundle matches X-ray crystals tightly. The C-terminal domain is the uncertain part: AlphaFold gives it only moderate confidence, flags its position relative to the bundle as unreliable (high inter-domain PAE), and draws it quite differently from the compact shape seen in an NMR structure of a monomer-forcing mutant.",
+      "primary_experiment": {
+        "pdb_id": "1NFN",
+        "label": "APOE3 N-terminal domain (X-ray, 1.8 A)",
+        "role": "primary",
+        "note": "Wild-type APOE3 (Cys112 / Arg158) receptor-binding four-helix bundle covering E4, E2, and Christchurch sites.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 1.8,
+        "chain_id": "A",
+        "n_models": 1,
+        "matched_residues": 132,
+        "af_span": [
+          41,
+          182
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 0.735,
+        "rmsd_ci_95": [
+          0.529,
+          0.906
+        ],
+        "rmsd_ci_95_residue_iid": [
+          0.622,
+          0.841
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 0.718,
+        "rmsd_confident_ci_95": [
+          0.52,
+          0.906
+        ],
+        "n_confident_matched": 130,
+        "rmsd_very_high_plddt90": 0.511,
+        "n_very_high_matched": 101,
+        "median_error_angstrom": 0.491,
+        "median_error_ci_95": [
+          0.389,
+          0.643
+        ],
+        "tm_score": 0.973,
+        "tm_score_rmsd_fit_lower_bound": 0.973,
+        "gdt_ts": 96.21,
+        "lddt_ca": 96.19,
+        "frac_within_2A_pct": 97.7,
+        "mean_plddt_matched": 91.46,
+        "spearman_plddt_vs_error": -0.417
+      },
+      "secondary_experiments": [
+        {
+          "pdb_id": "2L7B",
+          "label": "Full-length APOE3 monomeric mutant (Solution NMR, 20 models)",
+          "role": "secondary_domain",
+          "note": "Solution NMR structure of full-length APOE3 carrying five engineered substitutions (F257A, W264R, V269A, L279Q, V287E in mature numbering) that stop it clumping into oligomers. It is a different construct from the wild-type protein AlphaFold models, so differences are not purely AlphaFold error.",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "chain_id": "A",
+          "n_models": 20,
+          "matched_residues": 299,
+          "af_span": [
+            19,
+            317
+          ],
+          "sequence_identity_pct": 98.33,
+          "rmsd_all": 37.627,
+          "rmsd_ci_95": [
+            30.061,
+            41.89
+          ],
+          "rmsd_ci_95_residue_iid": [
+            35.778,
+            39.46
+          ],
+          "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+          "substitutions_vs_canonical": [
+            {
+              "canonical_pos": 275,
+              "af_aa": "F",
+              "exp_aa": "A"
+            },
+            {
+              "canonical_pos": 282,
+              "af_aa": "W",
+              "exp_aa": "R"
+            },
+            {
+              "canonical_pos": 287,
+              "af_aa": "V",
+              "exp_aa": "A"
+            },
+            {
+              "canonical_pos": 297,
+              "af_aa": "L",
+              "exp_aa": "Q"
+            },
+            {
+              "canonical_pos": 305,
+              "af_aa": "V",
+              "exp_aa": "E"
+            }
+          ],
+          "nmr_model_used": 1,
+          "rmsd_confident_plddt70": 34.024,
+          "rmsd_confident_ci_95": [
+            27.522,
+            39.461
+          ],
+          "n_confident_matched": 234,
+          "rmsd_very_high_plddt90": 26.251,
+          "n_very_high_matched": 101,
+          "median_error_angstrom": 30.842,
+          "median_error_ci_95": [
+            23.178,
+            41.282
+          ],
+          "tm_score": 0.447,
+          "tm_score_rmsd_fit_lower_bound": 0.062,
+          "gdt_ts": 0.0,
+          "lddt_ca": 39.87,
+          "frac_within_2A_pct": 0.0,
+          "mean_plddt_matched": 77.58,
+          "spearman_plddt_vs_error": -0.515
+        }
+      ],
+      "variants": [
+        {
+          "label": "C130R (APOE4, mature C112R, rs429358)",
+          "short_name": "APOE4 (C130R)",
+          "canonical_pos": 130,
+          "wt_aa": "C",
+          "mut_aa": "R",
+          "category": "risk",
+          "domain": "N-terminal receptor bundle",
+          "plddt": 97.31,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.14,
+          "global_pae": 13.16,
+          "ca_neighbors_10A": 19,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.783,
+          "exp_pdb_id": "1NFN",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 134,
+              "aa": "V",
+              "label": "V134",
+              "min_dist_angstrom": 3.047,
+              "plddt": 96.3
+            },
+            {
+              "resnum": 127,
+              "aa": "E",
+              "label": "E127",
+              "min_dist_angstrom": 3.118,
+              "plddt": 98.0
+            },
+            {
+              "resnum": 126,
+              "aa": "M",
+              "label": "M126",
+              "min_dist_angstrom": 3.152,
+              "plddt": 98.1
+            },
+            {
+              "resnum": 133,
+              "aa": "L",
+              "label": "L133",
+              "min_dist_angstrom": 3.2,
+              "plddt": 96.1
+            },
+            {
+              "resnum": 132,
+              "aa": "R",
+              "label": "R132",
+              "min_dist_angstrom": 3.322,
+              "plddt": 96.5
+            },
+            {
+              "resnum": 128,
+              "aa": "D",
+              "label": "D128",
+              "min_dist_angstrom": 3.412,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 78,
+              "aa": "L",
+              "label": "L78",
+              "min_dist_angstrom": 4.058,
+              "plddt": 96.9
+            },
+            {
+              "resnum": 79,
+              "aa": "R",
+              "label": "R79",
+              "min_dist_angstrom": 4.101,
+              "plddt": 97.7
+            },
+            {
+              "resnum": 75,
+              "aa": "T",
+              "label": "T75",
+              "min_dist_angstrom": 4.124,
+              "plddt": 94.8
+            }
+          ],
+          "n_contacts_4_5A": 9,
+          "clinical_effect": "Strongest common genetic risk factor for late-onset Alzheimer's (a population statistic, not a prediction for any one person). In the APOE4 crystal fragment the Arg61 side chain (canonical R79) sits farther from Glu109 (canonical E127) than in APOE3. A link between Arg61 and Glu255 (canonical E273) in the C-terminal domain has been proposed, but these fragments do not contain that domain, so it is not tested here.",
+          "numbering_note": "Canonical P02649 position 130 equals mature APOE position 112 (18-residue signal peptide offset)."
+        },
+        {
+          "label": "R176C (APOE2, mature R158C, rs7412)",
+          "short_name": "APOE2 (R176C)",
+          "canonical_pos": 176,
+          "wt_aa": "R",
+          "mut_aa": "C",
+          "category": "protective",
+          "domain": "N-terminal receptor bundle",
+          "plddt": 89.31,
+          "plddt_band": "confident",
+          "local_pae_10": 1.67,
+          "global_pae": 13.96,
+          "ca_neighbors_10A": 18,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.106,
+          "exp_pdb_id": "1NFN",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 172,
+              "aa": "D",
+              "label": "D172",
+              "min_dist_angstrom": 2.82,
+              "plddt": 92.9
+            },
+            {
+              "resnum": 180,
+              "aa": "Y",
+              "label": "Y180",
+              "min_dist_angstrom": 2.847,
+              "plddt": 83.8
+            },
+            {
+              "resnum": 114,
+              "aa": "E",
+              "label": "E114",
+              "min_dist_angstrom": 3.095,
+              "plddt": 90.8
+            },
+            {
+              "resnum": 173,
+              "aa": "L",
+              "label": "L173",
+              "min_dist_angstrom": 3.219,
+              "plddt": 93.6
+            },
+            {
+              "resnum": 179,
+              "aa": "V",
+              "label": "V179",
+              "min_dist_angstrom": 3.301,
+              "plddt": 84.4
+            },
+            {
+              "resnum": 178,
+              "aa": "A",
+              "label": "A178",
+              "min_dist_angstrom": 3.306,
+              "plddt": 87.8
+            },
+            {
+              "resnum": 174,
+              "aa": "Q",
+              "label": "Q174",
+              "min_dist_angstrom": 3.331,
+              "plddt": 91.6
+            },
+            {
+              "resnum": 118,
+              "aa": "A",
+              "label": "A118",
+              "min_dist_angstrom": 3.51,
+              "plddt": 94.6
+            },
+            {
+              "resnum": 121,
+              "aa": "R",
+              "label": "R121",
+              "min_dist_angstrom": 3.545,
+              "plddt": 97.2
+            }
+          ],
+          "n_contacts_4_5A": 9,
+          "clinical_effect": "Associated with lower late-onset Alzheimer's risk compared with APOE3 (a population statistic, not a prediction for any one person). Losing the positive charge at Arg158 is thought to disturb a salt bridge with Asp154 (canonical D172) and weaken LDL receptor binding; the 3.0 A crystal used here is too coarse to show it.",
+          "numbering_note": "Canonical P02649 position 176 equals mature APOE position 158 (18-residue signal peptide offset)."
+        },
+        {
+          "label": "R154S (Christchurch, mature R136S)",
+          "short_name": "Christchurch (R154S)",
+          "canonical_pos": 154,
+          "wt_aa": "R",
+          "mut_aa": "S",
+          "category": "protective",
+          "domain": "N-terminal receptor bundle",
+          "plddt": 93.06,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.67,
+          "global_pae": 13.77,
+          "ca_neighbors_10A": 13,
+          "burial_class": "Partially buried",
+          "exp_ca_error_angstrom": 0.833,
+          "exp_pdb_id": "1NFN",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 157,
+              "aa": "S",
+              "label": "S157",
+              "min_dist_angstrom": 2.774,
+              "plddt": 94.8
+            },
+            {
+              "resnum": 158,
+              "aa": "H",
+              "label": "H158",
+              "min_dist_angstrom": 2.776,
+              "plddt": 95.4
+            },
+            {
+              "resnum": 150,
+              "aa": "E",
+              "label": "E150",
+              "min_dist_angstrom": 2.992,
+              "plddt": 90.3
+            },
+            {
+              "resnum": 151,
+              "aa": "L",
+              "label": "L151",
+              "min_dist_angstrom": 3.165,
+              "plddt": 91.2
+            },
+            {
+              "resnum": 152,
+              "aa": "R",
+              "label": "R152",
+              "min_dist_angstrom": 3.331,
+              "plddt": 91.3
+            },
+            {
+              "resnum": 156,
+              "aa": "A",
+              "label": "A156",
+              "min_dist_angstrom": 3.412,
+              "plddt": 94.0
+            }
+          ],
+          "n_contacts_4_5A": 6,
+          "clinical_effect": "Rare variant reported in a single carrier of the PSEN1 E280A mutation who stayed cognitively healthy for decades longer than expected. One case cannot prove it is protective. Sits inside the heparan sulfate and LDL receptor-binding patch.",
+          "numbering_note": "Canonical P02649 position 154 equals mature APOE position 136."
+        }
+      ],
+      "domains": [
+        {
+          "name": "Signal peptide",
+          "start": 1,
+          "end": 18,
+          "kind": "signal"
+        },
+        {
+          "name": "N-terminal receptor bundle",
+          "start": 42,
+          "end": 182,
+          "kind": "ordered"
+        },
+        {
+          "name": "Hinge region",
+          "start": 183,
+          "end": 233,
+          "kind": "disordered"
+        },
+        {
+          "name": "C-terminal lipid-binding domain",
+          "start": 234,
+          "end": 317,
+          "kind": "ordered"
+        }
+      ]
+    },
+    {
+      "slug": "mapt",
+      "gene": "MAPT",
+      "uniprot": "P10636",
+      "full_name": "Microtubule-associated protein tau",
+      "axis": "Tau and cytoskeleton",
+      "afdb_version": 6,
+      "sequence_length": 758,
+      "mean_plddt": 49.23,
+      "median_plddt": 45.47,
+      "plddt_iqr": [
+        40.8,
+        55.8
+      ],
+      "plddt_bands": {
+        "very_high_pct": 0.0,
+        "confident_pct": 7.5,
+        "low_pct": 26.9,
+        "very_low_pct": 65.6
+      },
+      "pae_stats": {
+        "mean_global_pae": 28.73,
+        "mean_local_pae_15": 11.98,
+        "mean_long_range_pae_50": 29.83,
+        "mean_intra_ordered_pae": null,
+        "mean_inter_ordered_pae": null,
+        "inter_domain_pairs": [],
+        "domains": [
+          {
+            "name": "N-terminal projection region",
+            "start": 1,
+            "end": 124,
+            "kind": "disordered",
+            "mean_intra_pae": 23.96
+          },
+          {
+            "name": "PNS-tau exon 4A and 6 insert zone (extra 317 residues)",
+            "start": 125,
+            "end": 459,
+            "kind": "disordered",
+            "mean_intra_pae": 27.77
+          },
+          {
+            "name": "Projection tail and proline-rich region",
+            "start": 460,
+            "end": 560,
+            "kind": "disordered",
+            "mean_intra_pae": 23.09
+          },
+          {
+            "name": "Microtubule-binding repeats R1-R4",
+            "start": 561,
+            "end": 685,
+            "kind": "disordered",
+            "mean_intra_pae": 21.09
+          },
+          {
+            "name": "C-terminal tail",
+            "start": 686,
+            "end": 758,
+            "kind": "disordered",
+            "mean_intra_pae": 20.34
+          }
+        ]
+      },
+      "plain_summary": "Normally acts like flexible scaffolding that stabilizes internal train tracks (microtubules) inside neurons. In Alzheimer's disease, tau detaches and stacks into twisted paired helical filaments (neurofibrillary tangles).",
+      "structural_lesson": "Teaching case for intrinsic disorder: AlphaFold gives most of the tau monomer very low pLDDT, which fits a protein with no single rigid fold on its own. The only lab structure here is one chain of a patient-derived cryo-EM fibril (5O3L), a different state that exists only when many chains stack. The large RMSD against it measures that difference in state. It is not an AlphaFold error and is kept out of the main accuracy test.",
+      "primary_experiment": {
+        "pdb_id": "5O3L",
+        "label": "Alzheimer's brain PHF cryo-EM fibril (3.4 A)",
+        "role": "primary",
+        "note": "Cryo-EM structure of tau paired helical filaments isolated directly from an Alzheimer's disease patient brain (2N4R residues 306-378 = canonical 623-695).",
+        "method": "ELECTRON MICROSCOPY",
+        "resolution_angstrom": 3.4,
+        "chain_id": "A",
+        "n_models": 1,
+        "matched_residues": 73,
+        "af_span": [
+          623,
+          695
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 24.926,
+        "rmsd_ci_95": [
+          16.852,
+          30.383
+        ],
+        "rmsd_ci_95_residue_iid": [
+          22.899,
+          26.938
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 22.908,
+        "rmsd_confident_ci_95": [
+          15.563,
+          26.887
+        ],
+        "n_confident_matched": 30,
+        "rmsd_very_high_plddt90": null,
+        "n_very_high_matched": 0,
+        "median_error_angstrom": 23.254,
+        "median_error_ci_95": [
+          14.938,
+          30.787
+        ],
+        "tm_score": 0.242,
+        "tm_score_rmsd_fit_lower_bound": 0.023,
+        "gdt_ts": 0.0,
+        "lddt_ca": 43.43,
+        "frac_within_2A_pct": 0.0,
+        "mean_plddt_matched": 68.26,
+        "spearman_plddt_vs_error": -0.063
+      },
+      "secondary_experiments": [],
+      "variants": [
+        {
+          "label": "P618L (2N4R brain tau P301L)",
+          "short_name": "P301L (P618L)",
+          "canonical_pos": 618,
+          "wt_aa": "P",
+          "mut_aa": "L",
+          "category": "pathogenic",
+          "domain": "Microtubule-binding repeats R1-R4",
+          "plddt": 60.88,
+          "plddt_band": "low",
+          "local_pae_10": 9.24,
+          "global_pae": 27.21,
+          "ca_neighbors_10A": 6,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 616,
+              "aa": "H",
+              "label": "H616",
+              "min_dist_angstrom": 3.236,
+              "plddt": 55.3
+            },
+            {
+              "resnum": 620,
+              "aa": "G",
+              "label": "G620",
+              "min_dist_angstrom": 3.321,
+              "plddt": 50.3
+            }
+          ],
+          "n_contacts_4_5A": 2,
+          "clinical_effect": "Classic tauopathy mutation in microtubule-binding repeat R2 that reduces microtubule stabilization and strongly accelerates tau filament assembly.",
+          "numbering_note": "AlphaFold DB stores canonical 758-aa PNS-tau (P10636-1). Brain 2N4R tau (441 aa) position 301 maps to canonical position 618 (+317 offset)."
+        },
+        {
+          "label": "V654M (2N4R brain tau V337M)",
+          "short_name": "V337M (V654M)",
+          "canonical_pos": 654,
+          "wt_aa": "V",
+          "mut_aa": "M",
+          "category": "pathogenic",
+          "domain": "Microtubule-binding repeats R1-R4",
+          "plddt": 72.44,
+          "plddt_band": "confident",
+          "local_pae_10": 6.05,
+          "global_pae": 26.83,
+          "ca_neighbors_10A": 6,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": 14.365,
+          "exp_pdb_id": "5O3L",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 656,
+              "aa": "V",
+              "label": "V656",
+              "min_dist_angstrom": 3.306,
+              "plddt": 74.7
+            },
+            {
+              "resnum": 652,
+              "aa": "G",
+              "label": "G652",
+              "min_dist_angstrom": 3.36,
+              "plddt": 72.3
+            }
+          ],
+          "n_contacts_4_5A": 2,
+          "clinical_effect": "Pathogenic mutation inside repeat R4, which sits right inside the ordered C-shaped core of Alzheimer's paired helical filaments (5O3L).",
+          "numbering_note": "Brain 2N4R tau position 337 maps to canonical P10636-1 position 654 (+317 offset)."
+        },
+        {
+          "label": "R723W (2N4R brain tau R406W)",
+          "short_name": "R406W (R723W)",
+          "canonical_pos": 723,
+          "wt_aa": "R",
+          "mut_aa": "W",
+          "category": "pathogenic",
+          "domain": "C-terminal tail",
+          "plddt": 48.06,
+          "plddt_band": "very_low",
+          "local_pae_10": 9.43,
+          "global_pae": 28.91,
+          "ca_neighbors_10A": 5,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [],
+          "n_contacts_4_5A": 0,
+          "clinical_effect": "C-terminal mutation that causes an Alzheimer's-like clinical dementia syndrome with paired helical filament tangles.",
+          "numbering_note": "Brain 2N4R tau position 406 maps to canonical P10636-1 position 723 (+317 offset)."
+        }
+      ],
+      "domains": [
+        {
+          "name": "N-terminal projection region",
+          "start": 1,
+          "end": 124,
+          "kind": "disordered"
+        },
+        {
+          "name": "PNS-tau exon 4A and 6 insert zone (extra 317 residues)",
+          "start": 125,
+          "end": 459,
+          "kind": "disordered"
+        },
+        {
+          "name": "Projection tail and proline-rich region",
+          "start": 460,
+          "end": 560,
+          "kind": "disordered"
+        },
+        {
+          "name": "Microtubule-binding repeats R1-R4",
+          "start": 561,
+          "end": 685,
+          "kind": "disordered"
+        },
+        {
+          "name": "C-terminal tail",
+          "start": 686,
+          "end": 758,
+          "kind": "disordered"
+        }
+      ]
+    },
+    {
+      "slug": "app",
+      "gene": "APP",
+      "uniprot": "P05067",
+      "full_name": "Amyloid-beta precursor protein",
+      "axis": "Amyloid processing",
+      "afdb_version": 6,
+      "sequence_length": 770,
+      "mean_plddt": 67.39,
+      "median_plddt": 82.28,
+      "plddt_iqr": [
+        38.5,
+        90.8
+      ],
+      "plddt_bands": {
+        "very_high_pct": 28.8,
+        "confident_pct": 26.6,
+        "low_pct": 8.8,
+        "very_low_pct": 35.7
+      },
+      "pae_stats": {
+        "mean_global_pae": 25.23,
+        "mean_local_pae_15": 6.68,
+        "mean_long_range_pae_50": 27.01,
+        "mean_intra_ordered_pae": 7.68,
+        "mean_inter_ordered_pae": 28.42,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "E1 growth-factor and Cu-binding domain",
+            "domain_b": "KPI and Ox-2 region",
+            "mean_inter_pae": 27.78
+          },
+          {
+            "domain_a": "E1 growth-factor and Cu-binding domain",
+            "domain_b": "E2 central ectodomain",
+            "mean_inter_pae": 28.83
+          },
+          {
+            "domain_a": "E1 growth-factor and Cu-binding domain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 30.13
+          },
+          {
+            "domain_a": "KPI and Ox-2 region",
+            "domain_b": "E2 central ectodomain",
+            "mean_inter_pae": 27.35
+          },
+          {
+            "domain_a": "KPI and Ox-2 region",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 30.23
+          },
+          {
+            "domain_a": "E2 central ectodomain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 28.57
+          }
+        ],
+        "domains": [
+          {
+            "name": "Signal peptide",
+            "start": 1,
+            "end": 17,
+            "kind": "signal",
+            "mean_intra_pae": 7.83
+          },
+          {
+            "name": "E1 growth-factor and Cu-binding domain",
+            "start": 28,
+            "end": 189,
+            "kind": "ordered",
+            "mean_intra_pae": 8.15
+          },
+          {
+            "name": "Acidic disordered linker",
+            "start": 190,
+            "end": 290,
+            "kind": "disordered",
+            "mean_intra_pae": 22.09
+          },
+          {
+            "name": "KPI and Ox-2 region",
+            "start": 291,
+            "end": 365,
+            "kind": "ordered",
+            "mean_intra_pae": 10.26
+          },
+          {
+            "name": "E2 central ectodomain",
+            "start": 366,
+            "end": 570,
+            "kind": "ordered",
+            "mean_intra_pae": 7.1
+          },
+          {
+            "name": "Juxtamembrane and upper A-beta region",
+            "start": 672,
+            "end": 699,
+            "kind": "disordered",
+            "mean_intra_pae": 12.57
+          },
+          {
+            "name": "Transmembrane helix",
+            "start": 700,
+            "end": 723,
+            "kind": "transmembrane",
+            "mean_intra_pae": 2.82
+          },
+          {
+            "name": "Intracellular tail (AICD)",
+            "start": 724,
+            "end": 770,
+            "kind": "disordered",
+            "mean_intra_pae": 14.6
+          }
+        ]
+      },
+      "plain_summary": "A tall membrane-spanning protein in neurons whose exact normal job involves synapse maintenance. When cut sequentially by BACE1 and gamma-secretase (PSEN1), a short piece called amyloid-beta is released and can clump into plaques.",
+      "structural_lesson": "Textbook multi-domain protein: the folded E1 and E2 domains each show high pLDDT and low local error against X-ray crystals, while the flexible acidic linkers connecting them have very low pLDDT and high inter-domain PAE.",
+      "primary_experiment": {
+        "pdb_id": "4PWQ",
+        "label": "APP E1 domain (X-ray, 1.4 A)",
+        "role": "primary",
+        "note": "High-resolution crystal structure of the folded N-terminal E1 ectodomain.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 1.4,
+        "chain_id": "A",
+        "n_models": 1,
+        "matched_residues": 162,
+        "af_span": [
+          28,
+          189
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 1.816,
+        "rmsd_ci_95": [
+          1.011,
+          1.873
+        ],
+        "rmsd_ci_95_residue_iid": [
+          1.273,
+          2.379
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 1.296,
+        "rmsd_confident_ci_95": [
+          0.99,
+          1.516
+        ],
+        "n_confident_matched": 155,
+        "rmsd_very_high_plddt90": 0.95,
+        "n_very_high_matched": 87,
+        "median_error_angstrom": 0.999,
+        "median_error_ci_95": [
+          0.82,
+          1.183
+        ],
+        "tm_score": 0.926,
+        "tm_score_rmsd_fit_lower_bound": 0.925,
+        "gdt_ts": 84.57,
+        "lddt_ca": 92.32,
+        "frac_within_2A_pct": 91.4,
+        "mean_plddt_matched": 88.18,
+        "spearman_plddt_vs_error": -0.536
+      },
+      "secondary_experiments": [
+        {
+          "pdb_id": "3NYL",
+          "label": "APP E2 domain (X-ray, 2.8 A)",
+          "role": "secondary_domain",
+          "note": "Crystal structure of the helical E2 ectodomain.",
+          "method": "X-RAY DIFFRACTION",
+          "resolution_angstrom": 2.8,
+          "chain_id": "A",
+          "n_models": 1,
+          "matched_residues": 196,
+          "af_span": [
+            371,
+            566
+          ],
+          "sequence_identity_pct": 100.0,
+          "rmsd_all": 2.809,
+          "rmsd_ci_95": [
+            2.06,
+            3.693
+          ],
+          "rmsd_ci_95_residue_iid": [
+            2.503,
+            3.137
+          ],
+          "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+          "substitutions_vs_canonical": [],
+          "nmr_model_used": null,
+          "rmsd_confident_plddt70": 2.812,
+          "rmsd_confident_ci_95": [
+            2.078,
+            3.737
+          ],
+          "n_confident_matched": 190,
+          "rmsd_very_high_plddt90": 2.179,
+          "n_very_high_matched": 100,
+          "median_error_angstrom": 2.073,
+          "median_error_ci_95": [
+            1.63,
+            2.61
+          ],
+          "tm_score": 0.827,
+          "tm_score_rmsd_fit_lower_bound": 0.822,
+          "gdt_ts": 60.97,
+          "lddt_ca": 87.5,
+          "frac_within_2A_pct": 48.5,
+          "mean_plddt_matched": 88.9,
+          "spearman_plddt_vs_error": -0.332
+        },
+        {
+          "pdb_id": "6IYC",
+          "label": "APP C83 bound to gamma-secretase (Cryo-EM, 2.6 A)",
+          "role": "secondary_domain",
+          "note": "Cryo-EM snapshot of APP's transmembrane region inside the PSEN1 catalytic cleft.",
+          "method": "ELECTRON MICROSCOPY",
+          "resolution_angstrom": 2.6,
+          "chain_id": "E",
+          "n_models": 1,
+          "matched_residues": 34,
+          "af_span": [
+            688,
+            726
+          ],
+          "sequence_identity_pct": 100.0,
+          "rmsd_all": 5.006,
+          "rmsd_ci_95": [
+            3.693,
+            5.431
+          ],
+          "rmsd_ci_95_residue_iid": [
+            4.168,
+            5.695
+          ],
+          "ci_method": "moving-block bootstrap over consecutive matched residues (block length 8), 1000 resamples",
+          "substitutions_vs_canonical": [],
+          "nmr_model_used": null,
+          "rmsd_confident_plddt70": 4.269,
+          "rmsd_confident_ci_95": [
+            3.086,
+            4.727
+          ],
+          "n_confident_matched": 19,
+          "rmsd_very_high_plddt90": null,
+          "n_very_high_matched": 0,
+          "median_error_angstrom": 4.292,
+          "median_error_ci_95": [
+            3.629,
+            4.495
+          ],
+          "tm_score": 0.457,
+          "tm_score_rmsd_fit_lower_bound": 0.149,
+          "gdt_ts": 35.29,
+          "lddt_ca": 74.21,
+          "frac_within_2A_pct": 5.9,
+          "mean_plddt_matched": 67.48,
+          "spearman_plddt_vs_error": -0.382
+        }
+      ],
+      "variants": [
+        {
+          "label": "K670N (Swedish double mutation site 1)",
+          "short_name": "Swedish (K670N)",
+          "canonical_pos": 670,
+          "wt_aa": "K",
+          "mut_aa": "N",
+          "category": "pathogenic",
+          "domain": "Unannotated region",
+          "plddt": 28.66,
+          "plddt_band": "very_low",
+          "local_pae_10": 6.76,
+          "global_pae": 28.95,
+          "ca_neighbors_10A": 4,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 672,
+              "aa": "D",
+              "label": "D672",
+              "min_dist_angstrom": 2.819,
+              "plddt": 30.7
+            },
+            {
+              "resnum": 668,
+              "aa": "E",
+              "label": "E668",
+              "min_dist_angstrom": 4.437,
+              "plddt": 26.2
+            }
+          ],
+          "n_contacts_4_5A": 2,
+          "clinical_effect": "Sits immediately before the BACE1 cleavage site. Together with M671L, it makes APP a much better substrate for BACE1, sharply increasing amyloid-beta production and causing early-onset familial Alzheimer's.",
+          "numbering_note": ""
+        },
+        {
+          "label": "A673T (Icelandic protective variant)",
+          "short_name": "Icelandic (A673T)",
+          "canonical_pos": 673,
+          "wt_aa": "A",
+          "mut_aa": "T",
+          "category": "protective",
+          "domain": "Juxtamembrane and upper A-beta region",
+          "plddt": 36.44,
+          "plddt_band": "very_low",
+          "local_pae_10": 6.95,
+          "global_pae": 29.02,
+          "ca_neighbors_10A": 4,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [],
+          "n_contacts_4_5A": 0,
+          "clinical_effect": "Sits just two letters away from the Swedish mutation, right at the BACE1 cut site, but does the opposite: in cell experiments it lowers amyloid-beta production by roughly 40 percent, and carriers in an Icelandic study had less Alzheimer's and cognitive decline.",
+          "numbering_note": ""
+        },
+        {
+          "label": "E693G (Arctic mutation)",
+          "short_name": "Arctic (E693G)",
+          "canonical_pos": 693,
+          "wt_aa": "E",
+          "mut_aa": "G",
+          "category": "pathogenic",
+          "domain": "Juxtamembrane and upper A-beta region",
+          "plddt": 38.06,
+          "plddt_band": "very_low",
+          "local_pae_10": 8.19,
+          "global_pae": 28.67,
+          "ca_neighbors_10A": 5,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": 6.624,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 691,
+              "aa": "F",
+              "label": "F691",
+              "min_dist_angstrom": 3.58,
+              "plddt": 33.7
+            }
+          ],
+          "n_contacts_4_5A": 1,
+          "clinical_effect": "Located inside the amyloid-beta segment itself (A-beta residue E22G). Accelerates toxic protofibril clumping and causes early-onset familial Alzheimer's.",
+          "numbering_note": ""
+        },
+        {
+          "label": "V717I (London mutation)",
+          "short_name": "London (V717I)",
+          "canonical_pos": 717,
+          "wt_aa": "V",
+          "mut_aa": "I",
+          "category": "pathogenic",
+          "domain": "Transmembrane helix",
+          "plddt": 88.19,
+          "plddt_band": "confident",
+          "local_pae_10": 1.67,
+          "global_pae": 27.65,
+          "ca_neighbors_10A": 12,
+          "burial_class": "Partially buried",
+          "exp_ca_error_angstrom": 1.43,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 721,
+              "aa": "V",
+              "label": "V721",
+              "min_dist_angstrom": 2.89,
+              "plddt": 78.2
+            },
+            {
+              "resnum": 713,
+              "aa": "A",
+              "label": "A713",
+              "min_dist_angstrom": 2.936,
+              "plddt": 86.9
+            },
+            {
+              "resnum": 719,
+              "aa": "T",
+              "label": "T719",
+              "min_dist_angstrom": 3.383,
+              "plddt": 81.1
+            },
+            {
+              "resnum": 715,
+              "aa": "V",
+              "label": "V715",
+              "min_dist_angstrom": 3.406,
+              "plddt": 89.8
+            },
+            {
+              "resnum": 720,
+              "aa": "L",
+              "label": "L720",
+              "min_dist_angstrom": 3.412,
+              "plddt": 80.9
+            },
+            {
+              "resnum": 714,
+              "aa": "T",
+              "label": "T714",
+              "min_dist_angstrom": 3.414,
+              "plddt": 87.8
+            }
+          ],
+          "n_contacts_4_5A": 6,
+          "clinical_effect": "The first familial Alzheimer's mutation ever discovered. Sits inside the transmembrane helix where gamma-secretase trims APP, shifting the cut toward stickier A-beta 42 peptides.",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "Signal peptide",
+          "start": 1,
+          "end": 17,
+          "kind": "signal"
+        },
+        {
+          "name": "E1 growth-factor and Cu-binding domain",
+          "start": 28,
+          "end": 189,
+          "kind": "ordered"
+        },
+        {
+          "name": "Acidic disordered linker",
+          "start": 190,
+          "end": 290,
+          "kind": "disordered"
+        },
+        {
+          "name": "KPI and Ox-2 region",
+          "start": 291,
+          "end": 365,
+          "kind": "ordered"
+        },
+        {
+          "name": "E2 central ectodomain",
+          "start": 366,
+          "end": 570,
+          "kind": "ordered"
+        },
+        {
+          "name": "Juxtamembrane and upper A-beta region",
+          "start": 672,
+          "end": 699,
+          "kind": "disordered"
+        },
+        {
+          "name": "Transmembrane helix",
+          "start": 700,
+          "end": 723,
+          "kind": "transmembrane"
+        },
+        {
+          "name": "Intracellular tail (AICD)",
+          "start": 724,
+          "end": 770,
+          "kind": "disordered"
+        }
+      ]
+    },
+    {
+      "slug": "psen1",
+      "gene": "PSEN1",
+      "uniprot": "P49768",
+      "full_name": "Presenilin-1 (gamma-secretase catalytic subunit)",
+      "axis": "Amyloid processing",
+      "afdb_version": 6,
+      "sequence_length": 467,
+      "mean_plddt": 72.14,
+      "median_plddt": 82.25,
+      "plddt_iqr": [
+        48.2,
+        92.1
+      ],
+      "plddt_bands": {
+        "very_high_pct": 35.5,
+        "confident_pct": 25.3,
+        "low_pct": 12.2,
+        "very_low_pct": 27.0
+      },
+      "pae_stats": {
+        "mean_global_pae": 17.42,
+        "mean_local_pae_15": 5.91,
+        "mean_long_range_pae_50": 18.96,
+        "mean_intra_ordered_pae": 4.68,
+        "mean_inter_ordered_pae": 5.9,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "Transmembrane helices TM1-TM6",
+            "domain_b": "Transmembrane helices TM7-TM9",
+            "mean_inter_pae": 5.9
+          }
+        ],
+        "domains": [
+          {
+            "name": "N-terminal cytoplasmic tail",
+            "start": 1,
+            "end": 78,
+            "kind": "disordered",
+            "mean_intra_pae": 21.08
+          },
+          {
+            "name": "Transmembrane helices TM1-TM6",
+            "start": 79,
+            "end": 268,
+            "kind": "transmembrane",
+            "mean_intra_pae": 4.69
+          },
+          {
+            "name": "Large intracellular loop (cleaved/disordered)",
+            "start": 269,
+            "end": 377,
+            "kind": "disordered",
+            "mean_intra_pae": 20.54
+          },
+          {
+            "name": "Transmembrane helices TM7-TM9",
+            "start": 378,
+            "end": 467,
+            "kind": "transmembrane",
+            "mean_intra_pae": 4.63
+          }
+        ]
+      },
+      "plain_summary": "Acts as the molecular scissors inside the cell membrane that makes the final cut on APP, deciding whether harmless shorter fragments or plaque-forming A-beta 42 are released. More than 300 early-onset familial Alzheimer's mutations occur in PSEN1.",
+      "structural_lesson": "AlphaFold places the nine transmembrane helices with strong accuracy against the 2.6 A cryo-EM structure (6IYC), while the large cytoplasmic loop (residues 290-375) shows very low pLDDT and is likewise invisible (disordered) in the experimental cryo-EM map.",
+      "primary_experiment": {
+        "pdb_id": "6IYC",
+        "label": "Human gamma-secretase with APP C83 (Cryo-EM, 2.6 A)",
+        "role": "primary",
+        "note": "High-resolution cryo-EM structure of PSEN1 inside the four-subunit gamma-secretase complex bound to APP substrate.",
+        "method": "ELECTRON MICROSCOPY",
+        "resolution_angstrom": 2.6,
+        "chain_id": "B",
+        "n_models": 1,
+        "matched_residues": 311,
+        "af_span": [
+          73,
+          467
+        ],
+        "sequence_identity_pct": 99.68,
+        "rmsd_all": 1.149,
+        "rmsd_ci_95": [
+          0.81,
+          1.486
+        ],
+        "rmsd_ci_95_residue_iid": [
+          0.986,
+          1.329
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [
+          {
+            "canonical_pos": 112,
+            "af_aa": "Q",
+            "exp_aa": "C"
+          }
+        ],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 0.94,
+        "rmsd_confident_ci_95": [
+          0.632,
+          1.229
+        ],
+        "n_confident_matched": 284,
+        "rmsd_very_high_plddt90": 0.522,
+        "n_very_high_matched": 166,
+        "median_error_angstrom": 0.57,
+        "median_error_ci_95": [
+          0.454,
+          0.669
+        ],
+        "tm_score": 0.974,
+        "tm_score_rmsd_fit_lower_bound": 0.974,
+        "gdt_ts": 92.36,
+        "lddt_ca": 92.67,
+        "frac_within_2A_pct": 91.0,
+        "mean_plddt_matched": 86.23,
+        "spearman_plddt_vs_error": -0.49
+      },
+      "secondary_experiments": [],
+      "variants": [
+        {
+          "label": "M146L (Familial AD, TM2)",
+          "short_name": "M146L",
+          "canonical_pos": 146,
+          "wt_aa": "M",
+          "mut_aa": "L",
+          "category": "pathogenic",
+          "domain": "Transmembrane helices TM1-TM6",
+          "plddt": 88.25,
+          "plddt_band": "confident",
+          "local_pae_10": 1.29,
+          "global_pae": 11.11,
+          "ca_neighbors_10A": 12,
+          "burial_class": "Partially buried",
+          "exp_ca_error_angstrom": 1.114,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 142,
+              "aa": "V",
+              "label": "V142",
+              "min_dist_angstrom": 2.901,
+              "plddt": 90.8
+            },
+            {
+              "resnum": 150,
+              "aa": "L",
+              "label": "L150",
+              "min_dist_angstrom": 2.96,
+              "plddt": 86.1
+            },
+            {
+              "resnum": 144,
+              "aa": "V",
+              "label": "V144",
+              "min_dist_angstrom": 3.355,
+              "plddt": 87.9
+            },
+            {
+              "resnum": 143,
+              "aa": "I",
+              "label": "I143",
+              "min_dist_angstrom": 3.411,
+              "plddt": 88.0
+            },
+            {
+              "resnum": 149,
+              "aa": "L",
+              "label": "L149",
+              "min_dist_angstrom": 3.422,
+              "plddt": 90.6
+            },
+            {
+              "resnum": 148,
+              "aa": "I",
+              "label": "I148",
+              "min_dist_angstrom": 3.436,
+              "plddt": 87.9
+            },
+            {
+              "resnum": 165,
+              "aa": "W",
+              "label": "W165",
+              "min_dist_angstrom": 3.935,
+              "plddt": 90.5
+            }
+          ],
+          "n_contacts_4_5A": 7,
+          "clinical_effect": "Classic early-onset familial Alzheimer's mutation on transmembrane helix 2, lining the substrate entry groove for APP.",
+          "numbering_note": ""
+        },
+        {
+          "label": "L166P (Aggressive early-onset FAD, TM3)",
+          "short_name": "L166P",
+          "canonical_pos": 166,
+          "wt_aa": "L",
+          "mut_aa": "P",
+          "category": "pathogenic",
+          "domain": "Transmembrane helices TM1-TM6",
+          "plddt": 86.5,
+          "plddt_band": "confident",
+          "local_pae_10": 1.33,
+          "global_pae": 11.44,
+          "ca_neighbors_10A": 17,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.383,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 170,
+              "aa": "S",
+              "label": "S170",
+              "min_dist_angstrom": 2.859,
+              "plddt": 89.2
+            },
+            {
+              "resnum": 162,
+              "aa": "I",
+              "label": "I162",
+              "min_dist_angstrom": 2.896,
+              "plddt": 85.5
+            },
+            {
+              "resnum": 283,
+              "aa": "F",
+              "label": "F283",
+              "min_dist_angstrom": 3.259,
+              "plddt": 63.4
+            },
+            {
+              "resnum": 169,
+              "aa": "S",
+              "label": "S169",
+              "min_dist_angstrom": 3.38,
+              "plddt": 89.9
+            },
+            {
+              "resnum": 168,
+              "aa": "I",
+              "label": "I168",
+              "min_dist_angstrom": 3.395,
+              "plddt": 92.4
+            },
+            {
+              "resnum": 164,
+              "aa": "A",
+              "label": "A164",
+              "min_dist_angstrom": 3.405,
+              "plddt": 89.8
+            },
+            {
+              "resnum": 163,
+              "aa": "H",
+              "label": "H163",
+              "min_dist_angstrom": 3.42,
+              "plddt": 83.2
+            },
+            {
+              "resnum": 214,
+              "aa": "H",
+              "label": "H214",
+              "min_dist_angstrom": 3.976,
+              "plddt": 86.9
+            }
+          ],
+          "n_contacts_4_5A": 8,
+          "clinical_effect": "Introduces a helix-breaking proline inside transmembrane helix 3, causing one of the earliest known familial Alzheimer's onset ages.",
+          "numbering_note": ""
+        },
+        {
+          "label": "E280A (Paisa mutation, Colombia)",
+          "short_name": "E280A (Paisa)",
+          "canonical_pos": 280,
+          "wt_aa": "E",
+          "mut_aa": "A",
+          "category": "pathogenic",
+          "domain": "Large intracellular loop (cleaved/disordered)",
+          "plddt": 62.25,
+          "plddt_band": "low",
+          "local_pae_10": 7.52,
+          "global_pae": 21.14,
+          "ca_neighbors_10A": 9,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": 2.151,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 159,
+              "aa": "Y",
+              "label": "Y159",
+              "min_dist_angstrom": 2.699,
+              "plddt": 82.4
+            },
+            {
+              "resnum": 154,
+              "aa": "Y",
+              "label": "Y154",
+              "min_dist_angstrom": 2.85,
+              "plddt": 83.0
+            },
+            {
+              "resnum": 282,
+              "aa": "L",
+              "label": "L282",
+              "min_dist_angstrom": 3.019,
+              "plddt": 59.5
+            },
+            {
+              "resnum": 278,
+              "aa": "R",
+              "label": "R278",
+              "min_dist_angstrom": 3.104,
+              "plddt": 68.2
+            },
+            {
+              "resnum": 275,
+              "aa": "A",
+              "label": "A275",
+              "min_dist_angstrom": 3.378,
+              "plddt": 67.1
+            }
+          ],
+          "n_contacts_4_5A": 5,
+          "clinical_effect": "Causes the world's largest studied autosomal-dominant Alzheimer's kindred in Antioquia, Colombia. Sits right next to the catalytic region after TM6.",
+          "numbering_note": ""
+        },
+        {
+          "label": "D257 (Catalytic active-site aspartate 1)",
+          "short_name": "Active site D257",
+          "canonical_pos": 257,
+          "wt_aa": "D",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Transmembrane helices TM1-TM6",
+          "plddt": 85.62,
+          "plddt_band": "confident",
+          "local_pae_10": 2.05,
+          "global_pae": 11.25,
+          "ca_neighbors_10A": 18,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.865,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 253,
+              "aa": "I",
+              "label": "I253",
+              "min_dist_angstrom": 2.824,
+              "plddt": 89.8
+            },
+            {
+              "resnum": 261,
+              "aa": "V",
+              "label": "V261",
+              "min_dist_angstrom": 3.001,
+              "plddt": 76.9
+            },
+            {
+              "resnum": 433,
+              "aa": "P",
+              "label": "P433",
+              "min_dist_angstrom": 3.003,
+              "plddt": 81.5
+            },
+            {
+              "resnum": 260,
+              "aa": "A",
+              "label": "A260",
+              "min_dist_angstrom": 3.362,
+              "plddt": 81.3
+            },
+            {
+              "resnum": 259,
+              "aa": "V",
+              "label": "V259",
+              "min_dist_angstrom": 3.363,
+              "plddt": 85.9
+            },
+            {
+              "resnum": 255,
+              "aa": "V",
+              "label": "V255",
+              "min_dist_angstrom": 3.383,
+              "plddt": 89.8
+            },
+            {
+              "resnum": 435,
+              "aa": "L",
+              "label": "L435",
+              "min_dist_angstrom": 3.448,
+              "plddt": 82.9
+            },
+            {
+              "resnum": 254,
+              "aa": "S",
+              "label": "S254",
+              "min_dist_angstrom": 3.791,
+              "plddt": 90.2
+            },
+            {
+              "resnum": 436,
+              "aa": "P",
+              "label": "P436",
+              "min_dist_angstrom": 3.999,
+              "plddt": 89.2
+            },
+            {
+              "resnum": 268,
+              "aa": "L",
+              "label": "L268",
+              "min_dist_angstrom": 4.157,
+              "plddt": 69.4
+            }
+          ],
+          "n_contacts_4_5A": 10,
+          "clinical_effect": "One half of the two-aspartate catalytic dyad (with D385) that cuts the APP transmembrane helix inside the lipid bilayer.",
+          "numbering_note": ""
+        },
+        {
+          "label": "G384A (Adjacent to catalytic D385)",
+          "short_name": "G384A",
+          "canonical_pos": 384,
+          "wt_aa": "G",
+          "mut_aa": "A",
+          "category": "pathogenic",
+          "domain": "Transmembrane helices TM7-TM9",
+          "plddt": 84.44,
+          "plddt_band": "confident",
+          "local_pae_10": 3.71,
+          "global_pae": 11.93,
+          "ca_neighbors_10A": 16,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.41,
+          "exp_pdb_id": "6IYC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 388,
+              "aa": "F",
+              "label": "F388",
+              "min_dist_angstrom": 2.92,
+              "plddt": 93.6
+            },
+            {
+              "resnum": 382,
+              "aa": "G",
+              "label": "G382",
+              "min_dist_angstrom": 3.11,
+              "plddt": 76.6
+            },
+            {
+              "resnum": 387,
+              "aa": "I",
+              "label": "I387",
+              "min_dist_angstrom": 3.139,
+              "plddt": 92.9
+            },
+            {
+              "resnum": 386,
+              "aa": "F",
+              "label": "F386",
+              "min_dist_angstrom": 3.352,
+              "plddt": 91.2
+            }
+          ],
+          "n_contacts_4_5A": 4,
+          "clinical_effect": "Sits directly beside catalytic residue Asp385 in the conserved GxGD motif, strongly raising the A-beta 42 to A-beta 40 ratio.",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "N-terminal cytoplasmic tail",
+          "start": 1,
+          "end": 78,
+          "kind": "disordered"
+        },
+        {
+          "name": "Transmembrane helices TM1-TM6",
+          "start": 79,
+          "end": 268,
+          "kind": "transmembrane"
+        },
+        {
+          "name": "Large intracellular loop (cleaved/disordered)",
+          "start": 269,
+          "end": 377,
+          "kind": "disordered"
+        },
+        {
+          "name": "Transmembrane helices TM7-TM9",
+          "start": 378,
+          "end": 467,
+          "kind": "transmembrane"
+        }
+      ]
+    },
+    {
+      "slug": "trem2",
+      "gene": "TREM2",
+      "uniprot": "Q9NZC2",
+      "full_name": "Triggering receptor expressed on myeloid cells 2",
+      "axis": "Microglial innate immunity",
+      "afdb_version": 6,
+      "sequence_length": 230,
+      "mean_plddt": 76.77,
+      "median_plddt": 89.62,
+      "plddt_iqr": [
+        52.7,
+        97.3
+      ],
+      "plddt_bands": {
+        "very_high_pct": 49.6,
+        "confident_pct": 11.7,
+        "low_pct": 17.0,
+        "very_low_pct": 21.7
+      },
+      "pae_stats": {
+        "mean_global_pae": 20.14,
+        "mean_local_pae_15": 6.83,
+        "mean_long_range_pae_50": 24.79,
+        "mean_intra_ordered_pae": 3.34,
+        "mean_inter_ordered_pae": 28.36,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "Ig-like V-type ectodomain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 28.36
+          }
+        ],
+        "domains": [
+          {
+            "name": "Signal peptide",
+            "start": 1,
+            "end": 18,
+            "kind": "signal",
+            "mean_intra_pae": 6.87
+          },
+          {
+            "name": "Ig-like V-type ectodomain",
+            "start": 19,
+            "end": 134,
+            "kind": "ordered",
+            "mean_intra_pae": 3.39
+          },
+          {
+            "name": "Extracellular stalk",
+            "start": 135,
+            "end": 174,
+            "kind": "disordered",
+            "mean_intra_pae": 17.71
+          },
+          {
+            "name": "Transmembrane helix",
+            "start": 175,
+            "end": 195,
+            "kind": "transmembrane",
+            "mean_intra_pae": 1.82
+          },
+          {
+            "name": "Cytoplasmic tail",
+            "start": 196,
+            "end": 230,
+            "kind": "disordered",
+            "mean_intra_pae": 16.34
+          }
+        ]
+      },
+      "plain_summary": "A surface sensor on microglia, the brain's cleanup immune cells. TREM2 detects damaged lipids and APOE-coated plaques, switching microglia into a protective barrier mode that walls off amyloid.",
+      "structural_lesson": "Its folded Ig-like ectodomain is predicted with very high confidence and tiny RMSD, while the stalk and cytoplasmic tail are disordered. Matched crystal structures of wild-type (5UD7) and R47H (5UD8) let us inspect real mutation-driven loop remodeling that a wild-type AlphaFold monomer cannot predict.",
+      "primary_experiment": {
+        "pdb_id": "5UD7",
+        "label": "Wild-type human TREM2 ectodomain (X-ray, 2.2 A)",
+        "role": "primary",
+        "note": "Wild-type human TREM2 Ig-like domain crystal structure.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 2.2,
+        "chain_id": "A",
+        "n_models": 1,
+        "matched_residues": 109,
+        "af_span": [
+          21,
+          129
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 0.523,
+        "rmsd_ci_95": [
+          0.377,
+          0.703
+        ],
+        "rmsd_ci_95_residue_iid": [
+          0.434,
+          0.611
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 0.523,
+        "rmsd_confident_ci_95": [
+          0.377,
+          0.703
+        ],
+        "n_confident_matched": 109,
+        "rmsd_very_high_plddt90": 0.418,
+        "n_very_high_matched": 103,
+        "median_error_angstrom": 0.37,
+        "median_error_ci_95": [
+          0.276,
+          0.419
+        ],
+        "tm_score": 0.983,
+        "tm_score_rmsd_fit_lower_bound": 0.983,
+        "gdt_ts": 98.62,
+        "lddt_ca": 98.48,
+        "frac_within_2A_pct": 100.0,
+        "mean_plddt_matched": 96.37,
+        "spearman_plddt_vs_error": -0.379
+      },
+      "secondary_experiments": [],
+      "variants": [
+        {
+          "label": "R47H (Major late-onset AD risk, rs75932628)",
+          "short_name": "R47H",
+          "canonical_pos": 47,
+          "wt_aa": "R",
+          "mut_aa": "H",
+          "category": "risk",
+          "domain": "Ig-like V-type ectodomain",
+          "plddt": 98.19,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.71,
+          "global_pae": 13.07,
+          "ca_neighbors_10A": 22,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.053,
+          "exp_pdb_id": "5UD7",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 66,
+              "aa": "T",
+              "label": "T66",
+              "min_dist_angstrom": 2.803,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 113,
+              "aa": "L",
+              "label": "L113",
+              "min_dist_angstrom": 2.83,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 68,
+              "aa": "N",
+              "label": "N68",
+              "min_dist_angstrom": 2.919,
+              "plddt": 95.8
+            },
+            {
+              "resnum": 67,
+              "aa": "H",
+              "label": "H67",
+              "min_dist_angstrom": 2.97,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 65,
+              "aa": "S",
+              "label": "S65",
+              "min_dist_angstrom": 3.092,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 112,
+              "aa": "S",
+              "label": "S112",
+              "min_dist_angstrom": 3.692,
+              "plddt": 98.1
+            },
+            {
+              "resnum": 45,
+              "aa": "G",
+              "label": "G45",
+              "min_dist_angstrom": 3.849,
+              "plddt": 96.8
+            },
+            {
+              "resnum": 70,
+              "aa": "W",
+              "label": "W70",
+              "min_dist_angstrom": 4.029,
+              "plddt": 96.1
+            },
+            {
+              "resnum": 111,
+              "aa": "Q",
+              "label": "Q111",
+              "min_dist_angstrom": 4.128,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 49,
+              "aa": "A",
+              "label": "A49",
+              "min_dist_angstrom": 4.484,
+              "plddt": 98.4
+            }
+          ],
+          "n_contacts_4_5A": 10,
+          "clinical_effect": "Rare variant that raises late-onset Alzheimer's risk roughly two- to three-fold in large genetic studies (a population statistic, not a prediction for any one person). In the crystal of the R47H protein (5UD8) the CDR2 loop sits somewhere different from wild type (5UD7).",
+          "numbering_note": ""
+        },
+        {
+          "label": "R62H (Late-onset AD risk, rs143332484)",
+          "short_name": "R62H",
+          "canonical_pos": 62,
+          "wt_aa": "R",
+          "mut_aa": "H",
+          "category": "risk",
+          "domain": "Ig-like V-type ectodomain",
+          "plddt": 97.0,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.71,
+          "global_pae": 13.35,
+          "ca_neighbors_10A": 14,
+          "burial_class": "Partially buried",
+          "exp_ca_error_angstrom": 0.127,
+          "exp_pdb_id": "5UD7",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 111,
+              "aa": "Q",
+              "label": "Q111",
+              "min_dist_angstrom": 3.171,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 49,
+              "aa": "A",
+              "label": "A49",
+              "min_dist_angstrom": 3.257,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 113,
+              "aa": "L",
+              "label": "L113",
+              "min_dist_angstrom": 3.319,
+              "plddt": 97.8
+            },
+            {
+              "resnum": 60,
+              "aa": "C",
+              "label": "C60",
+              "min_dist_angstrom": 3.326,
+              "plddt": 94.8
+            },
+            {
+              "resnum": 64,
+              "aa": "V",
+              "label": "V64",
+              "min_dist_angstrom": 3.587,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 50,
+              "aa": "W",
+              "label": "W50",
+              "min_dist_angstrom": 3.632,
+              "plddt": 98.6
+            },
+            {
+              "resnum": 51,
+              "aa": "C",
+              "label": "C51",
+              "min_dist_angstrom": 3.901,
+              "plddt": 97.6
+            }
+          ],
+          "n_contacts_4_5A": 7,
+          "clinical_effect": "Rare variant in the same ectodomain as R47H, linked to higher late-onset Alzheimer's risk. Reported not to change the protein's overall structure; its effect on ligand binding is less clear than for R47H.",
+          "numbering_note": ""
+        },
+        {
+          "label": "T66M (Buried core misfolding variant)",
+          "short_name": "T66M",
+          "canonical_pos": 66,
+          "wt_aa": "T",
+          "mut_aa": "M",
+          "category": "pathogenic",
+          "domain": "Ig-like V-type ectodomain",
+          "plddt": 98.44,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.57,
+          "global_pae": 13.19,
+          "ca_neighbors_10A": 24,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.137,
+          "exp_pdb_id": "5UD7",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 47,
+              "aa": "R",
+              "label": "R47",
+              "min_dist_angstrom": 2.803,
+              "plddt": 98.2
+            },
+            {
+              "resnum": 48,
+              "aa": "K",
+              "label": "K48",
+              "min_dist_angstrom": 2.935,
+              "plddt": 98.5
+            },
+            {
+              "resnum": 68,
+              "aa": "N",
+              "label": "N68",
+              "min_dist_angstrom": 3.65,
+              "plddt": 95.8
+            },
+            {
+              "resnum": 86,
+              "aa": "D",
+              "label": "D86",
+              "min_dist_angstrom": 3.732,
+              "plddt": 98.7
+            },
+            {
+              "resnum": 77,
+              "aa": "R",
+              "label": "R77",
+              "min_dist_angstrom": 3.966,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 73,
+              "aa": "S",
+              "label": "S73",
+              "min_dist_angstrom": 3.979,
+              "plddt": 97.2
+            },
+            {
+              "resnum": 84,
+              "aa": "I",
+              "label": "I84",
+              "min_dist_angstrom": 3.984,
+              "plddt": 98.8
+            },
+            {
+              "resnum": 93,
+              "aa": "L",
+              "label": "L93",
+              "min_dist_angstrom": 4.1,
+              "plddt": 98.7
+            }
+          ],
+          "n_contacts_4_5A": 8,
+          "clinical_effect": "Sits in the folded core of the ectodomain. Reported to cause defective protein maturation and trafficking, and linked to frontotemporal-like dementia. Rare; not an Alzheimer's risk variant in the way R47H is.",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "Signal peptide",
+          "start": 1,
+          "end": 18,
+          "kind": "signal"
+        },
+        {
+          "name": "Ig-like V-type ectodomain",
+          "start": 19,
+          "end": 134,
+          "kind": "ordered"
+        },
+        {
+          "name": "Extracellular stalk",
+          "start": 135,
+          "end": 174,
+          "kind": "disordered"
+        },
+        {
+          "name": "Transmembrane helix",
+          "start": 175,
+          "end": 195,
+          "kind": "transmembrane"
+        },
+        {
+          "name": "Cytoplasmic tail",
+          "start": 196,
+          "end": 230,
+          "kind": "disordered"
+        }
+      ]
+    },
+    {
+      "slug": "bace1",
+      "gene": "BACE1",
+      "uniprot": "P56817",
+      "full_name": "Beta-secretase 1 (memapsin-2)",
+      "axis": "Amyloid processing",
+      "afdb_version": 6,
+      "sequence_length": 501,
+      "mean_plddt": 87.48,
+      "median_plddt": 97.19,
+      "plddt_iqr": [
+        89.2,
+        98.6
+      ],
+      "plddt_bands": {
+        "very_high_pct": 73.9,
+        "confident_pct": 10.6,
+        "low_pct": 4.6,
+        "very_low_pct": 11.0
+      },
+      "pae_stats": {
+        "mean_global_pae": 11.74,
+        "mean_local_pae_15": 3.46,
+        "mean_long_range_pae_50": 13.08,
+        "mean_intra_ordered_pae": 2.94,
+        "mean_inter_ordered_pae": 22.38,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "Peptidase A1 catalytic domain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 22.38
+          }
+        ],
+        "domains": [
+          {
+            "name": "Signal and propeptide",
+            "start": 1,
+            "end": 45,
+            "kind": "signal",
+            "mean_intra_pae": 16.92
+          },
+          {
+            "name": "Peptidase A1 catalytic domain",
+            "start": 75,
+            "end": 416,
+            "kind": "ordered",
+            "mean_intra_pae": 2.94
+          },
+          {
+            "name": "Juxtamembrane stalk",
+            "start": 417,
+            "end": 457,
+            "kind": "disordered",
+            "mean_intra_pae": 8.2
+          },
+          {
+            "name": "Transmembrane helix",
+            "start": 458,
+            "end": 478,
+            "kind": "transmembrane",
+            "mean_intra_pae": 2.22
+          },
+          {
+            "name": "Cytosolic trafficking tail",
+            "start": 479,
+            "end": 501,
+            "kind": "disordered",
+            "mean_intra_pae": 7.09
+          }
+        ]
+      },
+      "plain_summary": "The aspartyl protease that makes the rate-limiting first cut on APP, kicking off amyloid-beta generation. Justified for inclusion because it completes the APP cleavage pathway alongside PSEN1 and serves as our highest-confidence folded benchmark.",
+      "structural_lesson": "Highest global pLDDT in the entire panel: the rigid Peptidase A1 catalytic domain superposes onto the 2.0 A unbound X-ray crystal (1SGZ) with sub-Angstrom precision, showing where AlphaFold genuinely shines.",
+      "primary_experiment": {
+        "pdb_id": "1SGZ",
+        "label": "Unbound BACE1 catalytic domain (X-ray, 2.0 A)",
+        "role": "primary",
+        "note": "Apo crystal structure of the human BACE1 catalytic ectodomain with open flap.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 2.0,
+        "chain_id": "A",
+        "n_models": 1,
+        "matched_residues": 389,
+        "af_span": [
+          58,
+          446
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 0.549,
+        "rmsd_ci_95": [
+          0.277,
+          0.674
+        ],
+        "rmsd_ci_95_residue_iid": [
+          0.375,
+          0.712
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 0.549,
+        "rmsd_confident_ci_95": [
+          0.277,
+          0.674
+        ],
+        "n_confident_matched": 389,
+        "rmsd_very_high_plddt90": 0.271,
+        "n_very_high_matched": 362,
+        "median_error_angstrom": 0.219,
+        "median_error_ci_95": [
+          0.18,
+          0.249
+        ],
+        "tm_score": 0.995,
+        "tm_score_rmsd_fit_lower_bound": 0.995,
+        "gdt_ts": 98.91,
+        "lddt_ca": 99.02,
+        "frac_within_2A_pct": 98.2,
+        "mean_plddt_matched": 96.55,
+        "spearman_plddt_vs_error": -0.609
+      },
+      "secondary_experiments": [],
+      "variants": [
+        {
+          "label": "D93 (Catalytic active-site aspartate 1)",
+          "short_name": "Active site D93",
+          "canonical_pos": 93,
+          "wt_aa": "D",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Peptidase A1 catalytic domain",
+          "plddt": 98.31,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.19,
+          "global_pae": 6.53,
+          "ca_neighbors_10A": 23,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.168,
+          "exp_pdb_id": "1SGZ",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 96,
+              "aa": "S",
+              "label": "S96",
+              "min_dist_angstrom": 2.548,
+              "plddt": 96.4
+            },
+            {
+              "resnum": 95,
+              "aa": "G",
+              "label": "G95",
+              "min_dist_angstrom": 2.8,
+              "plddt": 96.7
+            },
+            {
+              "resnum": 182,
+              "aa": "L",
+              "label": "L182",
+              "min_dist_angstrom": 2.865,
+              "plddt": 98.8
+            },
+            {
+              "resnum": 180,
+              "aa": "L",
+              "label": "L180",
+              "min_dist_angstrom": 3.052,
+              "plddt": 98.8
+            },
+            {
+              "resnum": 179,
+              "aa": "I",
+              "label": "I179",
+              "min_dist_angstrom": 3.151,
+              "plddt": 98.2
+            },
+            {
+              "resnum": 289,
+              "aa": "D",
+              "label": "D289",
+              "min_dist_angstrom": 3.244,
+              "plddt": 98.3
+            },
+            {
+              "resnum": 181,
+              "aa": "G",
+              "label": "G181",
+              "min_dist_angstrom": 3.382,
+              "plddt": 98.5
+            },
+            {
+              "resnum": 290,
+              "aa": "S",
+              "label": "S290",
+              "min_dist_angstrom": 3.441,
+              "plddt": 98.2
+            },
+            {
+              "resnum": 291,
+              "aa": "G",
+              "label": "G291",
+              "min_dist_angstrom": 3.443,
+              "plddt": 95.8
+            },
+            {
+              "resnum": 91,
+              "aa": "L",
+              "label": "L91",
+              "min_dist_angstrom": 3.459,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 183,
+              "aa": "A",
+              "label": "A183",
+              "min_dist_angstrom": 4.334,
+              "plddt": 98.4
+            }
+          ],
+          "n_contacts_4_5A": 11,
+          "clinical_effect": "First residue of the catalytic aspartyl dyad (with D289) that cleaves APP at the beta-site. Experimental D93N mutagenesis shuts down soluble APP beta-cleavage.",
+          "numbering_note": ""
+        },
+        {
+          "label": "Y132 (Active-site flap gatekeeper)",
+          "short_name": "Flap Y132",
+          "canonical_pos": 132,
+          "wt_aa": "Y",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Peptidase A1 catalytic domain",
+          "plddt": 80.06,
+          "plddt_band": "confident",
+          "local_pae_10": 3.57,
+          "global_pae": 11.29,
+          "ca_neighbors_10A": 10,
+          "burial_class": "Partially buried",
+          "exp_ca_error_angstrom": 2.218,
+          "exp_pdb_id": "1SGZ",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 135,
+              "aa": "G",
+              "label": "G135",
+              "min_dist_angstrom": 2.877,
+              "plddt": 88.4
+            },
+            {
+              "resnum": 137,
+              "aa": "W",
+              "label": "W137",
+              "min_dist_angstrom": 3.153,
+              "plddt": 97.9
+            },
+            {
+              "resnum": 134,
+              "aa": "Q",
+              "label": "Q134",
+              "min_dist_angstrom": 3.237,
+              "plddt": 76.9
+            },
+            {
+              "resnum": 130,
+              "aa": "V",
+              "label": "V130",
+              "min_dist_angstrom": 3.824,
+              "plddt": 93.7
+            },
+            {
+              "resnum": 169,
+              "aa": "F",
+              "label": "F169",
+              "min_dist_angstrom": 3.852,
+              "plddt": 95.5
+            },
+            {
+              "resnum": 179,
+              "aa": "I",
+              "label": "I179",
+              "min_dist_angstrom": 3.917,
+              "plddt": 98.2
+            },
+            {
+              "resnum": 96,
+              "aa": "S",
+              "label": "S96",
+              "min_dist_angstrom": 4.003,
+              "plddt": 96.4
+            }
+          ],
+          "n_contacts_4_5A": 7,
+          "clinical_effect": "Sits on the flexible beta-hairpin flap overhanging the catalytic cleft, hydrogen-bonding with APP substrate and clinical BACE1 inhibitors.",
+          "numbering_note": ""
+        },
+        {
+          "label": "D289 (Catalytic active-site aspartate 2)",
+          "short_name": "Active site D289",
+          "canonical_pos": 289,
+          "wt_aa": "D",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Peptidase A1 catalytic domain",
+          "plddt": 98.31,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.1,
+          "global_pae": 6.4,
+          "ca_neighbors_10A": 26,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.199,
+          "exp_pdb_id": "1SGZ",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 292,
+              "aa": "T",
+              "label": "T292",
+              "min_dist_angstrom": 2.613,
+              "plddt": 95.5
+            },
+            {
+              "resnum": 291,
+              "aa": "G",
+              "label": "G291",
+              "min_dist_angstrom": 2.841,
+              "plddt": 95.8
+            },
+            {
+              "resnum": 394,
+              "aa": "M",
+              "label": "M394",
+              "min_dist_angstrom": 3.048,
+              "plddt": 98.8
+            },
+            {
+              "resnum": 93,
+              "aa": "D",
+              "label": "D93",
+              "min_dist_angstrom": 3.244,
+              "plddt": 98.3
+            },
+            {
+              "resnum": 94,
+              "aa": "T",
+              "label": "T94",
+              "min_dist_angstrom": 3.253,
+              "plddt": 98.6
+            },
+            {
+              "resnum": 95,
+              "aa": "G",
+              "label": "G95",
+              "min_dist_angstrom": 3.294,
+              "plddt": 96.7
+            },
+            {
+              "resnum": 395,
+              "aa": "G",
+              "label": "G395",
+              "min_dist_angstrom": 3.32,
+              "plddt": 98.1
+            },
+            {
+              "resnum": 393,
+              "aa": "V",
+              "label": "V393",
+              "min_dist_angstrom": 3.488,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 396,
+              "aa": "A",
+              "label": "A396",
+              "min_dist_angstrom": 3.709,
+              "plddt": 98.0
+            },
+            {
+              "resnum": 399,
+              "aa": "M",
+              "label": "M399",
+              "min_dist_angstrom": 3.954,
+              "plddt": 98.8
+            },
+            {
+              "resnum": 287,
+              "aa": "I",
+              "label": "I287",
+              "min_dist_angstrom": 3.981,
+              "plddt": 98.6
+            }
+          ],
+          "n_contacts_4_5A": 11,
+          "clinical_effect": "Second catalytic aspartate facing D93 across the deep substrate groove where APP's Swedish (K670N/M671L) and Icelandic (A673T) sites dock.",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "Signal and propeptide",
+          "start": 1,
+          "end": 45,
+          "kind": "signal"
+        },
+        {
+          "name": "Peptidase A1 catalytic domain",
+          "start": 75,
+          "end": 416,
+          "kind": "ordered"
+        },
+        {
+          "name": "Juxtamembrane stalk",
+          "start": 417,
+          "end": 457,
+          "kind": "disordered"
+        },
+        {
+          "name": "Transmembrane helix",
+          "start": 458,
+          "end": 478,
+          "kind": "transmembrane"
+        },
+        {
+          "name": "Cytosolic trafficking tail",
+          "start": 479,
+          "end": 501,
+          "kind": "disordered"
+        }
+      ]
+    },
+    {
+      "slug": "bin1",
+      "gene": "BIN1",
+      "uniprot": "O00499",
+      "full_name": "Bridging integrator 1 (Amphiphysin II)",
+      "axis": "Lipid transport and endocytosis",
+      "afdb_version": 6,
+      "sequence_length": 593,
+      "mean_plddt": 66.66,
+      "median_plddt": 76.75,
+      "plddt_iqr": [
+        36.5,
+        94.1
+      ],
+      "plddt_bands": {
+        "very_high_pct": 35.8,
+        "confident_pct": 18.0,
+        "low_pct": 5.1,
+        "very_low_pct": 41.1
+      },
+      "pae_stats": {
+        "mean_global_pae": 23.56,
+        "mean_local_pae_15": 7.05,
+        "mean_long_range_pae_50": 25.49,
+        "mean_intra_ordered_pae": 7.92,
+        "mean_inter_ordered_pae": 26.91,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "N-terminal BAR membrane-bending domain",
+            "domain_b": "C-terminal SH3 tau-binding domain",
+            "mean_inter_pae": 26.91
+          }
+        ],
+        "domains": [
+          {
+            "name": "N-terminal BAR membrane-bending domain",
+            "start": 29,
+            "end": 276,
+            "kind": "ordered",
+            "mean_intra_pae": 8.29
+          },
+          {
+            "name": "Disordered CLAP endocytosis linker",
+            "start": 277,
+            "end": 519,
+            "kind": "disordered",
+            "mean_intra_pae": 26.59
+          },
+          {
+            "name": "C-terminal SH3 tau-binding domain",
+            "start": 520,
+            "end": 593,
+            "kind": "ordered",
+            "mean_intra_pae": 3.68
+          }
+        ]
+      },
+      "plain_summary": "The second-strongest genetic risk locus for late-onset Alzheimer's after APOE. Shapes endosomal membranes where APP is processed and binds tau directly through its C-terminal SH3 domain.",
+      "structural_lesson": "Two folded islands: AlphaFold draws the curved N-terminal BAR domain and the C-terminal SH3 domain with good local confidence and flags the roughly 240-residue linker between them as disordered, with high inter-domain PAE. Careful: after one global fit the BAR domain is about 3 A RMSD from the crystal (its local geometry is fine, LDDT 94) because the crescent is bent a little differently.",
+      "primary_experiment": {
+        "pdb_id": "2FIC",
+        "label": "Human BIN1 BAR domain (X-ray, 2.0 A)",
+        "role": "primary",
+        "note": "Crystal structure of the crescent-shaped helical BAR dimerization and membrane-bending domain.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 1.99,
+        "chain_id": "B",
+        "n_models": 1,
+        "matched_residues": 201,
+        "af_span": [
+          40,
+          271
+        ],
+        "sequence_identity_pct": 100.0,
+        "rmsd_all": 3.32,
+        "rmsd_ci_95": [
+          1.044,
+          5.469
+        ],
+        "rmsd_ci_95_residue_iid": [
+          2.188,
+          4.361
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 1.413,
+        "rmsd_confident_ci_95": [
+          0.922,
+          1.79
+        ],
+        "n_confident_matched": 190,
+        "rmsd_very_high_plddt90": 1.251,
+        "n_very_high_matched": 179,
+        "median_error_angstrom": 0.817,
+        "median_error_ci_95": [
+          0.615,
+          1.811
+        ],
+        "tm_score": 0.939,
+        "tm_score_rmsd_fit_lower_bound": 0.906,
+        "gdt_ts": 81.47,
+        "lddt_ca": 93.74,
+        "frac_within_2A_pct": 76.6,
+        "mean_plddt_matched": 93.41,
+        "spearman_plddt_vs_error": -0.735
+      },
+      "secondary_experiments": [
+        {
+          "pdb_id": "1MV0",
+          "label": "Human BIN1 SH3 domain (Solution NMR)",
+          "role": "secondary_domain",
+          "note": "Solution NMR structure of the BIN1 SH3 domain bound to a c-Myc peptide (first of 20 models used). The SH3 domain is also reported to bind tau, but this entry does not contain tau.",
+          "method": "SOLUTION NMR",
+          "resolution_angstrom": null,
+          "chain_id": "B",
+          "n_models": 20,
+          "matched_residues": 81,
+          "af_span": [
+            513,
+            593
+          ],
+          "sequence_identity_pct": 98.77,
+          "rmsd_all": 2.449,
+          "rmsd_ci_95": [
+            1.405,
+            2.515
+          ],
+          "rmsd_ci_95_residue_iid": [
+            1.663,
+            3.283
+          ],
+          "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+          "substitutions_vs_canonical": [
+            {
+              "canonical_pos": 576,
+              "af_aa": "E",
+              "exp_aa": "K"
+            }
+          ],
+          "nmr_model_used": 1,
+          "rmsd_confident_plddt70": 1.65,
+          "rmsd_confident_ci_95": [
+            1.402,
+            1.979
+          ],
+          "n_confident_matched": 78,
+          "rmsd_very_high_plddt90": 1.055,
+          "n_very_high_matched": 31,
+          "median_error_angstrom": 1.259,
+          "median_error_ci_95": [
+            0.996,
+            1.418
+          ],
+          "tm_score": 0.838,
+          "tm_score_rmsd_fit_lower_bound": 0.807,
+          "gdt_ts": 76.54,
+          "lddt_ca": 80.97,
+          "frac_within_2A_pct": 79.0,
+          "mean_plddt_matched": 85.47,
+          "spearman_plddt_vs_error": -0.518
+        }
+      ],
+      "variants": [
+        {
+          "label": "D151N (BAR domain, centronuclear myopathy, rs121909274)",
+          "short_name": "D151N (myopathy)",
+          "canonical_pos": 151,
+          "wt_aa": "D",
+          "mut_aa": "N",
+          "category": "functional",
+          "domain": "N-terminal BAR membrane-bending domain",
+          "plddt": 93.06,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.14,
+          "global_pae": 17.23,
+          "ca_neighbors_10A": 22,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 2.195,
+          "exp_pdb_id": "2FIC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 39,
+              "aa": "T",
+              "label": "T39",
+              "min_dist_angstrom": 2.629,
+              "plddt": 76.9
+            },
+            {
+              "resnum": 147,
+              "aa": "L",
+              "label": "L147",
+              "min_dist_angstrom": 2.858,
+              "plddt": 93.5
+            },
+            {
+              "resnum": 155,
+              "aa": "H",
+              "label": "H155",
+              "min_dist_angstrom": 2.882,
+              "plddt": 88.7
+            },
+            {
+              "resnum": 31,
+              "aa": "Q",
+              "label": "Q31",
+              "min_dist_angstrom": 2.95,
+              "plddt": 78.6
+            },
+            {
+              "resnum": 154,
+              "aa": "R",
+              "label": "R154",
+              "min_dist_angstrom": 3.319,
+              "plddt": 92.6
+            },
+            {
+              "resnum": 153,
+              "aa": "A",
+              "label": "A153",
+              "min_dist_angstrom": 3.431,
+              "plddt": 92.2
+            },
+            {
+              "resnum": 148,
+              "aa": "V",
+              "label": "V148",
+              "min_dist_angstrom": 3.479,
+              "plddt": 92.0
+            },
+            {
+              "resnum": 149,
+              "aa": "D",
+              "label": "D149",
+              "min_dist_angstrom": 3.557,
+              "plddt": 92.1
+            },
+            {
+              "resnum": 38,
+              "aa": "E",
+              "label": "E38",
+              "min_dist_angstrom": 3.938,
+              "plddt": 76.8
+            },
+            {
+              "resnum": 27,
+              "aa": "E",
+              "label": "E27",
+              "min_dist_angstrom": 4.145,
+              "plddt": 77.9
+            },
+            {
+              "resnum": 37,
+              "aa": "D",
+              "label": "D37",
+              "min_dist_angstrom": 4.287,
+              "plddt": 70.6
+            }
+          ],
+          "n_contacts_4_5A": 11,
+          "clinical_effect": "NOT an Alzheimer's variant. Recessive mutation that causes centronuclear myopathy, a muscle disease, by cutting the BAR domain's ability to tubulate membranes. Shown only to mark where the membrane-binding surface of the BAR domain sits.",
+          "numbering_note": ""
+        },
+        {
+          "label": "R154Q (BAR domain, centronuclear myopathy, rs267606681)",
+          "short_name": "R154Q (myopathy)",
+          "canonical_pos": 154,
+          "wt_aa": "R",
+          "mut_aa": "Q",
+          "category": "functional",
+          "domain": "N-terminal BAR membrane-bending domain",
+          "plddt": 92.62,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.33,
+          "global_pae": 17.13,
+          "ca_neighbors_10A": 20,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 2.547,
+          "exp_pdb_id": "2FIC",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 150,
+              "aa": "Y",
+              "label": "Y150",
+              "min_dist_angstrom": 2.875,
+              "plddt": 93.9
+            },
+            {
+              "resnum": 158,
+              "aa": "E",
+              "label": "E158",
+              "min_dist_angstrom": 2.899,
+              "plddt": 89.4
+            },
+            {
+              "resnum": 37,
+              "aa": "D",
+              "label": "D37",
+              "min_dist_angstrom": 2.961,
+              "plddt": 70.6
+            },
+            {
+              "resnum": 157,
+              "aa": "Y",
+              "label": "Y157",
+              "min_dist_angstrom": 3.268,
+              "plddt": 90.2
+            },
+            {
+              "resnum": 152,
+              "aa": "S",
+              "label": "S152",
+              "min_dist_angstrom": 3.315,
+              "plddt": 90.5
+            },
+            {
+              "resnum": 151,
+              "aa": "D",
+              "label": "D151",
+              "min_dist_angstrom": 3.319,
+              "plddt": 93.1
+            },
+            {
+              "resnum": 156,
+              "aa": "H",
+              "label": "H156",
+              "min_dist_angstrom": 3.326,
+              "plddt": 89.5
+            },
+            {
+              "resnum": 209,
+              "aa": "L",
+              "label": "L209",
+              "min_dist_angstrom": 3.639,
+              "plddt": 94.7
+            }
+          ],
+          "n_contacts_4_5A": 8,
+          "clinical_effect": "NOT an Alzheimer's variant. Recessive mutation that causes centronuclear myopathy and impairs membrane tubulation. Shown only to mark the lipid-facing surface of the BAR domain.",
+          "numbering_note": ""
+        },
+        {
+          "label": "K575 (SH3 tau and DNM2 interaction region)",
+          "short_name": "SH3 K575",
+          "canonical_pos": 575,
+          "wt_aa": "K",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "C-terminal SH3 tau-binding domain",
+          "plddt": 78.88,
+          "plddt_band": "confident",
+          "local_pae_10": 4.81,
+          "global_pae": 24.87,
+          "ca_neighbors_10A": 16,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 2.31,
+          "exp_pdb_id": "1MV0",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 516,
+              "aa": "D",
+              "label": "D516",
+              "min_dist_angstrom": 2.707,
+              "plddt": 75.5
+            },
+            {
+              "resnum": 571,
+              "aa": "W",
+              "label": "W571",
+              "min_dist_angstrom": 2.953,
+              "plddt": 88.3
+            },
+            {
+              "resnum": 573,
+              "aa": "Q",
+              "label": "Q573",
+              "min_dist_angstrom": 3.748,
+              "plddt": 81.2
+            },
+            {
+              "resnum": 577,
+              "aa": "L",
+              "label": "L577",
+              "min_dist_angstrom": 3.865,
+              "plddt": 77.2
+            },
+            {
+              "resnum": 570,
+              "aa": "D",
+              "label": "D570",
+              "min_dist_angstrom": 3.962,
+              "plddt": 86.8
+            }
+          ],
+          "n_contacts_4_5A": 5,
+          "clinical_effect": "Located inside the folded C-terminal SH3 domain that binds the proline-rich region of tau and dynamin-2 (DNM2).",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "N-terminal BAR membrane-bending domain",
+          "start": 29,
+          "end": 276,
+          "kind": "ordered"
+        },
+        {
+          "name": "Disordered CLAP endocytosis linker",
+          "start": 277,
+          "end": 519,
+          "kind": "disordered"
+        },
+        {
+          "name": "C-terminal SH3 tau-binding domain",
+          "start": 520,
+          "end": 593,
+          "kind": "ordered"
+        }
+      ]
+    },
+    {
+      "slug": "cd33",
+      "gene": "CD33",
+      "uniprot": "P20138",
+      "full_name": "Myeloid cell surface antigen CD33 (Siglec-3)",
+      "axis": "Microglial innate immunity",
+      "afdb_version": 6,
+      "sequence_length": 364,
+      "mean_plddt": 77.43,
+      "median_plddt": 92.84,
+      "plddt_iqr": [
+        50.6,
+        96.1
+      ],
+      "plddt_bands": {
+        "very_high_pct": 56.6,
+        "confident_pct": 8.5,
+        "low_pct": 11.5,
+        "very_low_pct": 23.4
+      },
+      "pae_stats": {
+        "mean_global_pae": 19.18,
+        "mean_local_pae_15": 6.18,
+        "mean_long_range_pae_50": 22.01,
+        "mean_intra_ordered_pae": 2.98,
+        "mean_inter_ordered_pae": 13.29,
+        "inter_domain_pairs": [
+          {
+            "domain_a": "Ig-like V-set sialic-acid domain",
+            "domain_b": "Ig-like C2-set domain",
+            "mean_inter_pae": 5.94
+          },
+          {
+            "domain_a": "Ig-like V-set sialic-acid domain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 28.82
+          },
+          {
+            "domain_a": "Ig-like C2-set domain",
+            "domain_b": "Transmembrane helix",
+            "mean_inter_pae": 29.05
+          }
+        ],
+        "domains": [
+          {
+            "name": "Signal peptide",
+            "start": 1,
+            "end": 17,
+            "kind": "signal",
+            "mean_intra_pae": 10.4
+          },
+          {
+            "name": "Ig-like V-set sialic-acid domain",
+            "start": 19,
+            "end": 135,
+            "kind": "ordered",
+            "mean_intra_pae": 2.96
+          },
+          {
+            "name": "Ig-like C2-set domain",
+            "start": 145,
+            "end": 228,
+            "kind": "ordered",
+            "mean_intra_pae": 2.84
+          },
+          {
+            "name": "Transmembrane helix",
+            "start": 260,
+            "end": 282,
+            "kind": "transmembrane",
+            "mean_intra_pae": 5.33
+          },
+          {
+            "name": "Disordered cytoplasmic ITIM tail",
+            "start": 283,
+            "end": 364,
+            "kind": "disordered",
+            "mean_intra_pae": 22.41
+          }
+        ]
+      },
+      "plain_summary": "An inhibitory brake on microglia that acts opposite to TREM2: when CD33 binds sialic-acid sugars, it dampens amyloid-beta cleanup. Protective Alzheimer's variants reduce full-length CD33 expression, releasing the brake.",
+      "structural_lesson": "Shows two cleanly folded Ig-like ectodomains (V-set and C2-set) that match the 2.24 A X-ray structure (5IHB) closely, paired with a disordered cytoplasmic signaling tail carrying the inhibitory ITIM phosphorylation site.",
+      "primary_experiment": {
+        "pdb_id": "5IHB",
+        "label": "Human CD33 two-domain ectodomain (X-ray, 2.24 A)",
+        "role": "primary",
+        "note": "Crystal structure covering both the sialic-acid binding V-set domain and the C2-set domain.",
+        "method": "X-RAY DIFFRACTION",
+        "resolution_angstrom": 2.24,
+        "chain_id": "B",
+        "n_models": 1,
+        "matched_residues": 214,
+        "af_span": [
+          19,
+          232
+        ],
+        "sequence_identity_pct": 98.6,
+        "rmsd_all": 0.985,
+        "rmsd_ci_95": [
+          0.583,
+          1.315
+        ],
+        "rmsd_ci_95_residue_iid": [
+          0.77,
+          1.194
+        ],
+        "ci_method": "moving-block bootstrap over consecutive matched residues (block length 15), 1000 resamples",
+        "substitutions_vs_canonical": [
+          {
+            "canonical_pos": 19,
+            "af_aa": "P",
+            "exp_aa": "T"
+          },
+          {
+            "canonical_pos": 20,
+            "af_aa": "N",
+            "exp_aa": "G"
+          },
+          {
+            "canonical_pos": 69,
+            "af_aa": "R",
+            "exp_aa": "G"
+          }
+        ],
+        "nmr_model_used": null,
+        "rmsd_confident_plddt70": 0.985,
+        "rmsd_confident_ci_95": [
+          0.583,
+          1.315
+        ],
+        "n_confident_matched": 214,
+        "rmsd_very_high_plddt90": 0.662,
+        "n_very_high_matched": 198,
+        "median_error_angstrom": 0.541,
+        "median_error_ci_95": [
+          0.421,
+          0.707
+        ],
+        "tm_score": 0.974,
+        "tm_score_rmsd_fit_lower_bound": 0.974,
+        "gdt_ts": 94.63,
+        "lddt_ca": 95.59,
+        "frac_within_2A_pct": 96.7,
+        "mean_plddt_matched": 94.75,
+        "spearman_plddt_vs_error": -0.42
+      },
+      "secondary_experiments": [],
+      "variants": [
+        {
+          "label": "A14V (Protective exon-2 skipping locus, rs12459419)",
+          "short_name": "A14V (Protective)",
+          "canonical_pos": 14,
+          "wt_aa": "A",
+          "mut_aa": "V",
+          "category": "protective",
+          "domain": "Signal peptide",
+          "plddt": 42.31,
+          "plddt_band": "very_low",
+          "local_pae_10": 10.9,
+          "global_pae": 27.61,
+          "ca_neighbors_10A": 6,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 16,
+              "aa": "A",
+              "label": "A16",
+              "min_dist_angstrom": 3.125,
+              "plddt": 46.3
+            },
+            {
+              "resnum": 12,
+              "aa": "A",
+              "label": "A12",
+              "min_dist_angstrom": 3.987,
+              "plddt": 39.8
+            }
+          ],
+          "n_contacts_4_5A": 2,
+          "clinical_effect": "Common protective Alzheimer's polymorphism in the signal peptide that promotes skipping of exon 2, removing the entire sialic-acid binding V-set domain and boosting microglial amyloid clearance.",
+          "numbering_note": ""
+        },
+        {
+          "label": "R69G (V-set missense variant, rs2455069)",
+          "short_name": "R69G",
+          "canonical_pos": 69,
+          "wt_aa": "R",
+          "mut_aa": "G",
+          "category": "risk",
+          "domain": "Ig-like V-set sialic-acid domain",
+          "plddt": 95.5,
+          "plddt_band": "very_high",
+          "local_pae_10": 2.62,
+          "global_pae": 13.73,
+          "ca_neighbors_10A": 7,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": 0.484,
+          "exp_pdb_id": "5IHB",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 66,
+              "aa": "I",
+              "label": "I66",
+              "min_dist_angstrom": 2.856,
+              "plddt": 97.0
+            },
+            {
+              "resnum": 67,
+              "aa": "I",
+              "label": "I67",
+              "min_dist_angstrom": 3.391,
+              "plddt": 96.1
+            },
+            {
+              "resnum": 71,
+              "aa": "S",
+              "label": "S71",
+              "min_dist_angstrom": 3.931,
+              "plddt": 97.8
+            }
+          ],
+          "n_contacts_4_5A": 3,
+          "clinical_effect": "Common surface missense polymorphism in the V-set domain investigated in Alzheimer's and late-life cognitive decline cohorts.",
+          "numbering_note": ""
+        },
+        {
+          "label": "R119 (Essential sialic-acid binding site)",
+          "short_name": "Sialic site R119",
+          "canonical_pos": 119,
+          "wt_aa": "R",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Ig-like V-set sialic-acid domain",
+          "plddt": 97.5,
+          "plddt_band": "very_high",
+          "local_pae_10": 1.29,
+          "global_pae": 11.88,
+          "ca_neighbors_10A": 19,
+          "burial_class": "Buried core",
+          "exp_ca_error_angstrom": 0.33,
+          "exp_pdb_id": "5IHB",
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 121,
+              "aa": "E",
+              "label": "E121",
+              "min_dist_angstrom": 2.747,
+              "plddt": 95.8
+            },
+            {
+              "resnum": 59,
+              "aa": "Y",
+              "label": "Y59",
+              "min_dist_angstrom": 2.772,
+              "plddt": 98.1
+            },
+            {
+              "resnum": 128,
+              "aa": "S",
+              "label": "S128",
+              "min_dist_angstrom": 2.983,
+              "plddt": 96.4
+            },
+            {
+              "resnum": 127,
+              "aa": "Y",
+              "label": "Y127",
+              "min_dist_angstrom": 3.303,
+              "plddt": 94.9
+            },
+            {
+              "resnum": 126,
+              "aa": "K",
+              "label": "K126",
+              "min_dist_angstrom": 3.386,
+              "plddt": 94.2
+            },
+            {
+              "resnum": 58,
+              "aa": "G",
+              "label": "G58",
+              "min_dist_angstrom": 3.444,
+              "plddt": 97.7
+            },
+            {
+              "resnum": 67,
+              "aa": "I",
+              "label": "I67",
+              "min_dist_angstrom": 3.465,
+              "plddt": 96.1
+            },
+            {
+              "resnum": 61,
+              "aa": "F",
+              "label": "F61",
+              "min_dist_angstrom": 3.908,
+              "plddt": 98.4
+            },
+            {
+              "resnum": 57,
+              "aa": "H",
+              "label": "H57",
+              "min_dist_angstrom": 3.942,
+              "plddt": 97.1
+            },
+            {
+              "resnum": 117,
+              "aa": "F",
+              "label": "F117",
+              "min_dist_angstrom": 4.038,
+              "plddt": 97.9
+            }
+          ],
+          "n_contacts_4_5A": 10,
+          "clinical_effect": "Conserved arginine required for sialic-acid ligand recognition inside the V-set pocket. Whether blocking it helps in people is an open research question.",
+          "numbering_note": ""
+        },
+        {
+          "label": "Y340 (Inhibitory ITIM signaling motif)",
+          "short_name": "ITIM Y340",
+          "canonical_pos": 340,
+          "wt_aa": "Y",
+          "mut_aa": "",
+          "category": "functional",
+          "domain": "Disordered cytoplasmic ITIM tail",
+          "plddt": 59.94,
+          "plddt_band": "low",
+          "local_pae_10": 6.43,
+          "global_pae": 27.91,
+          "ca_neighbors_10A": 6,
+          "burial_class": "Surface exposed",
+          "exp_ca_error_angstrom": null,
+          "exp_pdb_id": null,
+          "heavy_atom_contacts_4_5A": [
+            {
+              "resnum": 338,
+              "aa": "L",
+              "label": "L338",
+              "min_dist_angstrom": 3.438,
+              "plddt": 53.9
+            },
+            {
+              "resnum": 342,
+              "aa": "S",
+              "label": "S342",
+              "min_dist_angstrom": 3.711,
+              "plddt": 47.6
+            }
+          ],
+          "n_contacts_4_5A": 2,
+          "clinical_effect": "Phosphorylation site in the disordered cytoplasmic tail that recruits SHP-1 phosphatase to suppress microglial phagocytosis.",
+          "numbering_note": ""
+        }
+      ],
+      "domains": [
+        {
+          "name": "Signal peptide",
+          "start": 1,
+          "end": 17,
+          "kind": "signal"
+        },
+        {
+          "name": "Ig-like V-set sialic-acid domain",
+          "start": 19,
+          "end": 135,
+          "kind": "ordered"
+        },
+        {
+          "name": "Ig-like C2-set domain",
+          "start": 145,
+          "end": 228,
+          "kind": "ordered"
+        },
+        {
+          "name": "Transmembrane helix",
+          "start": 260,
+          "end": 282,
+          "kind": "transmembrane"
+        },
+        {
+          "name": "Disordered cytoplasmic ITIM tail",
+          "start": 283,
+          "end": 364,
+          "kind": "disordered"
+        }
+      ]
+    }
+  ],
+  "mutant_comparisons": [
+    {
+      "title": "APOE3 (1NFN) vs APOE4 (1GS9): side chains around Cys112Arg",
+      "wt_pdb": "1NFN",
+      "mut_pdb": "1GS9",
+      "wt_resolution_angstrom": 1.8,
+      "mut_resolution_angstrom": 1.7,
+      "replicate_check": {
+        "wt_chains_used": [
+          "A"
+        ],
+        "mut_chains_used": [
+          "A"
+        ],
+        "n_wt_chains": 1,
+        "n_mut_chains": 1,
+        "usable": false,
+        "note": "Each entry has one chain, so differences cannot be compared with chain-to-chain noise. Treat shifts under about 0.5 A as within coordinate error (resolution 1.7 to 3.0 A)."
+      },
+      "focus_canonical_pos": 130,
+      "matched_common_residues": 132,
+      "global_backbone_rmsd_angstrom": 0.726,
+      "global_backbone_rmsd_ci_95": [
+        0.488,
+        0.734
+      ],
+      "max_shift_within_25_res": {
+        "canonical_pos": 142,
+        "label": "A142",
+        "ca_shift_angstrom": 1.523
+      },
+      "watched_residue_shifts": [
+        {
+          "canonical_pos": 79,
+          "wt_aa": "R",
+          "label": "R79",
+          "ca_shift_angstrom": 0.537
+        },
+        {
+          "canonical_pos": 127,
+          "wt_aa": "E",
+          "label": "E127",
+          "ca_shift_angstrom": 0.496
+        },
+        {
+          "canonical_pos": 130,
+          "wt_aa": "C",
+          "label": "C130",
+          "ca_shift_angstrom": 0.687
+        },
+        {
+          "canonical_pos": 172,
+          "wt_aa": "D",
+          "label": "D172",
+          "ca_shift_angstrom": 0.26
+        },
+        {
+          "canonical_pos": 176,
+          "wt_aa": "R",
+          "label": "R176",
+          "ca_shift_angstrom": 0.376
+        }
+      ],
+      "watched_pair_distances": [
+        {
+          "pair": "Pos 130 (mature 112) to Glu127 (mature E109)",
+          "wt_min_dist_angstrom": 3.27,
+          "mut_min_dist_angstrom": 2.76,
+          "delta_angstrom": -0.51
+        },
+        {
+          "pair": "Arg79 (mature R61) to Glu127 (mature E109)",
+          "wt_min_dist_angstrom": 3.53,
+          "mut_min_dist_angstrom": 5.98,
+          "delta_angstrom": 2.45
+        },
+        {
+          "pair": "Pos 130 (mature 112) to Arg79 (mature R61)",
+          "wt_min_dist_angstrom": 4.28,
+          "mut_min_dist_angstrom": 3.89,
+          "delta_angstrom": -0.39
+        }
+      ],
+      "wt_contact_count_4_5A": 9,
+      "mut_contact_count_4_5A": 10,
+      "lost_contacts": [],
+      "gained_contacts": [
+        {
+          "canonical_pos": 82,
+          "label": "M82",
+          "dist_angstrom": 4.146
+        }
+      ],
+      "shared_contacts": [
+        {
+          "canonical_pos": 75,
+          "label": "T75",
+          "wt_dist": 3.964,
+          "mut_dist": 3.506,
+          "delta": -0.458
+        },
+        {
+          "canonical_pos": 78,
+          "label": "L78",
+          "wt_dist": 3.846,
+          "mut_dist": 4.401,
+          "delta": 0.555
+        },
+        {
+          "canonical_pos": 79,
+          "label": "R79",
+          "wt_dist": 4.284,
+          "mut_dist": 3.895,
+          "delta": -0.389
+        },
+        {
+          "canonical_pos": 126,
+          "label": "M126",
+          "wt_dist": 3.268,
+          "mut_dist": 3.109,
+          "delta": -0.159
+        },
+        {
+          "canonical_pos": 127,
+          "label": "E127",
+          "wt_dist": 3.268,
+          "mut_dist": 2.757,
+          "delta": -0.511
+        },
+        {
+          "canonical_pos": 128,
+          "label": "D128",
+          "wt_dist": 3.347,
+          "mut_dist": 3.345,
+          "delta": -0.002
+        },
+        {
+          "canonical_pos": 132,
+          "label": "R132",
+          "wt_dist": 3.155,
+          "mut_dist": 3.247,
+          "delta": 0.092
+        },
+        {
+          "canonical_pos": 133,
+          "label": "L133",
+          "wt_dist": 2.989,
+          "mut_dist": 3.073,
+          "delta": 0.084
+        },
+        {
+          "canonical_pos": 134,
+          "label": "V134",
+          "wt_dist": 2.772,
+          "mut_dist": 2.93,
+          "delta": 0.158
+        }
+      ],
+      "scientific_note": "The four-helix backbone is almost the same in both crystals. The side chain of Arg79 (mature R61) sits farther from Glu127 (mature E109) in the APOE4 crystal, which fits the long-standing idea that Arg61 is more exposed in APOE4. This is one crystal per isoform and these fragments lack the C-terminal domain, so it is a clue about the local neighbourhood, not a measurement of what APOE4 does in the full protein. AlphaFold monomer predictions are not designed to reproduce this switch."
+    },
+    {
+      "title": "APOE3 (1NFN) vs APOE2 (1LE2): no measurable rearrangement at this resolution",
+      "wt_pdb": "1NFN",
+      "mut_pdb": "1LE2",
+      "wt_resolution_angstrom": 1.8,
+      "mut_resolution_angstrom": 3.0,
+      "replicate_check": {
+        "wt_chains_used": [
+          "A"
+        ],
+        "mut_chains_used": [
+          "A"
+        ],
+        "n_wt_chains": 1,
+        "n_mut_chains": 1,
+        "usable": false,
+        "note": "Each entry has one chain, so differences cannot be compared with chain-to-chain noise. Treat shifts under about 0.5 A as within coordinate error (resolution 1.7 to 3.0 A)."
+      },
+      "focus_canonical_pos": 176,
+      "matched_common_residues": 132,
+      "global_backbone_rmsd_angstrom": 0.602,
+      "global_backbone_rmsd_ci_95": [
+        0.432,
+        0.675
+      ],
+      "max_shift_within_25_res": {
+        "canonical_pos": 182,
+        "label": "A182",
+        "ca_shift_angstrom": 2.251
+      },
+      "watched_residue_shifts": [
+        {
+          "canonical_pos": 130,
+          "wt_aa": "C",
+          "label": "C130",
+          "ca_shift_angstrom": 0.037
+        },
+        {
+          "canonical_pos": 168,
+          "wt_aa": "R",
+          "label": "R168",
+          "ca_shift_angstrom": 0.218
+        },
+        {
+          "canonical_pos": 172,
+          "wt_aa": "D",
+          "label": "D172",
+          "ca_shift_angstrom": 0.24
+        },
+        {
+          "canonical_pos": 176,
+          "wt_aa": "R",
+          "label": "R176",
+          "ca_shift_angstrom": 0.598
+        }
+      ],
+      "watched_pair_distances": [
+        {
+          "pair": "Pos 176 (mature 158) to Asp172 (mature D154)",
+          "wt_min_dist_angstrom": 2.89,
+          "mut_min_dist_angstrom": 3.08,
+          "delta_angstrom": 0.18
+        },
+        {
+          "pair": "Asp172 (mature D154) to Arg168 (mature R150)",
+          "wt_min_dist_angstrom": 2.98,
+          "mut_min_dist_angstrom": 2.82,
+          "delta_angstrom": -0.16
+        }
+      ],
+      "wt_contact_count_4_5A": 9,
+      "mut_contact_count_4_5A": 9,
+      "lost_contacts": [],
+      "gained_contacts": [],
+      "shared_contacts": [
+        {
+          "canonical_pos": 114,
+          "label": "E114",
+          "wt_dist": 3.901,
+          "mut_dist": 4.461,
+          "delta": 0.56
+        },
+        {
+          "canonical_pos": 115,
+          "label": "L115",
+          "wt_dist": 3.947,
+          "mut_dist": 3.609,
+          "delta": -0.338
+        },
+        {
+          "canonical_pos": 118,
+          "label": "A118",
+          "wt_dist": 3.887,
+          "mut_dist": 4.001,
+          "delta": 0.114
+        },
+        {
+          "canonical_pos": 172,
+          "label": "D172",
+          "wt_dist": 2.893,
+          "mut_dist": 3.076,
+          "delta": 0.183
+        },
+        {
+          "canonical_pos": 173,
+          "label": "L173",
+          "wt_dist": 3.39,
+          "mut_dist": 2.939,
+          "delta": -0.451
+        },
+        {
+          "canonical_pos": 174,
+          "label": "Q174",
+          "wt_dist": 3.316,
+          "mut_dist": 3.546,
+          "delta": 0.23
+        },
+        {
+          "canonical_pos": 178,
+          "label": "A178",
+          "wt_dist": 3.263,
+          "mut_dist": 2.964,
+          "delta": -0.299
+        },
+        {
+          "canonical_pos": 179,
+          "label": "V179",
+          "wt_dist": 2.937,
+          "mut_dist": 3.082,
+          "delta": 0.145
+        },
+        {
+          "canonical_pos": 180,
+          "label": "Y180",
+          "wt_dist": 2.842,
+          "mut_dist": 2.755,
+          "delta": -0.087
+        }
+      ],
+      "scientific_note": "Position 176 (mature 158) is Arg in APOE3 and Cys in APOE2. The APOE2 crystal is only 3.0 A resolution, and the distances measured here change by well under half an Angstrom, which is inside coordinate error. These two crystals therefore do NOT show a rearranged Asp172 (mature D154) salt bridge. Claims about that rearrangement come from other work and are not tested here."
+    },
+    {
+      "title": "TREM2 WT (5UD7) vs R47H (5UD8): CDR2 loop sits elsewhere",
+      "wt_pdb": "5UD7",
+      "mut_pdb": "5UD8",
+      "wt_resolution_angstrom": 2.2,
+      "mut_resolution_angstrom": 1.8,
+      "replicate_check": {
+        "wt_chains_used": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "mut_chains_used": [
+          "A",
+          "B"
+        ],
+        "n_wt_chains": 6,
+        "n_mut_chains": 2,
+        "usable": true,
+        "wt_vs_wt": {
+          "n_pairs": 15,
+          "global_rmsd_range": [
+            0.23,
+            0.63
+          ],
+          "ca_shift_range": {
+            "47": [
+              0.07,
+              0.24
+            ],
+            "71": [
+              0.11,
+              0.56
+            ]
+          }
+        },
+        "mut_vs_mut": {
+          "n_pairs": 1,
+          "global_rmsd_range": [
+            0.64,
+            0.64
+          ],
+          "ca_shift_range": {
+            "47": [
+              0.21,
+              0.21
+            ],
+            "71": [
+              0.85,
+              0.85
+            ]
+          }
+        },
+        "wt_vs_mut": {
+          "n_pairs": 12,
+          "global_rmsd_range": [
+            2.45,
+            2.73
+          ],
+          "ca_shift_range": {
+            "47": [
+              0.44,
+              1.04
+            ],
+            "71": [
+              9.79,
+              10.77
+            ]
+          }
+        },
+        "pair_distance_range_wt_chains": {
+          "47-65": [
+            2.81,
+            3.07
+          ],
+          "47-68": [
+            3.04,
+            3.65
+          ],
+          "47-70": [
+            4.0,
+            4.4
+          ]
+        },
+        "pair_distance_range_mut_chains": {
+          "47-65": [
+            5.91,
+            5.92
+          ],
+          "47-68": [
+            4.84,
+            4.89
+          ],
+          "47-70": [
+            7.89,
+            7.93
+          ]
+        }
+      },
+      "focus_canonical_pos": 47,
+      "matched_common_residues": 104,
+      "global_backbone_rmsd_angstrom": 2.651,
+      "global_backbone_rmsd_ci_95": [
+        1.152,
+        4.293
+      ],
+      "max_shift_within_25_res": {
+        "canonical_pos": 71,
+        "label": "L71",
+        "ca_shift_angstrom": 9.788
+      },
+      "watched_residue_shifts": [
+        {
+          "canonical_pos": 47,
+          "wt_aa": "R",
+          "label": "R47",
+          "ca_shift_angstrom": 1.014
+        },
+        {
+          "canonical_pos": 62,
+          "wt_aa": "R",
+          "label": "R62",
+          "ca_shift_angstrom": 0.74
+        },
+        {
+          "canonical_pos": 66,
+          "wt_aa": "T",
+          "label": "T66",
+          "ca_shift_angstrom": 1.254
+        },
+        {
+          "canonical_pos": 67,
+          "wt_aa": "H",
+          "label": "H67",
+          "ca_shift_angstrom": 2.341
+        },
+        {
+          "canonical_pos": 68,
+          "wt_aa": "N",
+          "label": "N68",
+          "ca_shift_angstrom": 3.498
+        },
+        {
+          "canonical_pos": 69,
+          "wt_aa": "L",
+          "label": "L69",
+          "ca_shift_angstrom": 6.615
+        },
+        {
+          "canonical_pos": 70,
+          "wt_aa": "W",
+          "label": "W70",
+          "ca_shift_angstrom": 7.616
+        },
+        {
+          "canonical_pos": 71,
+          "wt_aa": "L",
+          "label": "L71",
+          "ca_shift_angstrom": 9.788
+        },
+        {
+          "canonical_pos": 72,
+          "wt_aa": "L",
+          "label": "L72",
+          "ca_shift_angstrom": 8.003
+        }
+      ],
+      "watched_pair_distances": [
+        {
+          "pair": "Pos 47 to Ser65 (CDR2 base)",
+          "wt_min_dist_angstrom": 2.99,
+          "mut_min_dist_angstrom": 5.92,
+          "delta_angstrom": 2.93
+        },
+        {
+          "pair": "Pos 47 to Asn68 (CDR2 loop)",
+          "wt_min_dist_angstrom": 3.24,
+          "mut_min_dist_angstrom": 4.89,
+          "delta_angstrom": 1.66
+        },
+        {
+          "pair": "Pos 47 to Trp70 (CDR2 apex)",
+          "wt_min_dist_angstrom": 4.0,
+          "mut_min_dist_angstrom": 7.93,
+          "delta_angstrom": 3.93
+        }
+      ],
+      "wt_contact_count_4_5A": 10,
+      "mut_contact_count_4_5A": 6,
+      "lost_contacts": [
+        {
+          "canonical_pos": 65,
+          "label": "S65",
+          "dist_angstrom": 2.991
+        },
+        {
+          "canonical_pos": 68,
+          "label": "N68",
+          "dist_angstrom": 3.236
+        },
+        {
+          "canonical_pos": 70,
+          "label": "W70",
+          "dist_angstrom": 4.002
+        },
+        {
+          "canonical_pos": 77,
+          "label": "R77",
+          "dist_angstrom": 4.239
+        }
+      ],
+      "gained_contacts": [],
+      "shared_contacts": [
+        {
+          "canonical_pos": 45,
+          "label": "G45",
+          "wt_dist": 3.848,
+          "mut_dist": 4.035,
+          "delta": 0.187
+        },
+        {
+          "canonical_pos": 66,
+          "label": "T66",
+          "wt_dist": 2.861,
+          "mut_dist": 2.895,
+          "delta": 0.034
+        },
+        {
+          "canonical_pos": 67,
+          "label": "H67",
+          "wt_dist": 3.119,
+          "mut_dist": 3.494,
+          "delta": 0.375
+        },
+        {
+          "canonical_pos": 111,
+          "label": "Q111",
+          "wt_dist": 4.129,
+          "mut_dist": 4.303,
+          "delta": 0.174
+        },
+        {
+          "canonical_pos": 112,
+          "label": "S112",
+          "wt_dist": 3.65,
+          "mut_dist": 3.785,
+          "delta": 0.135
+        },
+        {
+          "canonical_pos": 113,
+          "label": "L113",
+          "wt_dist": 2.81,
+          "mut_dist": 2.855,
+          "delta": 0.045
+        }
+      ],
+      "scientific_note": "In the wild-type crystal, Arg47 touches the CDR2 loop. In the R47H crystal the loop is displaced and those contacts are gone. Copies of the same protein inside each crystal agree with each other far better than wild type agrees with R47H, so the difference is not chain-to-chain noise. Two different crystals can still differ through crystal packing, so this shows the loop can sit elsewhere in the R47H protein, not how R47H behaves in a living cell."
+    }
+  ],
+  "lopo_evaluation": {
+    "excl_tau_7_proteins": {
+      "cohort_label": "7 proteins with a folded lab reference (main result, MAPT excluded)",
+      "n_proteins": 7,
+      "n_matched_residues": 1518,
+      "n_positive_gt_2A": 106,
+      "prevalence_gt_2A_pct": 7.0,
+      "models": {
+        "baseline_prevalence": {
+          "auroc": {
+            "point": 0.5,
+            "ci_95": [
+              0.5,
+              0.5
+            ],
+            "ci_method": "constant score"
+          },
+          "average_precision": {
+            "point": 0.0698,
+            "ci_95": [
+              0.0265,
+              0.136
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0573,
+              0.083
+            ]
+          },
+          "brier_score": {
+            "point": 0.0669,
+            "ci_95": [
+              0.029,
+              0.126
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0561,
+              0.0785
+            ]
+          }
+        },
+        "baseline_sequence_only": {
+          "auroc": {
+            "point": 0.4525,
+            "ci_95": [
+              0.3469,
+              0.5742
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.4008,
+              0.5039
+            ]
+          },
+          "average_precision": {
+            "point": 0.0666,
+            "ci_95": [
+              0.0296,
+              0.1702
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0515,
+              0.0966
+            ]
+          },
+          "brier_score": {
+            "point": 0.0682,
+            "ci_95": [
+              0.0318,
+              0.1257
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0572,
+              0.08
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": -0.0193,
+            "ci_95": [
+              -0.0929,
+              0.01
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_plddt_only": {
+          "auroc": {
+            "point": 0.7132,
+            "ci_95": [
+              0.6009,
+              0.9818
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.6343,
+              0.7878
+            ]
+          },
+          "average_precision": {
+            "point": 0.334,
+            "ci_95": [
+              0.308,
+              0.6455
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.2532,
+              0.4334
+            ]
+          },
+          "brier_score": {
+            "point": 0.0579,
+            "ci_95": [
+              0.0201,
+              0.1071
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0493,
+              0.067
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.1345,
+            "ci_95": [
+              -0.107,
+              0.3576
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_local_pae_only": {
+          "auroc": {
+            "point": 0.6858,
+            "ci_95": [
+              0.5405,
+              0.9537
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.6019,
+              0.7653
+            ]
+          },
+          "average_precision": {
+            "point": 0.3328,
+            "ci_95": [
+              0.2527,
+              0.52
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.2496,
+              0.4301
+            ]
+          },
+          "brier_score": {
+            "point": 0.0551,
+            "ci_95": [
+              0.0222,
+              0.1069
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0464,
+              0.0647
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.1759,
+            "ci_95": [
+              0.0968,
+              0.318
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_packing_only": {
+          "auroc": {
+            "point": 0.6341,
+            "ci_95": [
+              0.4847,
+              0.8498
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.5641,
+              0.6963
+            ]
+          },
+          "average_precision": {
+            "point": 0.1287,
+            "ci_95": [
+              0.0781,
+              0.2015
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0961,
+              0.1722
+            ]
+          },
+          "brier_score": {
+            "point": 0.064,
+            "ci_95": [
+              0.0274,
+              0.1239
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0542,
+              0.0749
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.0437,
+            "ci_95": [
+              0.0054,
+              0.0953
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_confidence_multi": {
+          "auroc": {
+            "point": 0.6908,
+            "ci_95": [
+              0.5306,
+              0.9745
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.6097,
+              0.765
+            ]
+          },
+          "average_precision": {
+            "point": 0.3136,
+            "ci_95": [
+              0.2899,
+              0.5836
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.2363,
+              0.411
+            ]
+          },
+          "brier_score": {
+            "point": 0.0609,
+            "ci_95": [
+              0.0202,
+              0.1143
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0518,
+              0.0701
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.0893,
+            "ci_95": [
+              -0.2275,
+              0.3495
+            ],
+            "n_valid_draws": 1000
+          }
+        }
+      },
+      "macro_per_protein_auroc": {
+        "baseline_sequence_only": 0.5163,
+        "model_plddt_only": 0.95,
+        "model_local_pae_only": 0.9094,
+        "model_packing_only": 0.7561,
+        "model_confidence_multi": 0.897,
+        "n_folds_with_both_classes": 6,
+        "folds_used": [
+          "APOE",
+          "APP",
+          "BACE1",
+          "BIN1",
+          "CD33",
+          "PSEN1"
+        ],
+        "plddt_only_fold_min": 0.8963,
+        "plddt_only_fold_max": 0.9993,
+        "n_positives_in_folds_used": {
+          "APOE": 3,
+          "APP": 14,
+          "BACE1": 7,
+          "BIN1": 47,
+          "CD33": 7,
+          "PSEN1": 28
+        }
+      },
+      "label_sensitivity": {
+        "error_gt_1A": {
+          "prevalence_pct": 19.6,
+          "plddt_only_pooled_auroc": {
+            "point": 0.7014,
+            "ci_95": [
+              0.6033,
+              0.8791
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.4728,
+            "ci_95": [
+              0.4018,
+              0.606
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.8809,
+          "n_folds_with_both_classes": 7
+        },
+        "error_gt_2A": {
+          "prevalence_pct": 7.0,
+          "plddt_only_pooled_auroc": {
+            "point": 0.7132,
+            "ci_95": [
+              0.6009,
+              0.9818
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.4525,
+            "ci_95": [
+              0.3469,
+              0.5742
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.95,
+          "n_folds_with_both_classes": 6
+        },
+        "error_gt_4A": {
+          "prevalence_pct": 1.4,
+          "plddt_only_pooled_auroc": {
+            "point": 0.9683,
+            "ci_95": [
+              0.9221,
+              0.9973
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.5046,
+            "ci_95": [
+              0.3223,
+              0.682
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.9849,
+          "n_folds_with_both_classes": 5
+        },
+        "local_lddt_below_70": {
+          "prevalence_pct": 3.4,
+          "plddt_only_pooled_auroc": {
+            "point": 0.9571,
+            "ci_95": [
+              0.9384,
+              0.9829
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.5581,
+            "ci_95": [
+              0.4151,
+              0.697
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.9731,
+          "n_folds_with_both_classes": 6
+        }
+      },
+      "calibration_by_plddt_band": [
+        {
+          "band": "Very high (>= 90)",
+          "n_residues": 1196,
+          "n_proteins": 7,
+          "median_error_angstrom": 0.412,
+          "pct_deviating_gt_2A": 2.3,
+          "median_error_ci_95": [
+            0.256,
+            0.618
+          ],
+          "pct_deviating_ci_95": [
+            0.0,
+            8.1
+          ]
+        },
+        {
+          "band": "Confident (70-90)",
+          "n_residues": 275,
+          "n_proteins": 7,
+          "median_error_angstrom": 0.987,
+          "pct_deviating_gt_2A": 18.2,
+          "median_error_ci_95": [
+            0.779,
+            1.394
+          ],
+          "pct_deviating_ci_95": [
+            13.0,
+            32.5
+          ]
+        },
+        {
+          "band": "Low (50-70)",
+          "n_residues": 45,
+          "n_proteins": 4,
+          "median_error_angstrom": 2.385,
+          "pct_deviating_gt_2A": 57.8,
+          "median_error_ci_95": [
+            1.382,
+            7.1
+          ],
+          "pct_deviating_ci_95": [
+            31.2,
+            96.3
+          ]
+        },
+        {
+          "band": "Very low (< 50)",
+          "n_residues": 2,
+          "n_proteins": 2,
+          "median_error_angstrom": 6.838,
+          "pct_deviating_gt_2A": 100.0,
+          "median_error_ci_95": null,
+          "pct_deviating_ci_95": null,
+          "note": "Too few residues or proteins for an interval; treat as anecdotal."
+        }
+      ],
+      "per_protein_folds": [
+        {
+          "held_out_gene": "APOE",
+          "n_residues": 132,
+          "n_positive_gt_2A": 3,
+          "positive_rate_gt_2A": 0.0227,
+          "brier_prevalence": 0.0249,
+          "auroc_sequence_only": 0.4057,
+          "brier_sequence_only": 0.0267,
+          "auroc_plddt_only": 0.9612,
+          "brier_plddt_only": 0.0273,
+          "auroc_confidence_multi": 0.9664,
+          "brier_confidence_multi": 0.0284
+        },
+        {
+          "held_out_gene": "APP",
+          "n_residues": 162,
+          "n_positive_gt_2A": 14,
+          "positive_rate_gt_2A": 0.0864,
+          "brier_prevalence": 0.0793,
+          "auroc_sequence_only": 0.5719,
+          "brier_sequence_only": 0.0755,
+          "auroc_plddt_only": 0.9428,
+          "brier_plddt_only": 0.0473,
+          "auroc_confidence_multi": 0.9146,
+          "brier_confidence_multi": 0.0491
+        },
+        {
+          "held_out_gene": "BACE1",
+          "n_residues": 389,
+          "n_positive_gt_2A": 7,
+          "positive_rate_gt_2A": 0.018,
+          "brier_prevalence": 0.0225,
+          "auroc_sequence_only": 0.7259,
+          "brier_sequence_only": 0.0258,
+          "auroc_plddt_only": 0.994,
+          "brier_plddt_only": 0.0134,
+          "auroc_confidence_multi": 0.9955,
+          "brier_confidence_multi": 0.0127
+        },
+        {
+          "held_out_gene": "BIN1",
+          "n_residues": 201,
+          "n_positive_gt_2A": 47,
+          "positive_rate_gt_2A": 0.2338,
+          "brier_prevalence": 0.2149,
+          "auroc_sequence_only": 0.4724,
+          "brier_sequence_only": 0.2128,
+          "auroc_plddt_only": 0.9064,
+          "brier_plddt_only": 0.1729,
+          "auroc_confidence_multi": 0.6198,
+          "brier_confidence_multi": 0.1726
+        },
+        {
+          "held_out_gene": "CD33",
+          "n_residues": 214,
+          "n_positive_gt_2A": 7,
+          "positive_rate_gt_2A": 0.0327,
+          "brier_prevalence": 0.0335,
+          "auroc_sequence_only": 0.3064,
+          "brier_sequence_only": 0.0382,
+          "auroc_plddt_only": 0.9993,
+          "brier_plddt_only": 0.024,
+          "auroc_confidence_multi": 0.9917,
+          "brier_confidence_multi": 0.024
+        },
+        {
+          "held_out_gene": "PSEN1",
+          "n_residues": 311,
+          "n_positive_gt_2A": 28,
+          "positive_rate_gt_2A": 0.09,
+          "brier_prevalence": 0.0826,
+          "auroc_sequence_only": 0.6156,
+          "brier_sequence_only": 0.0832,
+          "auroc_plddt_only": 0.8963,
+          "brier_plddt_only": 0.1006,
+          "auroc_confidence_multi": 0.894,
+          "brier_confidence_multi": 0.1142
+        },
+        {
+          "held_out_gene": "TREM2",
+          "n_residues": 109,
+          "n_positive_gt_2A": 0,
+          "positive_rate_gt_2A": 0.0,
+          "brier_prevalence": 0.0057,
+          "auroc_sequence_only": null,
+          "brier_sequence_only": 0.0078,
+          "auroc_plddt_only": null,
+          "brier_plddt_only": 0.0025,
+          "auroc_confidence_multi": null,
+          "brier_confidence_multi": 0.0045
+        }
+      ]
+    },
+    "all_8_proteins": {
+      "cohort_label": "All 8 proteins, including the MAPT monomer-vs-fibril comparison (stress test)",
+      "n_proteins": 8,
+      "n_matched_residues": 1591,
+      "n_positive_gt_2A": 179,
+      "prevalence_gt_2A_pct": 11.3,
+      "models": {
+        "baseline_prevalence": {
+          "auroc": {
+            "point": 0.5,
+            "ci_95": [
+              0.5,
+              0.5
+            ],
+            "ci_method": "constant score"
+          },
+          "average_precision": {
+            "point": 0.1125,
+            "ci_95": [
+              0.0341,
+              0.243
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0987,
+              0.1289
+            ]
+          },
+          "brier_score": {
+            "point": 0.1062,
+            "ci_95": [
+              0.0422,
+              0.2149
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0949,
+              0.1195
+            ]
+          }
+        },
+        "baseline_sequence_only": {
+          "auroc": {
+            "point": 0.6228,
+            "ci_95": [
+              0.4519,
+              0.7406
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.5888,
+              0.6595
+            ]
+          },
+          "average_precision": {
+            "point": 0.1394,
+            "ci_95": [
+              0.0437,
+              0.3507
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.1208,
+              0.1667
+            ]
+          },
+          "brier_score": {
+            "point": 0.1137,
+            "ci_95": [
+              0.0549,
+              0.2085
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.1024,
+              0.1261
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": -0.0704,
+            "ci_95": [
+              -0.3799,
+              0.082
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_plddt_only": {
+          "auroc": {
+            "point": 0.8249,
+            "ci_95": [
+              0.6446,
+              0.9908
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.7859,
+              0.8745
+            ]
+          },
+          "average_precision": {
+            "point": 0.4937,
+            "ci_95": [
+              0.3282,
+              0.8865
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.4265,
+              0.5801
+            ]
+          },
+          "brier_score": {
+            "point": 0.0721,
+            "ci_95": [
+              0.0254,
+              0.1275
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0625,
+              0.082
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.3218,
+            "ci_95": [
+              -0.1047,
+              0.6129
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_local_pae_only": {
+          "auroc": {
+            "point": 0.8066,
+            "ci_95": [
+              0.5749,
+              0.9746
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.7601,
+              0.8626
+            ]
+          },
+          "average_precision": {
+            "point": 0.5344,
+            "ci_95": [
+              0.2967,
+              0.8269
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.4611,
+              0.6278
+            ]
+          },
+          "brier_score": {
+            "point": 0.0667,
+            "ci_95": [
+              0.0295,
+              0.1154
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.058,
+              0.0757
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.3719,
+            "ci_95": [
+              0.087,
+              0.5945
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_packing_only": {
+          "auroc": {
+            "point": 0.7651,
+            "ci_95": [
+              0.5456,
+              0.9068
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.7257,
+              0.8078
+            ]
+          },
+          "average_precision": {
+            "point": 0.3062,
+            "ci_95": [
+              0.1031,
+              0.6237
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.2614,
+              0.3657
+            ]
+          },
+          "brier_score": {
+            "point": 0.0901,
+            "ci_95": [
+              0.0396,
+              0.1668
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0799,
+              0.1
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.1517,
+            "ci_95": [
+              -0.0443,
+              0.2933
+            ],
+            "n_valid_draws": 1000
+          }
+        },
+        "model_confidence_multi": {
+          "auroc": {
+            "point": 0.8118,
+            "ci_95": [
+              0.5656,
+              0.9885
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.7693,
+              0.8639
+            ]
+          },
+          "average_precision": {
+            "point": 0.4952,
+            "ci_95": [
+              0.309,
+              0.8863
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.4267,
+              0.5823
+            ]
+          },
+          "brier_score": {
+            "point": 0.069,
+            "ci_95": [
+              0.0244,
+              0.12
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000,
+            "ci_95_residue_iid": [
+              0.0596,
+              0.0786
+            ]
+          },
+          "brier_skill_vs_prevalence": {
+            "point": 0.3509,
+            "ci_95": [
+              -0.1258,
+              0.6727
+            ],
+            "n_valid_draws": 1000
+          }
+        }
+      },
+      "macro_per_protein_auroc": {
+        "baseline_sequence_only": 0.5407,
+        "model_plddt_only": 0.95,
+        "model_local_pae_only": 0.9094,
+        "model_packing_only": 0.7561,
+        "model_confidence_multi": 0.8928,
+        "n_folds_with_both_classes": 6,
+        "folds_used": [
+          "APOE",
+          "APP",
+          "BACE1",
+          "BIN1",
+          "CD33",
+          "PSEN1"
+        ],
+        "plddt_only_fold_min": 0.8963,
+        "plddt_only_fold_max": 0.9993,
+        "n_positives_in_folds_used": {
+          "APOE": 3,
+          "APP": 14,
+          "BACE1": 7,
+          "BIN1": 47,
+          "CD33": 7,
+          "PSEN1": 28
+        }
+      },
+      "label_sensitivity": {
+        "error_gt_1A": {
+          "prevalence_pct": 23.3,
+          "plddt_only_pooled_auroc": {
+            "point": 0.7653,
+            "ci_95": [
+              0.6463,
+              0.9304
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.473,
+            "ci_95": [
+              0.3702,
+              0.6047
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.8809,
+          "n_folds_with_both_classes": 7
+        },
+        "error_gt_2A": {
+          "prevalence_pct": 11.3,
+          "plddt_only_pooled_auroc": {
+            "point": 0.8249,
+            "ci_95": [
+              0.6446,
+              0.9908
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.6228,
+            "ci_95": [
+              0.4519,
+              0.7406
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.95,
+          "n_folds_with_both_classes": 6
+        },
+        "error_gt_4A": {
+          "prevalence_pct": 5.9,
+          "plddt_only_pooled_auroc": {
+            "point": 0.9364,
+            "ci_95": [
+              0.8586,
+              0.9965
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.6119,
+            "ci_95": [
+              0.4672,
+              0.7028
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.9849,
+          "n_folds_with_both_classes": 5
+        },
+        "local_lddt_below_70": {
+          "prevalence_pct": 7.7,
+          "plddt_only_pooled_auroc": {
+            "point": 0.9583,
+            "ci_95": [
+              0.9198,
+              0.9897
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "sequence_only_pooled_auroc": {
+            "point": 0.6785,
+            "ci_95": [
+              0.4887,
+              0.775
+            ],
+            "ci_method": "protein-level (cluster) bootstrap, 1000 resamples",
+            "n_valid_draws": 1000
+          },
+          "plddt_only_macro_auroc": 0.9081,
+          "n_folds_with_both_classes": 7
+        }
+      },
+      "calibration_by_plddt_band": [
+        {
+          "band": "Very high (>= 90)",
+          "n_residues": 1196,
+          "n_proteins": 7,
+          "median_error_angstrom": 0.412,
+          "pct_deviating_gt_2A": 2.3,
+          "median_error_ci_95": [
+            0.257,
+            0.615
+          ],
+          "pct_deviating_ci_95": [
+            0.0,
+            7.5
+          ]
+        },
+        {
+          "band": "Confident (70-90)",
+          "n_residues": 305,
+          "n_proteins": 8,
+          "median_error_angstrom": 1.09,
+          "pct_deviating_gt_2A": 26.2,
+          "median_error_ci_95": [
+            0.814,
+            2.723
+          ],
+          "pct_deviating_ci_95": [
+            14.2,
+            54.9
+          ]
+        },
+        {
+          "band": "Low (50-70)",
+          "n_residues": 88,
+          "n_proteins": 5,
+          "median_error_angstrom": 13.89,
+          "pct_deviating_gt_2A": 78.4,
+          "median_error_ci_95": [
+            1.441,
+            23.254
+          ],
+          "pct_deviating_ci_95": [
+            40.4,
+            99.2
+          ]
+        },
+        {
+          "band": "Very low (< 50)",
+          "n_residues": 2,
+          "n_proteins": 2,
+          "median_error_angstrom": 6.838,
+          "pct_deviating_gt_2A": 100.0,
+          "median_error_ci_95": null,
+          "pct_deviating_ci_95": null,
+          "note": "Too few residues or proteins for an interval; treat as anecdotal."
+        }
+      ],
+      "per_protein_folds": [
+        {
+          "held_out_gene": "APOE",
+          "n_residues": 132,
+          "n_positive_gt_2A": 3,
+          "positive_rate_gt_2A": 0.0227,
+          "brier_prevalence": 0.0318,
+          "auroc_sequence_only": 0.4444,
+          "brier_sequence_only": 0.0273,
+          "auroc_plddt_only": 0.9612,
+          "brier_plddt_only": 0.032,
+          "auroc_confidence_multi": 0.9561,
+          "brier_confidence_multi": 0.035
+        },
+        {
+          "held_out_gene": "APP",
+          "n_residues": 162,
+          "n_positive_gt_2A": 14,
+          "positive_rate_gt_2A": 0.0864,
+          "brier_prevalence": 0.0798,
+          "auroc_sequence_only": 0.5734,
+          "brier_sequence_only": 0.0745,
+          "auroc_plddt_only": 0.9428,
+          "brier_plddt_only": 0.0453,
+          "auroc_confidence_multi": 0.9575,
+          "brier_confidence_multi": 0.0415
+        },
+        {
+          "held_out_gene": "BACE1",
+          "n_residues": 389,
+          "n_positive_gt_2A": 7,
+          "positive_rate_gt_2A": 0.018,
+          "brier_prevalence": 0.0333,
+          "auroc_sequence_only": 0.6358,
+          "brier_sequence_only": 0.0639,
+          "auroc_plddt_only": 0.994,
+          "brier_plddt_only": 0.0111,
+          "auroc_confidence_multi": 0.9948,
+          "brier_confidence_multi": 0.0097
+        },
+        {
+          "held_out_gene": "BIN1",
+          "n_residues": 201,
+          "n_positive_gt_2A": 47,
+          "positive_rate_gt_2A": 0.2338,
+          "brier_prevalence": 0.1984,
+          "auroc_sequence_only": 0.5539,
+          "brier_sequence_only": 0.2071,
+          "auroc_plddt_only": 0.9064,
+          "brier_plddt_only": 0.1668,
+          "auroc_confidence_multi": 0.5905,
+          "brier_confidence_multi": 0.1708
+        },
+        {
+          "held_out_gene": "CD33",
+          "n_residues": 214,
+          "n_positive_gt_2A": 7,
+          "positive_rate_gt_2A": 0.0327,
+          "brier_prevalence": 0.0401,
+          "auroc_sequence_only": 0.2767,
+          "brier_sequence_only": 0.0417,
+          "auroc_plddt_only": 0.9993,
+          "brier_plddt_only": 0.0199,
+          "auroc_confidence_multi": 0.9593,
+          "brier_confidence_multi": 0.024
+        },
+        {
+          "held_out_gene": "MAPT",
+          "n_residues": 73,
+          "n_positive_gt_2A": 73,
+          "positive_rate_gt_2A": 1.0,
+          "brier_prevalence": 0.8652,
+          "auroc_sequence_only": null,
+          "brier_sequence_only": 0.7562,
+          "auroc_plddt_only": null,
+          "brier_plddt_only": 0.2916,
+          "auroc_confidence_multi": null,
+          "brier_confidence_multi": 0.2025
+        },
+        {
+          "held_out_gene": "PSEN1",
+          "n_residues": 311,
+          "n_positive_gt_2A": 28,
+          "positive_rate_gt_2A": 0.09,
+          "brier_prevalence": 0.0827,
+          "auroc_sequence_only": 0.7598,
+          "brier_sequence_only": 0.1082,
+          "auroc_plddt_only": 0.8963,
+          "brier_plddt_only": 0.1259,
+          "auroc_confidence_multi": 0.8988,
+          "brier_confidence_multi": 0.1255
+        },
+        {
+          "held_out_gene": "TREM2",
+          "n_residues": 109,
+          "n_positive_gt_2A": 0,
+          "positive_rate_gt_2A": 0.0,
+          "brier_prevalence": 0.0146,
+          "auroc_sequence_only": null,
+          "brier_sequence_only": 0.0093,
+          "auroc_plddt_only": null,
+          "brier_plddt_only": 0.0049,
+          "auroc_confidence_multi": null,
+          "brier_confidence_multi": 0.012
+        }
+      ]
+    }
+  },
+  "af_server_jobs": [
+    {
+      "filename": "01_bace1_app_cleavage_wt_vs_swedish_icelandic.json",
+      "title": "BACE1 catalytic domain + APP beta-cleavage peptide (WT vs Swedish vs Icelandic)",
+      "question": "Does AlphaFold 3 dock the Swedish (K670N/M671L) and Icelandic protective (A673T) APP substrates differently across the BACE1 catalytic Asp93/Asp289 cleft?",
+      "why_afdb_cannot": "AlphaFold DB only stores isolated monomers, not enzyme-substrate complexes.",
+      "status": "not_yet_run",
+      "n_jobs_in_file": 3,
+      "job_names": [
+        "recallfold_bace1_app_wt",
+        "recallfold_bace1_app_swedish_K670N_M671L",
+        "recallfold_bace1_app_icelandic_A673T"
+      ],
+      "total_residues_across_jobs": 1314
+    },
+    {
+      "filename": "02_psen1_app_c99_wt_vs_e280a.json",
+      "title": "PSEN1 (WT vs Paisa E280A) + APP C99 transmembrane substrate",
+      "question": "How closely does AlphaFold 3 reproduce the PSEN1-APP cryo-EM binding geometry (6IYC), and does it register any interface shift for the familial E280A mutation?",
+      "why_afdb_cannot": "Requires co-folding two transmembrane proteins in complex.",
+      "status": "not_yet_run",
+      "n_jobs_in_file": 2,
+      "job_names": [
+        "recallfold_psen1_wt_app_c99",
+        "recallfold_psen1_E280A_app_c99"
+      ],
+      "total_residues_across_jobs": 1132
+    },
+    {
+      "filename": "03_trem2_wt_vs_r47h_apoe_complex.json",
+      "title": "TREM2 ectodomain (WT vs R47H) + mature APOE3 and APOE4",
+      "question": "Where does AlphaFold 3 place the TREM2 microglial receptor against APOE3 versus APOE4, and does the ipTM interface confidence drop for the R47H risk variant?",
+      "why_afdb_cannot": "Tests a key microglia-to-lipid-carrier protein-protein interface absent from AFDB.",
+      "status": "not_yet_run",
+      "n_jobs_in_file": 3,
+      "job_names": [
+        "recallfold_trem2_wt_apoe3",
+        "recallfold_trem2_R47H_apoe3",
+        "recallfold_trem2_wt_apoe4"
+      ],
+      "total_residues_across_jobs": 1245
+    },
+    {
+      "filename": "04_apoe_isoforms_e2_e3_e4_homodimer.json",
+      "title": "Mature APOE2, APOE3, and APOE4 homodimers",
+      "question": "Does AlphaFold 3 predict different C-terminal dimerization or N-to-C domain packing across the E2 (R158C), E3, and E4 (C112R) alleles?",
+      "why_afdb_cannot": "AFDB provides only a single canonical APOE3 monomer.",
+      "status": "not_yet_run",
+      "n_jobs_in_file": 3,
+      "job_names": [
+        "recallfold_apoe2_homodimer",
+        "recallfold_apoe3_homodimer",
+        "recallfold_apoe4_homodimer"
+      ],
+      "total_residues_across_jobs": 1794
+    },
+    {
+      "filename": "05_bin1_sh3_tau_proline_rich_complex.json",
+      "title": "BIN1 SH3 domain + Tau proline-rich binding motif",
+      "question": "Does Tau's disordered proline-rich segment undergo induced folding when co-folded with BIN1's C-terminal SH3 domain?",
+      "why_afdb_cannot": "Tests disorder-to-order binding between two major Alzheimer's proteins.",
+      "status": "not_yet_run",
+      "n_jobs_in_file": 1,
+      "job_names": [
+        "recallfold_bin1_sh3_tau_prr"
+      ],
+      "total_residues_across_jobs": 170
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "AlphaFold Protein Structure Database (AFDB v6)",
+      "url": "https://alphafold.ebi.ac.uk/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "RCSB Protein Data Bank",
+      "url": "https://www.rcsb.org/",
+      "licence": "CC0 1.0 Public Domain Dedication"
+    },
+    {
+      "name": "UniProtKB",
+      "url": "https://www.uniprot.org/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

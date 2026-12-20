@@ -1,0 +1,995 @@
+{
+  "generated_at": "2026-12-20T21:20:46Z",
+  "question": "On Bluesky, do reply, repost, quote and mention communities around AI agents, AI and plugin security, distributed systems, and student tech careers follow language, topic, or neither?",
+  "collection": {
+    "jetstream_started_at": "2026-12-20T19:12:22Z",
+    "jetstream_ended_at": "2026-12-20T20:04:22Z",
+    "jetstream_elapsed_seconds": 3120.0,
+    "jetstream_target_minutes": 52.0,
+    "jetstream_posts": 130568,
+    "jetstream_reposts": 131799,
+    "jetstream_kept": 262367,
+    "jetstream_reconnects": 0,
+    "jetstream_endpoint": "wss://jetstream2.us-east.bsky.network/subscribe",
+    "appview_search_kept": 1408,
+    "appview_thread_posts": 256,
+    "appview_threads_ok": 200,
+    "unique_posts_by_source": {
+      "jetstream-v1": 129549,
+      "appview-search": 1393,
+      "appview-thread": 46
+    },
+    "focus_posts_by_source": {
+      "jetstream-v1": 111,
+      "appview-search": 949,
+      "appview-thread": 10
+    },
+    "window_weekday_utc": "Sunday"
+  },
+  "counts": {
+    "unique_posts": 130988,
+    "unique_reposts": 131799,
+    "jetstream_unique_posts": 129549,
+    "focus_posts": 1070,
+    "focus_authors": 703,
+    "graph_nodes_raw": 93793,
+    "graph_edges_raw": 155681,
+    "giant_nodes": 76588,
+    "giant_edges": 145377,
+    "core_nodes": 40140,
+    "core_edges": 108929,
+    "directed_edges": 163038,
+    "directed_reciprocal_edges": 14714,
+    "directed_reciprocity": 0.09024889902967406,
+    "communities": 118,
+    "embed_sample": 3500
+  },
+  "language_counts_jetstream": {
+    "en": 96718,
+    "de": 5660,
+    "es": 5288,
+    "pt": 3749,
+    "ja": 3303,
+    "fr": 3169,
+    "und": 2170,
+    "nl": 1580,
+    "tr": 1011,
+    "it": 848,
+    "ar": 766,
+    "pl": 499
+  },
+  "topic_counts_all_posts": {
+    "other": 129918,
+    "ai_agents": 402,
+    "distributed_systems": 117,
+    "student_careers": 314,
+    "ai_security": 237
+  },
+  "focus_topic_counts": {
+    "ai_agents": 402,
+    "distributed_systems": 117,
+    "student_careers": 314,
+    "ai_security": 237
+  },
+  "edge_kind_counts": {
+    "reply": 48209,
+    "quote": 7672,
+    "mention": 3352,
+    "repost": 110315
+  },
+  "modularity": {
+    "observed": 0.723791208688697,
+    "null_mean": 0.49757030366058264,
+    "null_low": 0.49685179960122977,
+    "null_high": 0.49815541284992987,
+    "null_kind": "best Louvain modularity on degree-preserving rewires, edge weights shuffled across edges",
+    "null_replicates": 20,
+    "louvain_seed_modularity": {
+      "mean": 0.7204103241100066,
+      "std": 0.003323869558393946,
+      "min": 0.7136897743731908,
+      "max": 0.723791208688697
+    }
+  },
+  "stability": {
+    "seeds": [
+      7,
+      19,
+      29,
+      41,
+      53,
+      67,
+      79,
+      97
+    ],
+    "n_communities": [
+      118,
+      119,
+      124,
+      115,
+      127,
+      118,
+      111,
+      127
+    ],
+    "pairwise_ari": {
+      "mean": 0.6795461753770314,
+      "std": 0.07111456736381759,
+      "min": 0.5567912940882667,
+      "max": 0.7793984636331185
+    },
+    "pairwise_nmi": {
+      "mean": 0.7577095728951099,
+      "std": 0.02596161862405668,
+      "min": 0.7093195401590972,
+      "max": 0.797605207548713
+    }
+  },
+  "community_shape": {
+    "count": 118,
+    "largest": [
+      6907,
+      6221,
+      5106,
+      4404,
+      1703,
+      1701,
+      1536,
+      1403
+    ],
+    "median_size": 8.0,
+    "at_most_5": 49,
+    "top8_share": 0.7219980069755855
+  },
+  "label_coverage": {
+    "core_accounts": 40140,
+    "language_labelled": 20949,
+    "language_share": 0.521898355754858,
+    "topic_non_other_accounts": 30,
+    "topic_non_other_share_of_labelled": 0.0014320492624946299,
+    "english_share_of_labelled": 0.8089646283832164,
+    "by_degree": [
+      {
+        "degree_min": 1,
+        "degree_max": 1,
+        "accounts": 4490,
+        "labelled": 2528
+      },
+      {
+        "degree_min": 2,
+        "degree_max": 3,
+        "accounts": 20449,
+        "labelled": 10015
+      },
+      {
+        "degree_min": 4,
+        "degree_max": 9,
+        "accounts": 11026,
+        "labelled": 6040
+      },
+      {
+        "degree_min": 10,
+        "degree_max": null,
+        "accounts": 4175,
+        "labelled": 2366
+      }
+    ]
+  },
+  "alignment": {
+    "language": {
+      "n": 20949.0,
+      "nmi": 0.2705700605255775,
+      "ami": 0.2592563266780369,
+      "ari": 0.0594328598654845
+    },
+    "language_null_nmi": {
+      "low": 0.01404446571568114,
+      "high": 0.01651276527012057,
+      "mean": 0.015326155414148585
+    },
+    "language_null_ami": {
+      "low": -0.0014488097353343534,
+      "high": 0.0009256950616891557,
+      "mean": -6.552845383038042e-05
+    },
+    "language_subsample_interval": {
+      "n_sub": 10474.0,
+      "replicates": 100,
+      "ami_low": 0.2509609481336243,
+      "ami_high": 0.267423234396684,
+      "nmi_low": 0.26825476294758516,
+      "nmi_high": 0.28509131162550577
+    },
+    "language_over_louvain_seeds": {
+      "nmi_min": 0.26853655810005966,
+      "nmi_max": 0.27877503476984306,
+      "ami_min": 0.2573673852652903,
+      "ami_max": 0.26717866336764196
+    },
+    "topic_all_accounts": {
+      "n": 20949.0,
+      "nmi": 0.0016257779146249913,
+      "ami": 0.0004320631177205761,
+      "ari": 7.81465697265494e-05
+    },
+    "topic_all_accounts_null_nmi": {
+      "low": 0.0008628104103734017,
+      "high": 0.0016398727429453167,
+      "mean": 0.0011958720269537113
+    },
+    "embedding_cluster": {
+      "n": 2279.0,
+      "nmi": 0.06471154562453707,
+      "ami": 0.038788260528992397,
+      "ari": -0.0007040675680955229
+    },
+    "embedding_null_nmi": {
+      "low": 0.02326666103419072,
+      "high": 0.030401389087115142,
+      "mean": 0.027085460915582227
+    },
+    "embedding_null_ami": {
+      "low": -0.003489270680817737,
+      "high": 0.0040365211848932625,
+      "mean": -0.00024690600354080537
+    },
+    "focus_accounts": {
+      "accounts": 82,
+      "jetstream_focus_accounts": 33,
+      "search_focus_accounts": 51,
+      "communities_spanned": 19,
+      "english_share": 0.9634146341463414,
+      "from_search_share_of_focus_posts": 0.8869158878504673,
+      "topic": {
+        "n": 82.0,
+        "nmi": 0.24904532991453582,
+        "ami": 0.06949397936659296,
+        "ari": 0.032793515622761636
+      },
+      "topic_null_nmi": {
+        "low": 0.15360606344458996,
+        "high": 0.2445866703620277,
+        "mean": 0.19430075169904962
+      },
+      "topic_null_ami": {
+        "low": -0.05330514737301613,
+        "high": 0.04645994173190506,
+        "mean": -0.002824557235809195
+      },
+      "language": {
+        "n": 82.0,
+        "nmi": 0.09671505502469137,
+        "ami": 0.026636371614015674,
+        "ari": 0.014713850202416926
+      },
+      "language_null_nmi": {
+        "low": 0.032329370970181015,
+        "high": 0.11249393686560448,
+        "mean": 0.07157011669954683
+      },
+      "language_null_ami": {
+        "low": -0.04274448477690415,
+        "high": 0.04438916585445094,
+        "mean": -0.00022366395133752734
+      },
+      "concentration_test": {
+        "n_focus": 82.0,
+        "communities_spanned": 19.0,
+        "concentration": 0.14723378941106485,
+        "null_mean": 0.1156482748364069,
+        "null_high": 0.15171029149315876,
+        "p_at_least_as_concentrated": 0.04147926036981509,
+        "replicates": 2000,
+        "unmatched_accounts": 0.0
+      }
+    }
+  },
+  "embeddings": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "sample_posts": 3500,
+    "sample_focus_share": 0.3057142857142857,
+    "population_focus_share": 0.008168687207988518,
+    "k": 6,
+    "silhouette": 0.08667119592428207,
+    "silhouette_by_k": {
+      "4": 0.07974110543727875,
+      "6": 0.08667119592428207,
+      "8": 0.046171195805072784,
+      "10": 0.061011917889118195,
+      "12": 0.04937250539660454
+    },
+    "cluster_stability_ari": 0.48993564216989993,
+    "cluster_stability_nmi": 0.571305170267636,
+    "post_language_vs_cluster_nmi": 0.047582302250851395,
+    "post_topic_vs_cluster_nmi": 0.37154061342834016
+  },
+  "communities": [
+    {
+      "id": 0,
+      "size": 6907,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 4197,
+        "en": 2487,
+        "pt": 58,
+        "es": 43,
+        "fr": 35
+      }
+    },
+    {
+      "id": 1,
+      "size": 6221,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 3294,
+        "unlabelled": 2843,
+        "de": 21,
+        "nl": 13,
+        "fr": 11
+      }
+    },
+    {
+      "id": 2,
+      "size": 5106,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 3017,
+        "unlabelled": 1965,
+        "ar": 30,
+        "fr": 24,
+        "nl": 11
+      }
+    },
+    {
+      "id": 3,
+      "size": 4404,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 3032,
+        "en": 1248,
+        "es": 32,
+        "pt": 20,
+        "fr": 19
+      }
+    },
+    {
+      "id": 4,
+      "size": 1703,
+      "top_lang": "de",
+      "top_topic": "other",
+      "lang_share": {
+        "de": 787,
+        "unlabelled": 683,
+        "en": 196,
+        "nl": 9,
+        "uk": 8
+      }
+    },
+    {
+      "id": 5,
+      "size": 1701,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 1087,
+        "en": 522,
+        "de": 30,
+        "es": 24,
+        "fr": 11
+      }
+    },
+    {
+      "id": 6,
+      "size": 1536,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 1014,
+        "unlabelled": 481,
+        "de": 11,
+        "it": 6,
+        "es": 6
+      }
+    },
+    {
+      "id": 7,
+      "size": 1403,
+      "top_lang": "es",
+      "top_topic": "other",
+      "lang_share": {
+        "es": 627,
+        "unlabelled": 615,
+        "en": 96,
+        "ca": 52,
+        "gl": 4
+      }
+    },
+    {
+      "id": 8,
+      "size": 1207,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 644,
+        "en": 469,
+        "de": 34,
+        "it": 13,
+        "fr": 13
+      }
+    },
+    {
+      "id": 9,
+      "size": 1099,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 859,
+        "unlabelled": 224,
+        "de": 3,
+        "fr": 3,
+        "da": 2
+      }
+    },
+    {
+      "id": 10,
+      "size": 907,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 375,
+        "en": 369,
+        "it": 86,
+        "ja": 35,
+        "fr": 13
+      }
+    },
+    {
+      "id": 11,
+      "size": 897,
+      "top_lang": "fr",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 442,
+        "fr": 384,
+        "en": 61,
+        "de": 6,
+        "und": 2
+      }
+    },
+    {
+      "id": 12,
+      "size": 711,
+      "top_lang": "pt",
+      "top_topic": "other",
+      "lang_share": {
+        "pt": 366,
+        "unlabelled": 265,
+        "en": 72,
+        "fr": 2,
+        "de": 1
+      }
+    },
+    {
+      "id": 13,
+      "size": 652,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 390,
+        "unlabelled": 238,
+        "es": 7,
+        "pt": 5,
+        "de": 3
+      }
+    },
+    {
+      "id": 14,
+      "size": 603,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 414,
+        "unlabelled": 165,
+        "da": 7,
+        "de": 6,
+        "nl": 4
+      }
+    },
+    {
+      "id": 15,
+      "size": 412,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 261,
+        "unlabelled": 145,
+        "nl": 3,
+        "de": 2,
+        "pt": 1
+      }
+    },
+    {
+      "id": 16,
+      "size": 411,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 211,
+        "unlabelled": 197,
+        "ja": 3
+      }
+    },
+    {
+      "id": 17,
+      "size": 374,
+      "top_lang": "nl",
+      "top_topic": "other",
+      "lang_share": {
+        "nl": 212,
+        "unlabelled": 131,
+        "en": 29,
+        "fr": 1,
+        "de": 1
+      }
+    },
+    {
+      "id": 18,
+      "size": 367,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 214,
+        "unlabelled": 143,
+        "de": 5,
+        "fr": 3,
+        "zh": 1
+      }
+    },
+    {
+      "id": 19,
+      "size": 326,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 211,
+        "unlabelled": 112,
+        "de": 1,
+        "ro": 1,
+        "fi": 1
+      }
+    },
+    {
+      "id": 20,
+      "size": 307,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 175,
+        "en": 126,
+        "und": 2,
+        "es": 2,
+        "zh": 1
+      }
+    },
+    {
+      "id": 21,
+      "size": 275,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 195,
+        "unlabelled": 60,
+        "cs": 16,
+        "es": 1,
+        "fi": 1
+      }
+    },
+    {
+      "id": 22,
+      "size": 225,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 115,
+        "en": 92,
+        "es": 9,
+        "fr": 4,
+        "pl": 3
+      }
+    },
+    {
+      "id": 23,
+      "size": 210,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 130,
+        "unlabelled": 41,
+        "nb": 29,
+        "es": 2,
+        "de": 2
+      }
+    },
+    {
+      "id": 24,
+      "size": 198,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 135,
+        "en": 57,
+        "es": 4,
+        "ja": 1,
+        "it": 1
+      }
+    },
+    {
+      "id": 25,
+      "size": 195,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 100,
+        "unlabelled": 80,
+        "de": 11,
+        "tr": 1,
+        "ru": 1
+      }
+    },
+    {
+      "id": 26,
+      "size": 139,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 83,
+        "unlabelled": 47,
+        "da": 5,
+        "pt": 2,
+        "fr": 1
+      }
+    },
+    {
+      "id": 27,
+      "size": 129,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 114,
+        "unlabelled": 13,
+        "nl": 1,
+        "de": 1
+      }
+    },
+    {
+      "id": 28,
+      "size": 116,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 54,
+        "unlabelled": 48,
+        "sl": 9,
+        "nl": 1,
+        "es": 1
+      }
+    },
+    {
+      "id": 29,
+      "size": 112,
+      "top_lang": "pl",
+      "top_topic": "other",
+      "lang_share": {
+        "pl": 76,
+        "unlabelled": 25,
+        "en": 11
+      }
+    },
+    {
+      "id": 30,
+      "size": 99,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 63,
+        "es": 21,
+        "unlabelled": 10,
+        "ca": 4,
+        "zh": 1
+      }
+    },
+    {
+      "id": 31,
+      "size": 96,
+      "top_lang": "fi",
+      "top_topic": "other",
+      "lang_share": {
+        "fi": 39,
+        "unlabelled": 32,
+        "en": 20,
+        "sv": 3,
+        "de": 1
+      }
+    },
+    {
+      "id": 32,
+      "size": 90,
+      "top_lang": "el",
+      "top_topic": "other",
+      "lang_share": {
+        "el": 47,
+        "unlabelled": 28,
+        "en": 15
+      }
+    },
+    {
+      "id": 33,
+      "size": 89,
+      "top_lang": "sv",
+      "top_topic": "other",
+      "lang_share": {
+        "sv": 48,
+        "unlabelled": 32,
+        "en": 9
+      }
+    },
+    {
+      "id": 34,
+      "size": 80,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 40,
+        "unlabelled": 36,
+        "es": 2,
+        "ca": 1,
+        "pl": 1
+      }
+    },
+    {
+      "id": 35,
+      "size": 69,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 36,
+        "en": 22,
+        "es": 10,
+        "ru": 1
+      }
+    },
+    {
+      "id": 36,
+      "size": 64,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 38,
+        "en": 22,
+        "es": 2,
+        "fr": 1,
+        "uk": 1
+      }
+    },
+    {
+      "id": 37,
+      "size": 64,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 41,
+        "unlabelled": 22,
+        "nl": 1
+      }
+    },
+    {
+      "id": 38,
+      "size": 48,
+      "top_lang": "tr",
+      "top_topic": "other",
+      "lang_share": {
+        "tr": 30,
+        "unlabelled": 12,
+        "en": 6
+      }
+    },
+    {
+      "id": 39,
+      "size": 47,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 23,
+        "unlabelled": 20,
+        "fr": 1,
+        "de": 1,
+        "es": 1
+      }
+    },
+    {
+      "id": 40,
+      "size": 44,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 41,
+        "fi": 1,
+        "it": 1,
+        "unlabelled": 1
+      }
+    },
+    {
+      "id": 41,
+      "size": 35,
+      "top_lang": "ja",
+      "top_topic": "other",
+      "lang_share": {
+        "unlabelled": 29,
+        "ja": 6
+      }
+    },
+    {
+      "id": 42,
+      "size": 27,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 22,
+        "unlabelled": 4,
+        "es": 1
+      }
+    },
+    {
+      "id": 43,
+      "size": 25,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 14,
+        "unlabelled": 11
+      }
+    },
+    {
+      "id": 44,
+      "size": 23,
+      "top_lang": "en",
+      "top_topic": "other",
+      "lang_share": {
+        "en": 16,
+        "unlabelled": 7
+      }
+    },
+    {
+      "id": null,
+      "small_communities": 73,
+      "small_accounts": 387,
+      "min_public_size": 20
+    }
+  ],
+  "bridges": [
+    {
+      "id": "p-da0baedd75",
+      "participation": 0.821,
+      "cross_share": 0.661,
+      "degree": 32,
+      "community": 0,
+      "lang": "unlabelled",
+      "topic": "other"
+    },
+    {
+      "id": "p-666856d455",
+      "participation": 0.82,
+      "cross_share": 0.7,
+      "degree": 8,
+      "community": 2,
+      "lang": "unlabelled",
+      "topic": "other"
+    },
+    {
+      "id": "p-507ed53726",
+      "participation": 0.816,
+      "cross_share": 0.857,
+      "degree": 4,
+      "community": 12,
+      "lang": "pt",
+      "topic": "other"
+    },
+    {
+      "id": "p-0600aa1f0d",
+      "participation": 0.812,
+      "cross_share": 0.75,
+      "degree": 8,
+      "community": 22,
+      "lang": "unlabelled",
+      "topic": "other"
+    },
+    {
+      "id": "p-dc73453bf4",
+      "participation": 0.806,
+      "cross_share": 0.798,
+      "degree": 128,
+      "community": 9,
+      "lang": "en",
+      "topic": "other"
+    },
+    {
+      "id": "p-9332f1939a",
+      "participation": 0.8,
+      "cross_share": 0.8,
+      "degree": 4,
+      "community": 10,
+      "lang": "nb",
+      "topic": "other"
+    },
+    {
+      "id": "p-b038e858a5",
+      "participation": 0.79,
+      "cross_share": 0.692,
+      "degree": 16,
+      "community": 9,
+      "lang": "en",
+      "topic": "other"
+    },
+    {
+      "id": "p-a6cd8ec3b8",
+      "participation": 0.789,
+      "cross_share": 0.754,
+      "degree": 32,
+      "community": 9,
+      "lang": "unlabelled",
+      "topic": "other"
+    },
+    {
+      "id": "p-3b98579ea4",
+      "participation": 0.787,
+      "cross_share": 0.625,
+      "degree": 32,
+      "community": 2,
+      "lang": "en",
+      "topic": "other"
+    },
+    {
+      "id": "p-fbf799aded",
+      "participation": 0.787,
+      "cross_share": 0.731,
+      "degree": 16,
+      "community": 10,
+      "lang": "unlabelled",
+      "topic": "other"
+    },
+    {
+      "id": "p-d0f1b6370d",
+      "participation": 0.781,
+      "cross_share": 0.75,
+      "degree": 8,
+      "community": 13,
+      "lang": "en",
+      "topic": "other"
+    },
+    {
+      "id": "p-d3e258dcbb",
+      "participation": 0.781,
+      "cross_share": 0.615,
+      "degree": 8,
+      "community": 2,
+      "lang": "unlabelled",
+      "topic": "other"
+    }
+  ],
+  "privacy": {
+    "published_identifiers": "salted HMAC pseudonyms; the salt is a random local file that is never committed",
+    "omitted": [
+      "handles",
+      "DIDs",
+      "post text",
+      "post URLs",
+      "timestamps",
+      "exact degrees",
+      "communities under 20 accounts"
+    ]
+  }
+}
