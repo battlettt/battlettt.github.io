@@ -138,7 +138,17 @@ async function replay(body) {
   show(0); body.append(el('p', 'fine', 'A made-up story told with real tool output (shortened). The email and login log are the sample files in each repository. The port scan ran on two test services on my own computer. All addresses are reserved for examples.'));
 }
 
-const DEMOS = { a: ['Plugin Warden', 'Paste a plugin script and see what would worry the scanner.', warden], b: ['Playlist Analyzer', 'See which songs clash, and a better order.', playlist], c: ['Fake Company in a Box', 'Build a whole fake company in one click.', company], d: ['Model Scout', 'Pick a job and get the AI model that fits.', scout], e: ['Smishield', 'Paste a text message and see if it is a scam.', smishield], replay: ['Attack replay', 'Follow one attack and see which tool catches each step.', replay, 'tryd--term'] };
+/* Desk Orbit: the project's own demo page, shown in place without its page header */
+async function desk(body) {
+  const f = el('iframe', 'sim'); f.title = 'Desk Orbit simulation'; f.src = new URL('../print-lab/desk-orbit/index.html', import.meta.url);
+  f.addEventListener('load', () => {
+    const d = f.contentDocument, s = d.createElement('style'); s.textContent = 'body{background:none}body>header,.pl-back{display:none!important}main{padding:0!important}'; d.head.append(s);
+    const fit = () => { f.style.height = Math.ceil(d.querySelector('main').getBoundingClientRect().height) + 4 + 'px'; }; fit(); new f.contentWindow.ResizeObserver(fit).observe(d.querySelector('main'));
+  });
+  body.append(f, el('p', 'fine', 'Every number here is simulated. Desk Orbit is designed but not built, and this page is a simplified sketch of the full simulator.'));
+}
+
+const DEMOS = { a: ['Plugin Warden', 'Paste a plugin script and see what would worry the scanner.', warden], b: ['Playlist Analyzer', 'See which songs clash, and a better order.', playlist], c: ['Fake Company in a Box', 'Build a whole fake company in one click.', company], d: ['Model Scout', 'Pick a job and get the AI model that fits.', scout], e: ['Smishield', 'Paste a text message and see if it is a scam.', smishield], desk: ['Desk Orbit', 'Drag a lamp and watch the head turn to it, then pick how it answers.', desk], replay: ['Attack replay', 'Follow one attack and see which tool catches each step.', replay, 'tryd--term'] };
 export async function open(id, opener) {
   const [t, s, fn, cls] = DEMOS[id]; await cssReady(); const body = shell(t, s, cls, opener), wait = el('p', 'sub', 'Loading'); body.append(wait);
   try { const hold = el('div'); await fn(hold); wait.replaceWith(hold); } catch (e) { console.warn('try:', e); wait.textContent = 'The demo could not load. Check your connection, or use the live link instead.'; }

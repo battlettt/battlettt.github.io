@@ -1125,7 +1125,7 @@ html{scroll-padding-top:4.5rem}
 #hardware .more--dnp>.hw-dnp{margin-top:1.25rem}
 #hardware .more>summary{color:var(--gold)}
 
-/* ── Print Lab: ten planned builds that are part printed, part wired, part code.
+/* ── Print Lab: three builds, designed and simulated but not built, that are part printed, part wired, part code.
    World: a textured spring-steel build plate under a slicer preview.
    Slicer line colours carry meaning: outer wall orange, inner wall yellow, infill red,
    support green, travel blue. Fixed dark plate in both colour schemes. ── */
@@ -1162,7 +1162,7 @@ html{scroll-padding-top:4.5rem}
   #print .pl-card:has(.more[open]){grid-column:1/-1}
 }
 #print .pl-card{position:relative;background:var(--pl-card);border:1px solid var(--pl-line);box-shadow:none;border-radius:6px}
-#print .pl-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;align-items:center;margin:0}
+#print .pl-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;align-items:center;margin:0 0 .5rem}
 #print .pl-card .idx{color:var(--dim)}
 #print .pl-q{display:inline-flex;align-items:center;gap:.4rem;font:500 .75rem "IBM Plex Mono",monospace;color:var(--pl-trav)}
 #print .pl-q::before{content:"";width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid currentColor}
@@ -1182,6 +1182,42 @@ html{scroll-padding-top:4.5rem}
 #print .pl-spec div:nth-child(3){--k:var(--pl-trav)}
 #print .pl-spec div:nth-child(4){--k:var(--pl-sup)}
 #print .pl-foot{margin:2rem 0 0;max-width:46rem;font-size:.9375rem;color:var(--dim)}
+/* buttons, then links; everything longer sits in More */
+#print .pl-do{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem;margin:1rem 0 .25rem}
+#print .pl-do p{margin:0}
+#print .pl-do button{min-height:2.75rem;padding:0 1.15rem;border:1.5px solid var(--pl-wall);border-radius:4px;font:600 .9375rem var(--sans);cursor:pointer;transition:background .2s ease,color .2s ease}
+#print .try button{background:var(--pl-wall);color:#191714}
+#print .try button:hover{background:#ffc06e;border-color:#ffc06e}
+#print .hw-3d{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+#print .hw-3d[hidden]{display:none}
+#print .hw-3d button{background:none;color:var(--pl-wall)}
+#print .hw-3d button:hover{background:var(--pl-wall);color:#191714}
+#print .hw-3d button[aria-busy=true]{opacity:.7}
+#print .hw-3d span{color:var(--dim);font-size:.875rem}
+#print .hw-3d span:empty{display:none}
+#print .go a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(242,162,58,.6);text-underline-offset:4px}
+#print .go a:hover{color:var(--pl-wall)}
+#print .ai-stats{background:var(--pl-line);border-color:var(--pl-line)}
+#print .ai-stats li{background:#1c1a17}
+#print .ai-stats b{color:var(--pl-wall);font-variant-numeric:tabular-nums}
+#print .ai-stats span{color:#d9d1c4}
+@media (max-width:40rem){#print .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
+#print .hw-bom-h{margin:1.25rem 0 .45rem;font:600 .875rem var(--sans);color:var(--fg)}
+#print .hw-bom{margin:0 0 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));column-gap:1.5rem}
+#print .hw-bom div{display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:.65rem;padding:.5rem 0;border-bottom:1px dotted var(--pl-line)}
+#print .hw-bom dt{align-self:start;border:1px solid var(--pl-line);border-radius:2px;text-align:center;font:400 .75rem/1.6 "IBM Plex Mono",monospace;color:var(--dim)}
+#print .hw-bom dd{margin:0;font-size:.875rem;line-height:1.45;color:var(--dim)}
+#print .hw-bom dd b{display:block;font-weight:600;color:var(--fg)}
+/* the flagship: full width, with its front view drawn in printed layers */
+#print .pl-shot{width:min(15rem,72%);height:auto;margin:1.25rem auto .5rem;display:block}
+@media (min-width:56rem){
+  #print .pl-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(1.5rem,4vw,3.5rem);padding:clamp(1.75rem,3vw,2.5rem)}
+  #print .pl-lead>*{grid-column:1}
+  #print .pl-lead>.pl-top,#print .pl-lead>.more{grid-column:1/-1}
+  #print .pl-lead>.pl-shot{grid-column:2;grid-row:2/span 5;align-self:center;width:clamp(15rem,24vw,20rem);margin:.5rem 0}
+  #print .pl-lead h3{align-self:end;font-size:clamp(2.25rem,4vw,3.25rem)}
+  #print .pl-lead .gist{font-size:1.25rem;max-width:34ch}
+}
 
 /* archive: pick a chapter, see one chapter */
 .chidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 2.5rem;padding-block:clamp(1.5rem,4vw,3rem)}
@@ -2073,7 +2109,7 @@ html{scroll-padding-top:4.5rem}
         <p class="stats-meta">
           <span><b>22</b> live in browser</span>
           <span><b>4,282</b> passing tests</span>
-          <span><b>13</b> themed chapters</span>
+          <span><b>14</b> themed chapters</span>
         </p>
       </div>
 
@@ -2087,6 +2123,7 @@ html{scroll-padding-top:4.5rem}
             <li><span>Data</span><b>5</b></li>
             <li><span>Applied AI</span><b>4</b></li>
             <li><span>Product</span><b>4</b></li>
+            <li><span>Print Lab</span><b>3</b></li>
             <li><span>Opus 5.5</span><b>2</b></li>
             <li><span>Money Tools</span><b>2</b></li>
             <li><span>Music</span><b>1</b></li>
@@ -2108,7 +2145,7 @@ html{scroll-padding-top:4.5rem}
     <span class="archive__btn" aria-hidden="true"><span class="archive__show">Open the workshop</span><span class="archive__hide">Close the workshop</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span></span></summary>
   <nav class="wrap chidx" aria-label="Choose a chapter">
     <a href="#opus" style="--sw:var(--c-op)"><i></i><b>Opus 5.5</b><span>Flagship long builds: Lure and Faultline</span></a>
-    <a href="#print" style="--sw:var(--c-pl)"><i></i><b>Print Lab</b><span>Planned builds that are part 3D printed, part wired, part code</span></a>
+    <a href="#print" style="--sw:var(--c-pl)"><i></i><b>Print Lab</b><span>Three builds designed and simulated, ready to be 3D printed</span></a>
     <a href="#security" style="--sw:var(--c-sec)"><i></i><b>Security</b><span>Tools that scan, grade, prove provenance and audit RF</span></a>
     <a href="#ai" style="--sw:var(--c-ai)"><i></i><b>AI/ML</b><span>Models, and tests that keep them honest</span></a>
     <a href="#data" style="--sw:var(--c-data)"><i></i><b>Data</b><span>Bad data, sensor ledgers, market replays, networks and pay models</span></a>
@@ -2126,7 +2163,7 @@ html{scroll-padding-top:4.5rem}
       <a href="#work" class="chapters__all">All chapters</a>
       <a href="#opus" style="--sw:var(--c-op)"><i></i>Opus 5.5 <small>2</small></a>
       <a href="#hardware" style="--sw:var(--c-hw)"><i></i>Hardware <small>5</small></a>
-      <a href="#print" style="--sw:var(--c-pl)"><i></i>Print Lab <small>10</small></a>
+      <a href="#print" style="--sw:var(--c-pl)"><i></i>Print Lab <small>3</small></a>
       <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>9</small></a>
       <a href="#ai" style="--sw:var(--c-ai)"><i></i>AI/ML <small>8</small></a>
       <a href="#data" style="--sw:var(--c-data)"><i></i>Data <small>5</small></a>
@@ -2210,15 +2247,16 @@ html{scroll-padding-top:4.5rem}
 
   <!-- ═════════ SECURITY ═════════ -->
   <!-- ═════════ PRINT LAB ═════════
-       Ten planned builds, each part 3D printed, part wired, part code. None built yet; cards say so.
+       Three builds, designed and simulated in Claude 3D Builds. None built yet; cards say so.
+       Demos are copies of each project's software/demo in print-lab/<id>/; 3D models are in hw3d/models/printlab.js.
        When one ships, move it to its subject chapter (or Hardware) with real repo numbers. CSS under "Print Lab". -->
   <section class="ch anim-ch" id="print" aria-labelledby="pl-h">
     <div class="wrap">
       <div class="pl-open rv">
         <div>
-          <p class="pl-kick"><b>Plate 00</b> &middot; queued, nothing printed yet</p>
+          <p class="pl-kick"><b>Plate 00</b> &middot; designed and simulated, nothing printed yet</p>
           <h2 id="pl-h">Built on the <span>print bed.</span></h2>
-          <p class="thesis">Builds I plan to make where the printer, the wiring and the code each carry part of the job. They take the work into new ground: manufacturing security, materials, health, ecology, robotics, optics, aerodynamics, accessibility, music and space. None of them is built yet, so there are no results here; each card says what gets printed, what gets wired, what the code does and what the finished build has to prove.</p>
+          <p class="thesis">Three machines where the printer, the wiring and the code each carry part of the job. Each one was designed and stress tested on screen in Claude 3D Builds, Anthropic&#x27;s 3D design tool. When I build them, the parts will be printed at my school&#x27;s Rapid Prototyping Centre. Nothing is built yet, so every result here is simulated or an estimate.</p>
           <ul class="pl-key" aria-label="What the colours mean">
             <li style="--k:var(--pl-wall)"><i></i>Prints</li>
             <li style="--k:var(--pl-inner)"><i></i>Wires</li>
@@ -2245,138 +2283,72 @@ html{scroll-padding-top:4.5rem}
       </div>
 
       <div class="pl-grid">
+        <article class="ai-card pl-card pl-lead anim-rv" data-cat="print">
+          <p class="pl-top"><span class="idx">Plate 01 / light and robotics</span><span class="pl-q">Designed and simulated, not built yet</span></p>
+          <h3>Desk Orbit</h3>
+          <p class="meta">ESP32-S3, four light sensors, two stepper motors, five lamps, printed pedestal</p>
+          <p class="gist">A small robot head for your desk that finds the lights in a room, measures each one and answers with its own light.</p>
+          <svg class="pl-shot" viewBox="-104 0 208 226" role="img" aria-label="Front view of the Desk Orbit design: a square sensor head held between two arms, on a round turntable and base">
+            <defs><pattern id="pl-lay" width="6" height="3" patternUnits="userSpaceOnUse"><path d="M0 .4h6" stroke="#191714" stroke-width=".7"/></pattern></defs>
+            <g id="pl-orb"><path d="M-100 222L-86 169h172l14 53z" fill="#e6cb52"/><path d="M-86 142h172v23h-172z" fill="#f2a23a"/><path d="M-52 135h104v7h-104z" fill="#e6cb52"/><path d="M-101.6 142V31h48.6v111zM53 142V31h48.6v111z" fill="#f2a23a"/></g>
+            <path d="M-100 222L-86 169h172l14 53zM-86 142h172v23h-172zM-52 135h104v7h-104zM-101.6 142V31h48.6v111zM53 142V31h48.6v111z" fill="url(#pl-lay)"/>
+            <path d="M-53 48h106v16h-106z" fill="#8a7f6d"/>
+            <rect x="-50" y="6" width="100" height="100" rx="1.5" fill="#efe9df"/><rect x="-46" y="10" width="92" height="92" rx="1" fill="#2c2822"/>
+            <rect x="-38" y="36" width="38" height="45" rx="2" fill="#efe9df"/><rect x="-34.5" y="45" width="31" height="32" rx="1" fill="#33433c"/>
+            <rect x="14" y="26.5" width="15" height="15" fill="#6aa8e8"/><circle cx="21.5" cy="58" r="6.5" fill="#efe9df"/><circle cx="21.5" cy="80" r="4.5" fill="#e6cb52"/>
+            <rect x="-15" y="186" width="30" height="18" rx="2" fill="#191714"/><path d="M-9 195h18" stroke="#6cc28a" stroke-width="2.5"/>
+          </svg>
+          <div class="pl-do"><p class="try"><button type="button" data-try="desk">Try it here<span class="sr">: Desk Orbit</span></button></p><p class="hw-3d" hidden><button type="button" data-hw3d="desk-orbit" aria-label="View Desk Orbit in 3D">View in 3D</button><span></span></p></div>
+          <ul class="go"><li><a href="print-lab/desk-orbit/">Open the simulation full size<span class="sr">: Desk Orbit</span></a></li><li><a href="https://claude.ai/artifact/TqCaJxCZN9p87nN284ksTZ">Open the 3D design<span class="sr">: Desk Orbit</span></a></li></ul>
+          <details class="more"><summary>More<span class="sr"> about Desk Orbit</span></summary><div class="more__in">
+          <p class="flow-h">How it would work</p>
+          <ol class="flow"><li>Scan the room for lamps</li><li>Turn until the lamp is centred</li><li>Measure colour, brightness and flicker</li><li>Turn round and answer with its own light</li><li>Show the reading on the base</li></ol>
+          <ul class="ai-stats"><li><b>0.134°</b><span>simulated tracking error once locked, after starting 12° off in pan and 5° off in tilt</span></li><li><b>3.24</b><span>lowest simulated strength safety factor (target 3), at the pan hub with motors stalled and a 30 N shove</span></li><li><b>$82.73</b><span>estimated cost to print every part at the school print centre</span></li></ul>
+          <p class="desc">The head is a 100 mm cube, sized like a 1U CubeSat, on a round pedestal. A slip ring lets it spin without limit, and it tilts from 20 degrees below level to straight up. Four photodiodes behind a square opening steer it onto a lamp. Then it reads the spectrum, colour temperature, lux, flicker and melanopic EDI, which is how strongly light acts on the body clock. Its answer comes from five lamps on the back of the head. It can mimic a lamp&#x27;s colour, add light to bring a tinted spot closer to daylight white, fill in the dips of a flickering lamp, replay a recorded sunset or decode a message blinked by a lamp. A liquid crystal visor darkens the camera&#x27;s whole view when a light is too bright. The simulation shows the limits too. Mimic matches colour, not the full spectrum, and it could make only 53.6 of the 400 lux of a bright fluorescent tube. With a realistic delay and sensor noise, flicker filling cut a simulated 40 percent flicker to 15.37 percent. Correcting and filling both make the spot brighter. First firmware is written but not compiled, and colour correction still runs only in the simulator.</p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom"><div><dt>U1</dt><dd><b>ESP32-S3 camera board</b>Runs the tracking and light mixing, and has the camera.</dd></div><div><dt>U2</dt><dd><b>AS7341 colour sensor</b>Reads the light in 11 channels for colour temperature, lux and melanopic EDI.</dd></div><div><dt>U3</dt><dd><b>Four BPW34 photodiodes</b>Sit behind a 7 mm opening and show which way to turn.</dd></div><div><dt>U4</dt><dd><b>OPT101 light sensor</b>Fast enough to catch flicker and blinked messages.</dd></div><div><dt>D1</dt><dd><b>Five 3 W lamps</b>Red, green, blue, warm white and cool white, capped at 6 W together, with a heatsink, a fan, a heat alarm and a separate 65 °C cutoff.</dd></div><div><dt>MO1</dt><dd><b>Two stepper motors</b>Turn and tilt the head through toothed belts.</dd></div><div><dt>J1</dt><dd><b>12-wire slip ring</b>Carries power and data through the turning joint.</dd></div><div><dt>Y1</dt><dd><b>Liquid crystal visor</b>A flip-up window that dims the camera only.</dd></div></dl>
+          <dl class="pl-spec"><div><dt>Prints</dt><dd>Head, yoke, turntable and pedestal: 35 different parts, about 1.2 kg by the print estimate, none needing supports</dd></div><div><dt>Wires</dt><dd>Tracking, colour and flicker sensors, five lamps and their drivers, two motors and a slip ring</dd></div><div><dt>Code</dt><dd>Python room simulator, C++ firmware for the ESP32 and a Wi-Fi dashboard</dd></div><div><dt>Proves</dt><dd>How close real tracking, colour and flicker readings come to the simulation</dd></div></dl>
+          <ul class="tags"><li>Robotics</li><li>Optics</li><li>Colour science</li><li>ESP32</li><li>C++</li><li>Python</li><li>CAD</li></ul>
+          </div></details>
+        </article>
         <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 01 / manufacturing security</span><span class="pl-q">Queued, not built yet</span></p>
+          <p class="pl-top"><span class="idx">Plate 02 / materials and data</span><span class="pl-q">Designed and simulated, not built yet</span></p>
+          <h3>Layer Pull</h3>
+          <p class="meta">1 kN frame, 200 kg load cell, ball screw, webcam, ESP32</p>
+          <p class="gist">A desktop machine that pulls 3D printed bars until they break, to learn how print settings change strength.</p>
+          <div class="pl-do"><p class="hw-3d" hidden><button type="button" data-hw3d="layer-pull" aria-label="View Layer Pull in 3D">View in 3D</button><span></span></p></div>
+          <ul class="go"><li><a href="print-lab/layer-pull/">Try the simulation<span class="sr">: Layer Pull</span></a></li><li><a href="https://claude.ai/artifact/RbjmnSrDbn1aADGaNSxiMk">Open the 3D design<span class="sr">: Layer Pull</span></a></li></ul>
+          <details class="more"><summary>More<span class="sr"> about Layer Pull</span></summary><div class="more__in">
+          <p class="flow-h">How it would work</p>
+          <ol class="flow"><li>Print bars with different settings</li><li>Clamp one and shut the door</li><li>Pull slowly until it breaks</li><li>Measure force and real stretch</li><li>Predict strength for settings not yet tried</li></ol>
+          <ul class="ai-stats"><li><b>3.49%</b><span>simulated error in stiffness using clean camera images, against 69.91% using machine travel</span></li><li><b>3.31</b><span>lowest simulated strength safety factor among the printed parts tested (target 3), at the motor tower; the aluminium top beams have only a rough estimate</span></li><li><b>$157.09</b><span>estimated print cost at the school print centre, test bars included</span></li></ul>
+          <p class="desc">Strength charts for printed plastic rarely match the printer you own. This machine pulls standard test bars (ISO 527-2 type 1BA) and saves each result with the settings that made it. The first experiment is 60 bars in 12 groups, in PLA and PETG. A webcam follows two marks on the bar, because judging stretch from the machine&#x27;s own movement also counts the frame and grips bending. The grips were first drawn as prints and missed their target in the simulated stress test, so they became machined aluminium. The printed corner rails are not meant to carry the pull either: the aluminium uprights do. It is a learning machine, not a certified tester, and its firmware has not been compiled yet.</p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom"><div><dt>LC1</dt><dd><b>200 kg load cell</b>Feels the pull on the bar.</dd></div><div><dt>U3</dt><dd><b>NAU7802 amplifier</b>Turns the load cell signal into numbers.</dd></div><div><dt>U1</dt><dd><b>ESP32 board</b>Runs the motor and stops at a 950 N software limit.</dd></div><div><dt>MO1</dt><dd><b>Geared stepper motor</b>Turns the ball screw that lifts the crosshead.</dd></div><div><dt>C1</dt><dd><b>1080p webcam</b>Measures the real stretch between two marks.</dd></div><div><dt>S1</dt><dd><b>Stop button and door switch</b>The button cuts the motor power line and the door switch works a relay on it, so neither needs software.</dd></div></dl>
+          <dl class="pl-spec"><div><dt>Prints</dt><dd>Crosshead plates, motor tower, corner rails, door latch, console and the test bars</dd></div><div><dt>Wires</dt><dd>Load cell and amplifier, geared motor and driver, limit switches, door switch and relay, emergency stop</dd></div><div><dt>Code</dt><dd>ESP32 control loop, video stretch tracker in Python and OpenCV, strength model with error ranges</dd></div><div><dt>Proves</dt><dd>How well the model predicts bars it has never seen</dd></div></dl>
+          <ul class="tags"><li>Materials testing</li><li>Python</li><li>OpenCV</li><li>Machine learning</li><li>ESP32</li><li>Experiment design</li></ul>
+          </div></details>
+        </article>
+        <article class="ai-card pl-card anim-rv" data-cat="print">
+          <p class="pl-top"><span class="idx">Plate 03 / manufacturing security</span><span class="pl-q">Designed and simulated, not built yet</span></p>
           <h3>Toolpath Notary</h3>
-          <p class="meta">Klipper or Marlin printer, Raspberry Pi 5, current and vibration sensing</p>
-          <p class="gist">Listens to a 3D printer&#x27;s motors and stops the print when the part being made drifts from the file that was approved.</p>
+          <p class="meta">Raspberry Pi 5, motion, sound and current sensors, clip-on pods</p>
+          <p class="gist">Listens to a 3D printer and pauses it when the part being made drifts from the file that was approved.</p>
+          <div class="pl-do"><p class="hw-3d" hidden><button type="button" data-hw3d="toolpath-notary" aria-label="View Toolpath Notary in 3D">View in 3D</button><span></span></p></div>
+          <ul class="go"><li><a href="print-lab/toolpath-notary/">Try the simulation<span class="sr">: Toolpath Notary</span></a></li><li><a href="https://claude.ai/artifact/6CCh2JCkNrKjpsPvYdgdMz">Open the 3D design<span class="sr">: Toolpath Notary</span></a></li></ul>
           <details class="more"><summary>More<span class="sr"> about Toolpath Notary</span></summary><div class="more__in">
           <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Sign the approved G-code</li><li>Predict each layer&#x27;s motor signature</li><li>Measure motor current and vibration live</li><li>Compare layer by layer</li><li>Pause the printer and name the layer</li></ol>
-          <p class="desc">Published attacks have shown that a tampered print file can hide a void inside a part so it looks fine and then fails under load. This build treats the printer as something to audit: a simulator turns the signed G-code into the motor current and vibration each layer should produce, clip-on sensors measure what really happens, and a streaming comparator pauses the print the moment the two disagree. A bench of deliberately sabotaged files, voids, thinner walls and changed infill, becomes the test set, so the report can say which attacks it catches and which it misses.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Clip-on sensor pods for the stepper leads and frame, and a vented enclosure for the Pi</dd></div><div><dt>Wires</dt><dd>Hall-effect current sensors on two stepper phases, a contact microphone and an accelerometer on the toolhead</dd></div><div><dt>Code</dt><dd>Python G-code simulator, signal-matching pipeline, Moonraker API hook to pause the print</dd></div><div><dt>Proves</dt><dd>Which sabotaged files are caught, at which layer, and how often a clean print is wrongly stopped</dd></div></dl>
+          <ol class="flow"><li>Sign the approved print file</li><li>Predict how each layer should feel</li><li>Measure motion, sound and motor current</li><li>Compare layer by layer</li><li>Pause the printer and name the layer</li></ol>
+          <ul class="ai-stats"><li><b>6 of 7</b><span>kinds of simulated tampering caught, in all five runs of each; a tiny gap in the infill was missed every time</span></li><li><b>0 of 5</b><span>clean simulated prints paused by mistake</span></li><li><b>$6.96</b><span>estimated print cost at the school print centre; lowest simulated strength safety factor 3.03 (target 2)</span></li></ul>
+          <p class="desc">Published attacks have shown that a tampered print file can hide an empty space inside a part, so it looks fine and then fails under load. This kit checks the printer from the outside. The approved file is signed, along with a fingerprint of every layer. A simulator works out what each layer should feel and sound like, and clip-on sensors check what really happens. A ring of lights shows green, amber or red. In the simulation, the measured printer deliberately behaves a little differently from the prediction, and a real one will be harder still. It misses very small edits: a few missing infill lines on one layer got through every time. It also cannot see a change that keeps every move and only stops the plastic. Nothing on the printer is cut or rewired, and it is only for a printer you own. The program that reads the real sensors is not written yet, and the circuit has not been tried on a breadboard.</p>
+          <p class="hw-bom-h">How the hardware is used</p>
+          <dl class="hw-bom"><div><dt>U1</dt><dd><b>Raspberry Pi 5</b>Compares each layer and asks the printer to pause.</dd></div><div><dt>U2</dt><dd><b>Two ADXL345 motion sensors</b>One rides on the toolhead, one sits on the frame.</dd></div><div><dt>MK1</dt><dd><b>Contact microphone</b>Hears the frame hum through a USB sound card.</dd></div><div><dt>H1</dt><dd><b>Two DRV5055 field sensors</b>Clip beside the motor cables and feel the current without touching a wire.</dd></div><div><dt>U6</dt><dd><b>Raspberry Pi Pico</b>Sits on a sensor board, samples the motion and field sensors at a steady pace, and passes them to the Pi.</dd></div><div><dt>D1</dt><dd><b>Ring of 12 lights</b>Glows under the printed notary seal.</dd></div></dl>
+          <dl class="pl-spec"><div><dt>Prints</dt><dd>Two sensor pods, two cable clamps, and a hub with a notary seal: 111 g in all by the print estimate</dd></div><div><dt>Wires</dt><dd>Motion sensors, contact microphone, field sensors, light ring and a Raspberry Pi 5</dd></div><div><dt>Code</dt><dd>Python print file simulator, Ed25519 signing, layer matching and a Klipper pause</dd></div><div><dt>Proves</dt><dd>Which tampered files a real printer gives away, and how often a clean print is stopped</dd></div></dl>
           <ul class="tags"><li>Python</li><li>Klipper</li><li>Side channels</li><li>Signal processing</li><li>OT security</li><li>Raspberry Pi</li></ul>
           </div></details>
         </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 02 / materials and data</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Layer Pull</h3>
-          <p class="meta">Printed tensile tester, load cell, NEMA 17 lead screw, ESP32</p>
-          <p class="gist">A printed machine that pulls test bars apart and learns which slicer settings make a part strongest.</p>
-          <details class="more"><summary>More<span class="sr"> about Layer Pull</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Slice test bars across a settings grid</li><li>Print and label each bar</li><li>Pull it to failure</li><li>Record force against stretch</li><li>Model strength from the settings</li></ol>
-          <p class="desc">Everyone argues about infill, wall count and print orientation; this machine settles it with data. A printed frame with a lead screw and load cell pulls standard dog-bone bars until they break, logs a stress-strain curve for each, and a camera watches marks on the bar to estimate stretch. Every bar carries its slicer settings, so the dataset grows into a model that predicts strength before printing and says how confident it is. The rig is checked against known weights before any number is trusted, and its readings are compared with published filament data.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>The test frame, wedge grips, camera mount and every test bar</dd></div><div><dt>Wires</dt><dd>Load cell with an HX711 amplifier, stepper and lead screw, limit switches, USB camera</dd></div><div><dt>Code</dt><dd>ESP32 firmware, a web dashboard for live curves, a Python dataset and a strength model</dd></div><div><dt>Proves</dt><dd>How print settings change strength and stiffness, from parts it broke itself</dd></div></dl>
-          <ul class="tags"><li>ESP32</li><li>Load cell</li><li>Computer vision</li><li>Regression</li><li>Materials testing</li><li>Python</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 03 / assistive health</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Steady Spoon</h3>
-          <p class="meta">Handheld stabiliser, IMU, two micro servos, ESP32-S3</p>
-          <p class="gist">A printed spoon handle that senses a hand tremor and moves the tip the other way to keep food on it.</p>
-          <details class="more"><summary>More<span class="sr"> about Steady Spoon</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Sense hand motion</li><li>Separate tremor from intent</li><li>Move the tip against the tremor</li><li>Measure on a shaker rig</li><li>Log the trend for the user</li></ol>
-          <p class="desc">Tremor tends to sit in a frequency band apart from the slow, deliberate motion of bringing a spoon to the mouth. An IMU in the handle separates the two in real time and two micro servos move a printed gimbal against the tremor. Before it goes near a person, a printed shaker rig replays recorded tremor so the cancelling can be measured the same way every time. A small companion page shows the tremor trend over weeks. It is a student build, not a medical device, and the page says so.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Handle shell, two-axis gimbal, a printed shaker test rig and swappable utensil tips</dd></div><div><dt>Wires</dt><dd>BMI270 IMU, two micro servos, ESP32-S3, small LiPo and charger</dd></div><div><dt>Code</dt><dd>Real-time band filter and control loop in C++, a shaker-rig test harness, a tremor trend page</dd></div><div><dt>Proves</dt><dd>How much shaking reaches the tip with the stabiliser on versus off, measured on the rig</dd></div></dl>
-          <ul class="tags"><li>C++</li><li>ESP32</li><li>Control systems</li><li>IMU</li><li>Accessibility</li><li>Health tech</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 04 / ecology</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Hive Gate</h3>
-          <p class="meta">Printed hive entrance, infrared gates, Pi Zero 2 W camera, solar</p>
-          <p class="gist">A printed beehive entrance that counts bees in and out and photographs them to spot mites early.</p>
-          <details class="more"><summary>More<span class="sr"> about Hive Gate</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Bees walk single-file lanes</li><li>Infrared gates read direction</li><li>A camera photographs each lane</li><li>Spot mites on the bees</li><li>Daily foraging and mite report</li></ol>
-          <p class="desc">Varroa mites are a major threat to honey bee colonies and are usually found by hand checks. This entrance splits traffic into narrow printed lanes, each with two infrared beams so direction can be told from which one breaks first. A camera above the lanes takes photos that a small vision model checks for mites, and a solar-powered Pi sends a daily report: how many trips went out, how many came back, and whether mites are showing up. The model is trained on public bee images first and checked with a local beekeeper&#x27;s colony before any result is claimed.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Multi-lane entrance block in weatherproof ASA, camera hood and solar mount</dd></div><div><dt>Wires</dt><dd>Infrared emitter and receiver pairs per lane, Pi Zero 2 W and camera, temperature and humidity sensor, solar panel</dd></div><div><dt>Code</dt><dd>Lane direction logic, a small mite detector, and a daily report page</dd></div><div><dt>Proves</dt><dd>Whether the counts match a hand count from video, and how often mites are flagged correctly</dd></div></dl>
-          <ul class="tags"><li>Raspberry Pi</li><li>Computer vision</li><li>Edge ML</li><li>Solar</li><li>Ecology</li><li>Python</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 05 / robotics</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Boardsight Arm</h3>
-          <p class="meta">Printed arm, servo gearboxes, overhead camera, reuses Boardsight</p>
-          <p class="gist">A printed robot arm that plays real chess, using Boardsight to read the board and checking every move it makes.</p>
-          <details class="more"><summary>More<span class="sr"> about Boardsight Arm</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Boardsight reads the board</li><li>An engine picks the move</li><li>Plan the arm&#x27;s path</li><li>Pick up and place the piece</li><li>Re-read the board to confirm</li></ol>
-          <p class="desc">Boardsight already reads chess positions from video; this gives it hands. A printed arm with geared joints and a magnet in the gripper lifts pieces fitted with steel washers. The camera that reads the board also calibrates the arm, so square positions come from what it sees rather than hand-tuned numbers, and after every move it re-reads the board to prove the piece landed where it meant. A simulator runs the full loop first, and the first real goal is a whole game against a person with no missed placements.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Arm links, printed planetary gearboxes, magnetic gripper and base</dd></div><div><dt>Wires</dt><dd>Serial bus servos, an electromagnet, an overhead camera, Raspberry Pi 5</dd></div><div><dt>Code</dt><dd>Boardsight vision, Stockfish, inverse kinematics, camera-based calibration and a simulator</dd></div><div><dt>Proves</dt><dd>How often a piece lands on the right square, checked by the arm&#x27;s own camera</dd></div></dl>
-          <ul class="tags"><li>Robotics</li><li>Inverse kinematics</li><li>Computer vision</li><li>Python</li><li>Simulation</li><li>Chess</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 06 / optics and food fraud</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Sap Prism</h3>
-          <p class="meta">Printed spectrometer, diffraction grating, Pi camera, LED sources</p>
-          <p class="gist">A printed spectrometer that checks whether maple syrup has been cut with cheaper sugar syrup.</p>
-          <details class="more"><summary>More<span class="sr"> about Sap Prism</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Calibrate on known light lines</li><li>Shine light through the sample</li><li>Capture its spectrum</li><li>Compare with real syrup</li><li>Verdict with a confidence</li></ol>
-          <p class="desc">Food fraud often means diluting something expensive with something cheap, and maple syrup is a fitting Canadian test. A light-tight printed body holds a slit, a diffraction grating and a Pi camera; light passes through a cuvette of syrup and the camera records its spectrum. Wavelengths are calibrated against the known lines of a fluorescent lamp, and a classifier is trained on pure syrups and on mixes made at measured ratios. The result says how sure it is, and samples it has never seen get reported as unknown instead of being forced into a guess.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Light-tight body, adjustable slit, grating mount and cuvette holder</dd></div><div><dt>Wires</dt><dd>Diffraction grating, Pi camera, white and UV LEDs, Raspberry Pi</dd></div><div><dt>Code</dt><dd>Wavelength calibration, spectrum capture, a classifier with an unknown-sample check</dd></div><div><dt>Proves</dt><dd>How small a dilution it can catch on mixes made at known ratios</dd></div></dl>
-          <ul class="tags"><li>Optics</li><li>Spectroscopy</li><li>Raspberry Pi</li><li>Classification</li><li>Food safety</li><li>Python</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 07 / aerodynamics</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Desk Tunnel</h3>
-          <p class="meta">Printed wind tunnel, pressure sensor, load cell balance, ESP32</p>
-          <p class="gist">A printed desktop wind tunnel that tests printed wings and checks the results against simulation.</p>
-          <details class="more"><summary>More<span class="sr"> about Desk Tunnel</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Generate a wing shape</li><li>Print the test section</li><li>Sweep the angle of attack</li><li>Measure lift and drag</li><li>Compare with simulation</li></ol>
-          <p class="desc">A modular tunnel printed in sections: a honeycomb straightener, a contraction, a clear test section and a fan. A two-axis load cell balance measures lift and drag on printed wing sections while a servo sweeps the angle of attack, and a pressure sensor measures airspeed. The code compares every curve with XFOIL&#x27;s prediction for the same shape, and where they disagree the report explains why, from tunnel walls to the rough surface of a printed part. The last step closes the loop: the software proposes a shape, the printer makes it, the tunnel judges it.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>Tunnel sections, honeycomb straightener, wing sections and the balance mount</dd></div><div><dt>Wires</dt><dd>Duct fan and speed controller, differential pressure sensor, two load cells, servo, ESP32</dd></div><div><dt>Code</dt><dd>Sweep controller, lift and drag curves, XFOIL comparison and a shape-search loop</dd></div><div><dt>Proves</dt><dd>How closely measured curves follow simulation, and where and why they part</dd></div></dl>
-          <ul class="tags"><li>Aerodynamics</li><li>ESP32</li><li>XFOIL</li><li>Data acquisition</li><li>Optimisation</li><li>Python</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 08 / accessibility</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Touch Map</h3>
-          <p class="meta">Generated tactile maps, embedded NFC tags, phone or ESP32 audio</p>
-          <p class="gist">Turns a floor plan or street map into a printable tactile map whose labels speak when touched.</p>
-          <details class="more"><summary>More<span class="sr"> about Touch Map</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Load a floor plan or OpenStreetMap area</li><li>Simplify into raised paths and textures</li><li>Place spoken labels</li><li>Export a printable model</li><li>Tap a spot to hear it</li></ol>
-          <p class="desc">Tactile maps help blind and low-vision people learn a space before they walk it, but making one by hand takes skill. This tool takes a floor plan or an OpenStreetMap area, simplifies it into paths, walls and textures that fingers can tell apart, and exports a model ready to print. Labels would take up too much room in braille, so key points get a pocket for an NFC tag that a phone reads aloud, or touch pads wired to a small board with a speaker. Spacing rules come from published tactile graphics guidelines, and the first maps go to blind testers before the design is called done.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>The map itself, with raised paths, textured zones and pockets for tags</dd></div><div><dt>Wires</dt><dd>NFC stickers read by a phone, or capacitive touch pads with an ESP32 and a small speaker</dd></div><div><dt>Code</dt><dd>Map simplifier, tactile texture library, mesh export and label audio</dd></div><div><dt>Proves</dt><dd>Whether testers can find a named place on a map they have never touched</dd></div></dl>
-          <ul class="tags"><li>Accessibility</li><li>OpenStreetMap</li><li>Geometry</li><li>Mesh generation</li><li>NFC</li><li>TypeScript</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 09 / music and acoustics</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Bore Tune</h3>
-          <p class="meta">Printed wind instrument, acoustic model, USB microphone, servo blower</p>
-          <p class="gist">Software designs a printed flute that plays in tune, listens to the print, and corrects the next one.</p>
-          <details class="more"><summary>More<span class="sr"> about Bore Tune</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Choose a key and range</li><li>Model the bore and holes</li><li>Print the instrument</li><li>A blower plays each note</li><li>Measure pitch and correct</li></ol>
-          <p class="desc">Where to drill each finger hole on a flute is an acoustics problem, and a printer can make any answer exactly. An acoustic model of the bore places the holes for a chosen scale, the printer makes it, and a small blower with a printed mouthpiece plays every fingering the same way each time while a microphone measures the pitch. The difference between the model and the real instrument feeds the next design, so each print should land closer to in tune, and the report shows that error shrinking from one print to the next.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>The instrument body, mouthpiece, and a jig that holds it at the blower</dd></div><div><dt>Wires</dt><dd>USB measurement microphone, small blower with speed control, servo finger pads</dd></div><div><dt>Code</dt><dd>Transfer-matrix bore model, hole placement optimiser, pitch detection and correction loop</dd></div><div><dt>Proves</dt><dd>How far each note is from in tune, print after print</dd></div></dl>
-          <ul class="tags"><li>Acoustics</li><li>Optimisation</li><li>DSP</li><li>Music</li><li>Python</li><li>Closed loop</li></ul>
-          </div></details>
-        </article>
-        <article class="ai-card pl-card anim-rv" data-cat="print">
-          <p class="pl-top"><span class="idx">Idea 10 / space systems</span><span class="pl-q">Queued, not built yet</span></p>
-          <h3>Desk Orbit</h3>
-          <p class="meta">Printed 1U CubeSat frame, reaction wheel, IMU, magnetorquer, ESP32</p>
-          <p class="gist">A printed 1U CubeSat that hangs from a thread and turns itself to point at a lamp using a spinning wheel.</p>
-          <details class="more"><summary>More<span class="sr"> about Desk Orbit</span></summary><div class="more__in">
-          <p class="flow-h">How it would work</p>
-          <ol class="flow"><li>Simulate the satellite first</li><li>Hang it from a thin thread</li><li>Spin down any tumble</li><li>Point at the sun lamp</li><li>Compare with the simulation</li></ol>
-          <p class="desc">Small satellites turn by spinning a wheel inside them the other way. This build makes that visible on a desk: a printed 1U frame hangs from a thin thread so it can only rotate about one axis, and a brushless reaction wheel, an IMU and photodiode sun sensors let it find and hold a lamp. A simulator runs the same control code first, and a 3D view shows the simulated and real satellite side by side, so every gap between model and hardware is out in the open. A coil magnetorquer adds a second way to dump spin, as real satellites do.</p>
-          <dl class="pl-spec"><div><dt>Prints</dt><dd>1U frame, reaction wheel hub, sun sensor ring and the hanging fixture</dd></div><div><dt>Wires</dt><dd>Small brushless motor and driver, IMU, four photodiodes, a wound magnetorquer coil, ESP32</dd></div><div><dt>Code</dt><dd>Attitude simulator, detumble and pointing controllers, live 3D comparison view</dd></div><div><dt>Proves</dt><dd>How fast and how steadily it points, in hardware next to the simulation</dd></div></dl>
-          <ul class="tags"><li>Aerospace</li><li>Control systems</li><li>ESP32</li><li>Simulation</li><li>CubeSat</li><li>C++</li></ul>
-          </div></details>
-        </article>
       </div>
-      <p class="pl-foot">As each one is built it moves to the chapter it belongs in, with its source, its 3D model and numbers from its own repository.</p>
+      <p class="pl-foot">When one is built, it moves to the chapter it belongs in, with its source and measured numbers in place of the simulated ones.</p>
     </div>
   </section>
 
@@ -4582,6 +4554,7 @@ document.addEventListener('click', function (e) {
       focus: { count: 1, names: ['Focus Session Tracker'] },
       hardware: { count: 0, names: ['Physical PCBs + 3D models'] },
       data: { count: 3, names: ['Tape Replay', 'Crosstalk', 'Co-op Market Model'] },
+      print: { count: 0, names: ['Designed and simulated, not built yet'] },
       research: { count: 0, names: ['Written analysis'] }
     };
 

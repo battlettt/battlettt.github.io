@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Orbit</title>
+<meta name="description" content="Simulation of a desk instrument that finds, measures and answers the lights in a room. Not built yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 6h32v32H16zM8 46h48v12H8z' fill='%23f2a23a'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f0e6;
+  --ink: #1c1914;
+  --muted: #5c564c;
+  --card: #fffdf8;
+  --line: #d9d1c3;
+  --accent: #0f6b4c;
+  --accent-ink: #f4fff8;
+  --floor: #e7e1d4;
+  --warn: #8a3d12;
+}
+:root[data-theme="dark"] {
+  --bg: #14171c;
+  --ink: #f2efe8;
+  --muted: #b7b1a6;
+  --card: #1d222a;
+  --line: #343b46;
+  --accent: #7dcea0;
+  --accent-ink: #102218;
+  --floor: #1a1f27;
+  --warn: #f0b429;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c;
+    --ink: #f2efe8;
+    --muted: #b7b1a6;
+    --card: #1d222a;
+    --line: #343b46;
+    --accent: #7dcea0;
+    --accent-ink: #102218;
+    --floor: #1a1f27;
+    --warn: #f0b429;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+header, main { max-width: 1080px; margin: 0 auto; padding: 1rem 1.25rem; }
+header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0.3rem 0; }
+.lede { color: var(--muted); max-width: 42rem; }
+button, input { font: inherit; color: inherit; }
+button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr); gap: 1rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+.stage, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.75rem;
+}
+canvas { width: 100%; height: auto; background: var(--floor); border-radius: 12px; touch-action: none; }
+.modes, .lamps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.stat { display: grid; grid-template-columns: 8rem 1fr; gap: 0.2rem 0.6rem; font-variant-numeric: tabular-nums; }
+.stat dt { color: var(--muted); }
+.note { color: var(--muted); font-size: 0.92rem; }
+.warn { color: var(--warn); }
+label { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.92rem; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<nav class="pl-back" aria-label="Portfolio" style="max-width:1080px;margin:0 auto;padding:.5rem 1.25rem 0;font-size:.9375rem"><a href="../../#print" style="display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;text-underline-offset:4px">Back to the portfolio</a></nav>
+<header>
+  <div>
+    <h1>Desk Orbit</h1>
+    <p class="lede">A desk head that turns toward a lamp, reads it, and answers with its own light. This page is a light sketch of the simulator. The numbers in the Python tests are the ones to trust.</p>
+  </div>
+  <button id="theme" type="button">Theme</button>
+</header>
+<main>
+  <div class="layout">
+    <div class="stage">
+      <canvas id="room" width="720" height="520" role="img" aria-label="Top-down room. The head is in the centre. Lamps can be dragged."></canvas>
+      <p class="note" id="canvas-note">Drag a lamp, or set its position below. The head turns to the selected lamp.</p>
+    </div>
+    <div class="panel">
+      <h2>Answer</h2>
+      <div class="modes" role="group" aria-label="Answer mode">
+        <button type="button" data-mode="track" aria-pressed="true">Track</button>
+        <button type="button" data-mode="mimic" aria-pressed="false">Mimic</button>
+        <button type="button" data-mode="neutral" aria-pressed="false">Neutralise</button>
+        <button type="button" data-mode="fill" aria-pressed="false">Flicker fill</button>
+        <button type="button" data-mode="replay" aria-pressed="false">Replay</button>
+        <button type="button" data-mode="visor" aria-pressed="false">Visor</button>
+        <button type="button" data-mode="lifi" aria-pressed="false">Li-Fi</button>
+      </div>
+      <dl class="stat" id="stats"></dl>
+      <p class="note" id="mode-note"></p>
+      <h2>Lamps</h2>
+      <div class="lamps" id="lamp-buttons"></div>
+      <div id="sliders"></div>
+      <label>Visor closed <input id="visor" type="range" min="0" max="100" value="0"></label>
+      <label>Replay moment <input id="replay" type="range" min="0" max="100" value="0"></label>
+    </div>
+  </div>
+</main>
+<script>
+const LAMPS = [
+  { id: "window", name: "Window", x: 1.55, y: -0.15, cd: 200, flicker: 0, hz: 0, cct: 6504, xy: [0.313, 0.329], medi: 1.00, color: "#d8e4f2", payload: "" },
+  { id: "desk", name: "Desk lamp", x: 0.72, y: 0.55, cd: 60, flicker: 35, hz: 120, cct: 2721, xy: [0.460, 0.414], medi: 0.32, color: "#e7b15a", payload: "" },
+  { id: "task", name: "Task lamp", x: -0.95, y: 0.85, cd: 55, flicker: 0, hz: 0, cct: 5006, xy: [0.346, 0.364], medi: 0.71, color: "#f2f0e4", payload: "" },
+  { id: "tube", name: "Fluorescent", x: -0.35, y: -1.25, cd: 70, flicker: 28, hz: 100, cct: 4037, xy: [0.403, 0.466], medi: 0.45, color: "#d5f0d0", payload: "" },
+  { id: "beacon", name: "Beacon", x: 1.15, y: 1.05, cd: 30, flicker: 0, hz: 2000, cct: 4000, xy: [0.38, 0.38], medi: 0.8, color: "#c9b6f2", payload: "ORBIT" }
+];
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.getElementById("room");
+const ctx = canvas.getContext("2d");
+let selected = 0;
+let mode = "track";
+let head = 0;
+let drag = -1;
+
+function ieeeLimit(hz) {
+  if (hz <= 0) return 100;
+  if (hz < 90) return 0.025 * hz;
+  if (hz <= 1250) return 0.08 * hz;
+  return 100;
+}
+
+function wrap(deg) {
+  return ((deg + 180) % 360 + 360) % 360 - 180;
+}
+
+function lampGeometry(lamp) {
+  const r = Math.hypot(lamp.x, lamp.y);
+  const az = Math.atan2(lamp.y, lamp.x) * 180 / Math.PI;
+  const lux = r < 0.15 ? 0 : lamp.cd / (r * r);
+  return { r, az, lux, medi: lux * lamp.medi };
+}
+
+function visorFactor() {
+  const closed = Number(document.getElementById("visor").value) / 100;
+  const volts = 5 * closed;
+  if (volts <= 1) return 0.30 - 0.02 * volts;
+  if (volts >= 4) return 0.05 + (0.03 - 0.05) * Math.min(1, volts - 4);
+  const span = (volts - 1) / 3;
+  const smooth = span * span * (3 - 2 * span);
+  return 0.30 + (0.05 - 0.30) * smooth;
+}
+
+function replayState() {
+  const t = Number(document.getElementById("replay").value) / 100;
+  const cct = 6500 + (2200 - 6500) * t;
+  return { t, cct };
+}
+
+function modeNote(lamp, geo) {
+  if (mode === "mimic") return "Mimic is a metamer: five LEDs match CIE x, y and lux, not the spectrum. The warm-white self-match in the benchmark has a delta u'v' at the solver floor.";
+  if (mode === "neutral") return "Neutralise only adds light. The patch gets brighter, and the mix is right at one distance.";
+  if (mode === "fill") {
+    return "Flicker fill adds light in anti-phase. It does not cancel the optical field. With enough emitter lux the simulator residual is under 1 percent. This lamp is at " + lamp.flicker + " percent.";
+  }
+  if (mode === "replay") {
+    const play = replayState();
+    return "Replay is a stored timeline. This slider runs a fake sunset from 6500 K down to 2200 K. Now " + play.cct.toFixed(0) + " K.";
+  }
+  if (mode === "visor") return "The shutter is a flip-up frame over the camera only, not the sensors. It is one cell, so that whole view dims together. Open is about 30 percent. Closed, at 5 V, about 3 percent remains.";
+  if (mode === "lifi") return lamp.payload ? "Manchester beacon decoded: " + lamp.payload + "." : "Point at the beacon. Its Manchester payload is ORBIT, above flicker fusion, so the lamp looks steady.";
+  return "Tracking uses the quadrant error in the Python model. This view turns the head toward the selected lamp.";
+}
+
+function renderStats() {
+  const lamp = LAMPS[selected];
+  const geo = lampGeometry(lamp);
+  const limit = ieeeLimit(lamp.hz || 120);
+  const risk = lamp.flicker <= limit;
+  const rows = [
+    ["Lamp", lamp.name],
+    ["Bearing", geo.az.toFixed(0) + " deg"],
+    ["Distance", geo.r.toFixed(2) + " m"],
+    ["Lux at head", geo.lux.toFixed(0)],
+    ["CCT", (mode === "replay" ? replayState().cct : lamp.cct).toFixed(0) + " K"],
+    ["CIE x, y", lamp.xy[0].toFixed(3) + ", " + lamp.xy[1].toFixed(3)],
+    ["mEDI estimate", geo.medi.toFixed(0) + " lux"],
+    ["Flicker", lamp.flicker + "% at " + (lamp.hz || 0) + " Hz"],
+    ["IEEE 1789", lamp.flicker === 0 ? "no modulation" : (risk ? "low risk" : "above low-risk limit")],
+    ["Visor", (visorFactor() * 100).toFixed(0) + "% transmission, full frame"]
+  ];
+  document.getElementById("stats").innerHTML = rows.map(function (row) {
+    return "<dt>" + row[0] + "</dt><dd>" + row[1] + "</dd>";
+  }).join("");
+  document.getElementById("mode-note").textContent = modeNote(lamp, geo);
+  canvas.setAttribute("aria-label", "Room. Head aimed near " + geo.az.toFixed(0) + " degrees. Selected lamp " + lamp.name + ".");
+}
+
+function worldToCanvas(x, y) {
+  const pad = 36;
+  const scale = (canvas.width - pad * 2) / 4.4;
+  return [canvas.width / 2 + x * scale, canvas.height / 2 - y * scale];
+}
+
+function canvasToWorld(px, py) {
+  const pad = 36;
+  const scale = (canvas.width - pad * 2) / 4.4;
+  return [(px - canvas.width / 2) / scale, (canvas.height / 2 - py) / scale];
+}
+
+function draw() {
+  const lamp = LAMPS[selected];
+  const target = Math.atan2(lamp.y, lamp.x);
+  const targetDeg = target * 180 / Math.PI;
+  if (reduce) head = target;
+  else head += wrap(targetDeg - head * 180 / Math.PI) * Math.PI / 180 * 0.12;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--floor");
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--line");
+  ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+  const origin = worldToCanvas(0, 0);
+  ctx.save();
+  ctx.translate(origin[0], origin[1]);
+  ctx.rotate(Math.PI / 2 - head);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink");
+  ctx.fillRect(-14, -16, 28, 32);
+  ctx.beginPath();
+  ctx.moveTo(0, -28);
+  ctx.lineTo(8, -12);
+  ctx.lineTo(-8, -12);
+  ctx.closePath();
+  ctx.fill();
+  if (mode === "mimic" || mode === "neutral" || mode === "fill") {
+    ctx.fillStyle = lamp.color;
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.arc(0, -34, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+
+  LAMPS.forEach(function (item, index) {
+    const p = worldToCanvas(item.x, item.y);
+    ctx.beginPath();
+    ctx.fillStyle = item.color;
+    ctx.arc(p[0], p[1], index === selected ? 16 : 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = index === selected ? 3 : 1;
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink");
+    ctx.stroke();
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink");
+    ctx.font = "14px Segoe UI, sans-serif";
+    ctx.fillText(item.name, p[0] + 18, p[1] + 4);
+  });
+
+  if (mode === "visor") {
+    const transmission = visorFactor();
+    ctx.fillStyle = "rgba(0,0,0," + (1 - transmission).toFixed(3) + ")";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  renderStats();
+  if (!reduce) requestAnimationFrame(draw);
+}
+
+document.getElementById("lamp-buttons").innerHTML = LAMPS.map(function (lamp, index) {
+  return '<button type="button" data-lamp="' + index + '">' + lamp.name + "</button>";
+}).join("");
+
+document.getElementById("sliders").innerHTML = LAMPS.map(function (lamp, index) {
+  return '<label>' + lamp.name + ' x <input data-axis="x" data-lamp="' + index + '" type="range" min="-2" max="2" step="0.01" value="' + lamp.x + '"></label>' +
+    '<label>' + lamp.name + ' y <input data-axis="y" data-lamp="' + index + '" type="range" min="-2" max="2" step="0.01" value="' + lamp.y + '"></label>';
+}).join("");
+
+document.querySelectorAll("[data-mode]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    mode = button.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(function (other) {
+      other.setAttribute("aria-pressed", other === button ? "true" : "false");
+    });
+    if (reduce) draw();
+  });
+});
+
+document.querySelectorAll("[data-lamp]").forEach(function (control) {
+  control.addEventListener("input", function () {
+    const index = Number(control.dataset.lamp);
+    selected = index;
+    if (control.dataset.axis) LAMPS[index][control.dataset.axis] = Number(control.value);
+    if (reduce) draw();
+  });
+  control.addEventListener("click", function () {
+    if (control.dataset.axis) return;
+    selected = Number(control.dataset.lamp);
+    if (reduce) draw();
+  });
+});
+
+canvas.addEventListener("pointerdown", function (event) {
+  const rect = canvas.getBoundingClientRect();
+  const px = (event.clientX - rect.left) * canvas.width / rect.width;
+  const py = (event.clientY - rect.top) * canvas.height / rect.height;
+  drag = LAMPS.findIndex(function (lamp) {
+    const p = worldToCanvas(lamp.x, lamp.y);
+    return Math.hypot(p[0] - px, p[1] - py) < 20;
+  });
+  if (drag >= 0) {
+    selected = drag;
+    canvas.setPointerCapture(event.pointerId);
+  }
+});
+canvas.addEventListener("pointermove", function (event) {
+  if (drag < 0) return;
+  const rect = canvas.getBoundingClientRect();
+  const px = (event.clientX - rect.left) * canvas.width / rect.width;
+  const py = (event.clientY - rect.top) * canvas.height / rect.height;
+  const world = canvasToWorld(px, py);
+  LAMPS[drag].x = Math.max(-2, Math.min(2, world[0]));
+  LAMPS[drag].y = Math.max(-2, Math.min(2, world[1]));
+  document.querySelector('[data-axis="x"][data-lamp="' + drag + '"]').value = LAMPS[drag].x;
+  document.querySelector('[data-axis="y"][data-lamp="' + drag + '"]').value = LAMPS[drag].y;
+  if (reduce) draw();
+});
+canvas.addEventListener("pointerup", function () { drag = -1; });
+document.getElementById("visor").addEventListener("input", function () { if (reduce) draw(); });
+document.getElementById("replay").addEventListener("input", function () { if (reduce) draw(); });
+document.getElementById("theme").addEventListener("click", function () {
+  const root = document.documentElement;
+  const current = root.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : current === "light" ? "dark" : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+  root.setAttribute("data-theme", next);
+  if (reduce) draw();
+});
+
+if (reduce) draw();
+else requestAnimationFrame(draw);
+</script>
+</body>
+</html>

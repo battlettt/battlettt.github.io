@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer Pull demo</title>
+<meta name="description" content="Simulation of a desktop machine that pulls 3D printed bars until they break. Not built yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 4h28v14l-8 10v8l8 10v14H18V46l8-10v-8l-8-10z' fill='%23e2584a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #efe6d4;
+    --panel: #f7f2e8;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --line: #d4c4ae;
+    --curve: #9d3418;
+    --yield: #0e6b58;
+    --focus: #1d4e89;
+    --bone: #d7d2c8;
+    --mark: #1c1915;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #12161b;
+      --panel: #1c222b;
+      --ink: #f4efe6;
+      --muted: #c9c0b3;
+      --line: #343c48;
+      --curve: #f0a36a;
+      --yield: #8fd0b4;
+      --focus: #9ec1ee;
+      --bone: #3a424e;
+      --mark: #f4efe6;
+    }
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #efe6d4; --panel: #f7f2e8; --ink: #1c1915; --muted: #5c564c;
+    --line: #d4c4ae; --curve: #9d3418; --yield: #0e6b58; --focus: #1d4e89;
+    --bone: #d7d2c8; --mark: #1c1915;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #12161b; --panel: #1c222b; --ink: #f4efe6; --muted: #c9c0b3;
+    --line: #343c48; --curve: #f0a36a; --yield: #8fd0b4; --focus: #9ec1ee;
+    --bone: #3a424e; --mark: #f4efe6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.45;
+  }
+  header, main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: end; padding: 28px 0 8px; }
+  h1 { font-family: Georgia, Palatino, serif; font-weight: 500; font-size: clamp(32px, 5vw, 48px); margin: 0; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  button.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border-radius: 16px; padding: 16px; }
+  label { display: block; margin: 14px 0; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  input[type="range"] { width: 100%; accent-color: var(--curve); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-size: 14px; padding: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .choices label { margin: 0; }
+  canvas { width: 100%; height: auto; background: transparent; display: block; }
+  svg.bone { width: 100%; height: 72px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stats div { border-top: 1px solid var(--line); padding-top: 8px; }
+  .stats span { display: block; color: var(--muted); font-size: 12px; }
+  .stats strong { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; }
+  #live { min-height: 1.4em; }
+  footer { color: var(--muted); font-size: 13px; padding: 8px 0 32px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav class="pl-back" aria-label="Portfolio" style="max-width:1080px;margin:0 auto;padding:.5rem 1.25rem 0;font-size:.9375rem"><a href="../../#print" style="display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;text-underline-offset:4px">Back to the portfolio</a></nav>
+<header>
+  <div>
+    <h1>Layer Pull</h1>
+    <p class="lede">A simulated pull of a 3 mm ISO 527-2 type 1BA bar. The drawing exaggerates stretch by 8 times. Numbers are the model, not a lab test.</p>
+  </div>
+  <button type="button" id="theme">Theme</button>
+</header>
+<main>
+  <div class="layout">
+    <form class="panel" id="controls">
+      <fieldset>
+        <legend>Material</legend>
+        <div class="choices" id="materials"></div>
+      </fieldset>
+      <label>
+        <span class="row"><span>Walls</span><output id="walls-out">4</output></span>
+        <input id="walls" type="range" min="1" max="8" step="1" value="4" aria-describedby="walls-out">
+      </label>
+      <label>
+        <span class="row"><span>Infill</span><output id="infill-out">100%</output></span>
+        <input id="infill" type="range" min="0" max="100" step="5" value="100">
+      </label>
+      <label>
+        <span class="row"><span>Orientation</span><output id="orient-out">flat</output></span>
+        <input id="orient" type="range" min="0" max="2" step="1" value="0" aria-valuetext="flat">
+      </label>
+      <button class="solid" type="button" id="play">Play pull</button>
+    </form>
+    <section class="panel">
+      <svg class="bone" viewBox="0 0 320 80" role="img" aria-label="Dog-bone specimen">
+        <g id="bar" transform-origin="160 40">
+          <path id="shape" fill="var(--bone)" d="M20 18 H70 C90 18 100 28 120 32 H200 C220 28 230 18 250 18 H300 V62 H250 C230 62 220 52 200 48 H120 C100 52 90 62 70 62 H20 Z"/>
+          <rect class="mark" x="128" y="30" width="8" height="20" fill="var(--mark)"/>
+          <rect class="mark" x="184" y="30" width="8" height="20" fill="var(--mark)"/>
+        </g>
+      </svg>
+      <canvas id="plot" width="720" height="380" aria-label="Engineering stress versus strain"></canvas>
+      <p id="live" role="status"></p>
+      <div class="stats" id="stats"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  Simulated from published FDM ranges. The print plan is PLA and PETG only. A 3 mm PAHT-CF bar would pass 1 kN, so it is not in that plan. Crosshead travel on the real frame stops at 100 mm, short of the switches at 104 mm.
+</footer>
+<script id="model-anchors" type="application/json">
+{
+  "line_width_mm": 0.42,
+  "top_layers": 3,
+  "bottom_layers": 3,
+  "thickness_mm": 3.0,
+  "width_mm": 5.0,
+  "gauge_mm": 25.0,
+  "area_mm2": 15.0,
+  "inplane_efficiency": {"rectilinear": 0.95, "grid": 0.82, "gyroid": 0.74, "honeycomb": 0.78},
+  "upright_efficiency": {"rectilinear": 0.98, "grid": 0.94, "gyroid": 0.9, "honeycomb": 0.92},
+  "bond": {"modulus_inplane": 0.05, "modulus_upright": 0.12, "strength_inplane": 0.1, "strength_upright": 0.25},
+  "materials": {
+    "PLA": {"modulus_mpa": 3368.0, "uts_mpa": 56.6, "yield_fraction": 0.96, "plastic_strain": 0.0045, "elongation": 0.021, "failure": "brittle", "z_modulus": 0.72, "z_strength": 0.5, "z_elongation": 0.7, "on_edge_modulus": 1.02, "on_edge_strength": 1.03, "on_edge_elongation": 1.0},
+    "PETG": {"modulus_mpa": 1700.0, "uts_mpa": 45.0, "yield_fraction": 0.62, "plastic_strain": 0.02, "elongation": 0.09, "failure": "ductile", "z_modulus": 0.78, "z_strength": 0.6, "z_elongation": 0.75, "on_edge_modulus": 1.02, "on_edge_strength": 1.03, "on_edge_elongation": 1.0},
+    "PAHT-CF": {"modulus_mpa": 3860.0, "uts_mpa": 92.0, "yield_fraction": 0.68, "plastic_strain": 0.02, "elongation": 0.084, "failure": "ductile", "z_modulus": 0.5647668393782384, "z_strength": 0.5108695652173914, "z_elongation": 0.488095238095238, "on_edge_modulus": 1.01, "on_edge_strength": 1.02, "on_edge_elongation": 1.0}
+  }
+}
+</script>
+<script id="model-script">
+function createModel(A) {
+  function roundHalfUp(v) { return Math.floor(v + 0.5); }
+  function efficiency(pattern, infill, orientation) {
+    const table = orientation === "upright" ? A.upright_efficiency : A.inplane_efficiency;
+    const base = table[pattern];
+    const t = Math.min(1, Math.max(0, infill / 100));
+    return base + (1 - base) * t;
+  }
+  function areas(s) {
+    const h = A.thickness_mm;
+    const b = A.width_mm;
+    const wall = s.walls * A.line_width_mm;
+    const total = h * b;
+    if (s.orientation === "flat") {
+      const n = Math.max(1, roundHalfUp(h / s.layer_height_mm));
+      const skin = Math.min(n, A.top_layers + A.bottom_layers);
+      const skinArea = total * (skin / n);
+      const coreBand = total - skinArea;
+      const wallFrac = Math.min(1, (2 * wall) / b);
+      const wallArea = coreBand * wallFrac;
+      return [skinArea + wallArea, coreBand - wallArea];
+    }
+    if (s.orientation === "on_edge") {
+      const innerH = Math.max(0, h - 2 * wall);
+      const skinMm = Math.min(b, (A.top_layers + A.bottom_layers) * s.layer_height_mm);
+      const innerB = Math.max(0, b - skinMm);
+      const core = innerH * innerB;
+      return [total - core, core];
+    }
+    const innerH = Math.max(0, h - 2 * wall);
+    const innerB = Math.max(0, b - 2 * wall);
+    const core = innerH * innerB;
+    return [total - core, core];
+  }
+  function fraction(s) {
+    const pair = areas(s);
+    const total = pair[0] + pair[1];
+    const eff = efficiency(s.pattern, s.infill, s.orientation);
+    const inf = Math.min(1, Math.max(0, s.infill / 100));
+    return (pair[0] + pair[1] * inf * eff) / total;
+  }
+  function bond(lh, orientation, kind) {
+    const clipped = Math.min(0.32, Math.max(0.08, lh));
+    const which = orientation === "upright" ? "upright" : "inplane";
+    return Math.pow(0.20 / clipped, A.bond[kind + "_" + which]);
+  }
+  function nominal(s) {
+    const m = A.materials[s.material];
+    const frac = fraction(s);
+    let eOr = 1, sOr = 1, elOr = 1;
+    if (s.orientation === "on_edge") {
+      eOr = m.on_edge_modulus; sOr = m.on_edge_strength; elOr = m.on_edge_elongation;
+    } else if (s.orientation === "upright") {
+      eOr = m.z_modulus; sOr = m.z_strength; elOr = m.z_elongation;
+    }
+    const modulus = Math.max(1, m.modulus_mpa * frac * eOr * bond(s.layer_height_mm, s.orientation, "modulus"));
+    const uts = Math.max(0.1, m.uts_mpa * frac * sOr * bond(s.layer_height_mm, s.orientation, "strength"));
+    const sy = m.yield_fraction * uts;
+    const ey = sy / modulus;
+    let elongation;
+    if (m.failure === "brittle") elongation = ey + m.plastic_strain * elOr;
+    else elongation = Math.max(m.elongation * elOr * (0.70 + 0.30 * frac), ey + 0.012);
+    return { modulus: modulus, uts: uts, sy: sy, elongation: elongation, failure: m.failure, fraction: frac };
+  }
+  function stressIntact(bar, strain) {
+    const ey = bar.sy / bar.modulus;
+    const ef = bar.elongation;
+    if (strain <= 0) return 0;
+    if (strain < ey) return bar.modulus * strain;
+    const s = Math.min(strain, ef);
+    if (bar.failure === "brittle") {
+      const span = ef - ey;
+      const frac = span <= 1e-12 ? 1 : Math.min(1, (s - ey) / span);
+      return bar.sy + (bar.uts - bar.sy) * frac;
+    }
+    const span = Math.max(ef - ey, 1e-9);
+    const epsU = ey + 0.72 * span;
+    if (s <= epsU) {
+      let frac = (s - ey) / Math.max(epsU - ey, 1e-12);
+      frac = frac * frac * (3 - 2 * frac);
+      return bar.sy + (bar.uts - bar.sy) * frac;
+    }
+    const frac = Math.min(1, (s - epsU) / Math.max(ef - epsU, 1e-12));
+    return bar.uts + (0.92 * bar.uts - bar.uts) * frac;
+  }
+  function curve(bar, n) {
+    const strain = [];
+    const stress = [];
+    for (let i = 0; i < n; i++) {
+      const e = bar.elongation * (i / (n - 1));
+      strain.push(e);
+      stress.push(stressIntact(bar, e));
+    }
+    return { strain: strain, stress: stress };
+  }
+  return { nominal: nominal, stressIntact: stressIntact, curve: curve, area: A.area_mm2 };
+}
+</script>
+<script>
+const ORIENT = ["flat", "on edge", "upright"];
+const ORIENT_KEY = ["flat", "on_edge", "upright"];
+const model = createModel(JSON.parse(document.getElementById("model-anchors").textContent));
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const materials = ["PLA", "PETG", "PAHT-CF"];
+const matBox = document.getElementById("materials");
+materials.forEach((name, i) => {
+  const id = "mat-" + i;
+  const label = document.createElement("label");
+  label.innerHTML = '<input type="radio" name="material" value="' + name + '"' + (i === 0 ? " checked" : "") + "> " + name;
+  matBox.appendChild(label);
+});
+
+const walls = document.getElementById("walls");
+const infill = document.getElementById("infill");
+const orient = document.getElementById("orient");
+const live = document.getElementById("live");
+const plot = document.getElementById("plot");
+const bar = document.getElementById("bar");
+let frame = 0;
+let playing = false;
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function settings() {
+  const material = document.querySelector('input[name="material"]:checked').value;
+  return {
+    material: material,
+    walls: Number(walls.value),
+    infill: Number(infill.value),
+    pattern: "rectilinear",
+    layer_height_mm: 0.20,
+    orientation: ORIENT_KEY[Number(orient.value)]
+  };
+}
+function fmt(n, d) { return Number(n).toFixed(d); }
+
+function draw(progress) {
+  const s = settings();
+  const spec = model.nominal(s);
+  const series = model.curve(spec, 180);
+  const n = Math.max(2, Math.round(series.strain.length * progress));
+  const ctx = plot.getContext("2d");
+  const w = plot.width, h = plot.height;
+  ctx.clearRect(0, 0, w, h);
+  const left = 58, right = 16, top = 16, bottom = 36;
+  const smax = series.strain[series.strain.length - 1];
+  const ymax = spec.uts * 1.08;
+  const X = v => left + v / smax * (w - left - right);
+  const Y = v => top + (1 - v / ymax) * (h - top - bottom);
+  ctx.strokeStyle = css("--line");
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 4; i++) {
+    const y = Y(ymax * i / 4);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(w - right, y); ctx.stroke();
+  }
+  ctx.strokeStyle = css("--curve");
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) {
+    const x = X(series.strain[i]), y = Y(series.stress[i]);
+    if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = css("--muted");
+  ctx.font = "14px Segoe UI, sans-serif";
+  ctx.fillText("stress, MPa", 8, 18);
+  ctx.fillText("engineering strain", left, h - 12);
+  const strainNow = series.strain[n - 1];
+  const gain = 8;
+  bar.setAttribute("transform", "translate(160 40) scale(" + (1 + strainNow * gain) + " 1) translate(-160 -40)");
+  const force = spec.uts * model.area;
+  const note = force > 950 ? " Peak force is past the 950 N software limit." : "";
+  live.textContent = s.material + ", " + s.walls + " walls, " + s.infill + "% infill, " + ORIENT[Number(orient.value)] + ". " + spec.failure + " failure." + note;
+  document.getElementById("stats").innerHTML = [
+    ["Modulus", fmt(spec.modulus, 0) + " MPa"],
+    ["UTS", fmt(spec.uts, 1) + " MPa"],
+    ["Peak force", fmt(force, 0) + " N"],
+    ["Elongation", fmt(spec.elongation * 100, 2) + "%"],
+    ["Fill fraction", fmt(spec.fraction, 2)],
+    ["Mode", spec.failure]
+  ].map(pair => "<div><span>" + pair[0] + "</span><strong>" + pair[1] + "</strong></div>").join("");
+}
+
+function stopPlay() { playing = false; if (frame) cancelAnimationFrame(frame); }
+function play() {
+  stopPlay();
+  if (reduced) { draw(1); return; }
+  playing = true;
+  const start = performance.now();
+  const duration = 2800;
+  const tick = (now) => {
+    if (!playing) return;
+    const p = Math.min(1, (now - start) / duration);
+    draw(p);
+    if (p < 1) frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+
+function refreshLabels() {
+  document.getElementById("walls-out").textContent = walls.value;
+  document.getElementById("infill-out").textContent = infill.value + "%";
+  const name = ORIENT[Number(orient.value)];
+  document.getElementById("orient-out").textContent = name;
+  orient.setAttribute("aria-valuetext", name);
+}
+
+["input", "change"].forEach(evt => {
+  document.getElementById("controls").addEventListener(evt, () => {
+    refreshLabels();
+    stopPlay();
+    draw(1);
+  });
+});
+document.getElementById("play").addEventListener("click", play);
+document.getElementById("theme").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  draw(1);
+});
+refreshLabels();
+draw(1);
+</script>
+</body>
+</html>
