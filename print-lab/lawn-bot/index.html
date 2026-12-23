@@ -37,9 +37,9 @@
   <nav class="pl-back" aria-label="Portfolio"><a href="../../#print">Back to the portfolio</a></nav>
   <header>
     <h1 style="margin:0;font-size:1.25rem">Lawn Bot demo</h1>
-    <span class="stat">12.3 kg · track 0.414 m · cut 30 to 70 mm · about 3.6 h a charge in light grass (calculated)</span>
+    <span class="stat">12.8 kg · track 0.414 m · cut 30 to 70 mm · about 3.6 h a charge in light grass (calculated)</span>
   </header>
-  <p class="note">Designed and simulated, not built. This is a flat 2-D sample lawn with a flower bed (no-go), a tree and a slope. The mower is a dot, so the numbers show the plan, not a real machine.</p>
+  <p class="note">Designed and simulated, not built. This is a flat 2-D sample lawn with a flower bed (no-go), a tree and a slope. The mower is a dot, so the numbers show the plan, not a real machine. The boundary and tilt cutoffs have never run on hardware.</p>
   <main>
     <canvas id="c" width="840" height="560" role="img" aria-label="Top view of a sample lawn. A dot follows the chosen mowing pattern, and mown grass turns a lighter green. A flower bed and a tree are no-go areas, and a shaded patch is a slope."></canvas>
     <aside aria-label="Controls and readings">
@@ -56,12 +56,12 @@
       <label>Angle in degrees <input id="angle" type="number" value="20" min="0" max="180"></label>
       <button id="play" type="button">Play</button>
       <button id="reset" type="button">Reset</button>
-      <div class="stat">Coverage <b id="cov">0%</b></div>
+      <div class="stat">Coverage, ignoring edge margin <b id="cov">0%</b></div>
       <div class="stat">Time <b id="time">0 s</b></div>
       <div class="stat">Energy <b id="energy">0 Wh</b></div>
       <div class="stat">Battery <b id="batt">100%</b></div>
       <div class="stat">Blade <b id="blade">off</b></div>
-      <div class="stat">Mass <b>12.3 kg</b></div>
+      <div class="stat">Mass <b>12.8 kg</b></div>
       <div class="stat">Track <b>0.414 m</b></div>
       <div class="stat">Cut height <b>30 to 70 mm</b></div>
       <div class="stat">Charge run <b>3.6 h / 740 m² (calculated)</b></div>
