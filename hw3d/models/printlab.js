@@ -1,7 +1,7 @@
-// Print Lab projects: Desk Orbit, Layer Pull and Toolpath Notary.
+// Print Lab projects: Desk Orbit, Layer Pull, Toolpath Notary and Lawn Bot.
 // Sizes and positions follow each project's CAD assembly, simplified. None of them has been built.
 // The CAD files use x right, y back, z up; the helpers below take those numbers and place them in the viewer (y up, z front).
-import { T, kit, makeInfo, C, G, put, box, cyl, sph, mat, metal, gold, rounded, module, devBoard, pi5, decal } from '../kit.js';
+import { T, kit, makeInfo, C, G, put, box, cyl, sph, mat, metal, gold, rounded, module, devBoard, pi5, decal, gnssPuck } from '../kit.js';
 
 const NOTE = 'Designed and simulated, not built yet. Shapes follow the CAD design but are simplified: screws, inserts and most wiring are left out.';
 const WHITE = '#e4e2dc', GREY = '#8d929b', DARK = '#4a4e57', INK = '#2b2e34', FACE = '#3b3f47', ALU = '#c9ccd1';
@@ -281,4 +281,93 @@ const notary = {
   },
 };
 
-export const models = { 'desk-orbit': orbit, 'layer-pull': pull, 'toolpath-notary': notary };
+/* ---------- Lawn Bot ---------- */
+const lawn = {
+  info: makeInfo('Lawn Bot', 'A robot lawn mower that learns the lawn by satellite and mows it on a schedule', NOTE + ' The wheel arches, wiring and most fixings are left out, and the shell is drawn see-through. Someone qualified should check the design before anyone makes or runs it.', {
+    'Body': {
+      shell: ['M1', 'Shell', 'Four printed PETG panels that float on four posts, so a bump or a lift can be sensed. The roof is meant to carry a person stepping over it, but the nose and tail overhangs are not.', 'Float posts and roof bars'],
+      bars: ['M2', 'Roof bars', 'Three aluminium bars under the roof that pass a heavy load down to six step posts.', 'Shell and step posts'],
+      spine: ['M3', 'Spine', 'A dark printed strip along the roof that carries the mast.', 'Shell'],
+      posts: ['S3', 'Float posts', 'Four posts with magnets and hall sensors. If the shell rises or is pushed, a reading changes. The blade is meant to stop.', 'Safety controller'],
+      light: ['D1', 'Light bar', 'Shows the state from across the lawn.', 'Electronics bay'],
+      rain: ['S4', 'Rain sensor', 'A capacitive comb on the roof. In simulation it noticed rain after about 1.5 s.', 'Electronics bay'],
+      stop: ['S1', 'STOP button', 'A hardware contact in series with the blade and drive enables, so pressing it is meant to cut them without any software.', 'Motor enables'],
+      sonar: ['S2', 'Front sonar', 'Two ultrasonic range sensors that watch for something in the way.', 'Safety controller'] },
+    'Position': {
+      ant: ['U2', 'GNSS antenna and mast', 'A multi-band antenna high above the roof, so it sees the sky.', 'RTK receiver'],
+      rtk: ['U3', 'ZED-F9P RTK receiver', 'Works out position to about 2 cm with corrections from a base station on site. No boundary wire.', 'Pi 5 and antenna'] },
+    'Frame and drive': {
+      deck: ['M4', 'Deck plate', 'A 3 mm plate of 6061-T6 aluminium. Everything heavy bolts to it.', 'Posts, motor blocks and cutting head'],
+      wheelL: ['M5', 'Left drive wheel', 'About 220 mm across, with a printed rim and a soft TPU tread.', 'Left gear motor'],
+      wheelR: ['M6', 'Right drive wheel', 'The same wheel on the right, 414 mm from its twin.', 'Right gear motor'],
+      motors: ['MO1', 'Gear motors and blocks', 'Two 24 V planetary gear motors in carbon-fibre nylon blocks. Their price is a guess, and they have not been measured.', 'Deck and wheels'],
+      caster: ['M7', 'Front casters', 'Two 80 mm swivel wheels on risers.', 'Deck'] },
+    'Cutting': {
+      head: ['M8', 'Cutting head', 'A carbon-fibre nylon carriage that holds the 5010 blade motor.', 'Height drive and deck'],
+      height: ['MO2', 'Height drive', 'A lead screw and small motor that raise the whole head, so the cut can be set from 30 to 70 mm.', 'Cutting head'],
+      blades: ['M9', 'Disc and blades', 'A disc with three pivoting blades. It cuts a 22 cm path.', 'Blade motor'],
+      guard: ['M10', 'Blade guard', 'Four slotted printed pieces, 80 mm from the rim to the blade tip. It is meant to keep feet out, but a small hand could still reach under the lip.', 'Deck'] },
+    'Power and brains': {
+      bat: ['B1', 'Battery pack', 'A certified 7S pack (25.2 V, about 10 Ah) with a built-in battery manager, a fuse and a key switch.', 'Electronics bay'],
+      bay: ['M11', 'Electronics bay', 'A sealed printed box. Sealing is an aim, and nothing has been sprayed.', 'Deck'],
+      brain: ['U1', 'Raspberry Pi 5', 'Plans the pattern, keeps the map and the schedule, and runs the web app.', 'Safety controller, by cable'],
+      safety: ['U4', 'RP2040 safety controller', 'Runs the real-time loop and owns the blade enable. It is meant to cut the blade if the Pi goes quiet for 300 ms.', 'Pi 5, motor drivers and sensors'],
+      w: ['W1', 'Cables', 'Main power and signal runs, drawn loose.', 'Battery, bay and motors'] },
+    'Dock': {
+      dock: ['X1', 'Dock base and tongue', 'Slides up to the mower nose. Its wedge is meant to catch the mower from 50 mm off line.', 'Charging cable'],
+      hood: ['X2', 'Rain hood', 'Printed hood over the dock. It is meant to keep rain off the contacts.', 'Dock base'],
+      pads: ['X3', 'Contact plates', 'Sprung plates that touch skids under the mower nose. A relay is meant to stay open until contact current is confirmed.', 'Fused 29.4 V cable'] },
+  }, [.4, -.62]),
+  build() {
+    const k = kit(), gl = (c, o = .45) => mat(c, { transparent: true, opacity: o, roughness: .5 }), at = (x, y, z) => [x, z, -y];
+    const wh = '#e6e4de', gr = '#8d929b', dk = '#33363d', al = '#c9ccd1';
+    // shell: four panels with a gap for each wheel
+    const sh = G(); for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      sh.add(B(198, 318, 10, gl(wh), sx * 100.5, sy * 160, 252), B(198, 8, 215, gl(wh), sx * 100.5, sy * 326, 40));
+      if (sy < 0) sh.add(B(8, 318, 215, gl(wh), sx * 206, -160, 40));
+      else sh.add(B(8, 53, 215, gl(wh), sx * 206, 28.5, 40), B(8, 33, 215, gl(wh), sx * 206, 301.5, 40), B(8, 230, 30, gl(wh), sx * 206, 170, 222));
+    }
+    k.add('shell', sh, [0, 0, 0], [0, 230, 0]);
+    k.add('bars', G([-200, 0, 200].map(y => B(330, 20, 20, metal(al), 0, y, 232))), [0, 0, 0], [0, 170, 0]);
+    k.add('spine', B(70, 560, 14, mat(dk), 0, 0, 262), [0, 0, 0], [0, 260, 0]);
+    const an = k.add('ant', G(CZ(10, 170, metal(), 0, 60, 276), put(gnssPuck(), 0, 446, -60)), [0, 0, 0], [0, 300, 0]);
+    k.add('light', B(250, 10, 14, mat('#f4f1dc', { roughness: .3 }), 0, -333, 190), [0, 0, 0], [0, 0, 200]);
+    k.add('rain', G(B(90, 70, 2, mat('#2f7a52'), -80, 190, 262), B(70, 50, 1, mat('#c9a455'), -80, 190, 264)), [0, 0, 0], [-120, 200, 0]);
+    k.add('posts', G([[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => G(CZ(8, 40, metal(), sx * 170, sy * 230, 208), B(12, 12, 4, mat('#17191c'), sx * 170, sy * 230, 204)))), [0, 0, 0], [0, 130, 0]);
+    const st = k.add('stop', G(CZ(24, 8, mat('#2b2e34'), 0, 255, 276), CZ(20, 16, mat('#d9342b'), 0, 255, 284)), [0, 0, 0], [0, 320, 0]);
+    k.add('sonar', G([-90, 90].map(x => CY(14, 20, mat('#23272d'), x, -341, 120))), [0, 0, 0], [0, 0, 220]);
+    // frame and drive
+    k.add('deck', B(380, 560, 3, metal(al), 0, 10, 50), [0, 0, 0], [0, 30, 0]);
+    const wheel = x => G(CX(110, 36, mat('#2c2e33'), x, 170, 110, 56), CX(88, 38, mat(dk), x - 1, 170, 110, 56), CX(14, 44, metal(), x - 4, 170, 110, 24));
+    k.add('wheelL', wheel(-228), [0, 0, 0], [-170, 0, 0]);
+    k.add('wheelR', wheel(192), [0, 0, 0], [170, 0, 0]);
+    const mo = k.add('motors', G([-1, 1].map(s => G(B(70, 100, 80, mat(dk), s * 155, 170, 53), CX(28, 80, mat('#30333a'), s > 0 ? 80 : -160, 170, 93)))), [0, 0, 0], [0, 90, 0]);
+    k.add('caster', G([-100, 100].map(x => G(B(40, 40, 30, mat(dk), x, -210, 53), CZ(4, 20, metal(), x, -210, 31), CX(40, 24, mat('#2c2e33'), x - 12, -210, 40, 40)))), [0, 0, 0], [0, -20, 0]);
+    // cutting: the head hangs at the front, 220 mm cut
+    const hy = -110;
+    k.add('head', G(B(240, 200, 10, mat(dk), 0, hy, 53), CZ(30, 40, mat('#30333a'), 0, hy, 63), CZ(5, 36, metal(), 0, hy, 30), B(12, 150, 60, mat(dk), 100, hy, 63), B(12, 150, 60, mat(dk), -100, hy, 63)), [0, 0, 0], [0, 110, 0]);
+    k.add('height', G(CZ(4, 90, metal(), 140, hy, 63), B(36, 36, 30, mat('#30333a'), 140, hy, 153), B(240, 40, 8, mat(dk), 0, hy - 115, 53)), [0, 0, 0], [190, 80, 0]);
+    const bl = G(cyl(110, 110, 3, metal(al), 0, 0, 0, 56), cyl(18, 18, 8, metal(), 0, 5, 0, 24)); for (let i = 0; i < 3; i++) { const a = i * 2.094; bl.add(put(box(70, 1.6, 18, metal('#e5e7ea'), 0, 0, 0), Math.cos(a) * 80, 3, Math.sin(a) * 80, 0, -a, 0)); }
+    k.add('blades', put(bl, 0, 32, -hy), [0, 0, 0], [0, -90, 0]);
+    k.add('guard', G(put(turned([[118, 0], [140, 0], [140, 40], [118, 40]], mat('#8d929b'), 64), 0, 25, -hy)), [0, 0, 0], [0, -150, 0]);
+    // power and brains
+    const bt = k.add('bat', B(150, 120, 65, mat('#2f6fb5', { roughness: .4 }), 0, 30, 54), [0, 0, 0], [0, 140, 0]);
+    const by = k.add('bay', G(B(230, 170, 8, mat('#6f7782'), 0, 190, 53), B(230, 6, 62, gl('#9aa3ad', .35), 0, 106, 61), B(230, 6, 62, gl('#9aa3ad', .35), 0, 274, 61), B(6, 170, 62, gl('#9aa3ad', .35), -112, 190, 61), B(6, 170, 62, gl('#9aa3ad', .35), 112, 190, 61), B(230, 170, 6, gl('#9aa3ad', .35), 0, 190, 117)), [0, 0, 0], [0, 210, 0]);
+    k.add('brain', G(RB(85, 56, 2, 3, mat('#2d6a4f'), -50, 200, 62), box(32, 6, 30, metal('#b6bcc1'), -50, 66, -200)), [0, 0, 0], [-90, 330, 0]);
+    const rt = k.add('rtk', module('ZED-F9P', { w: 40, d: 30, n: 8, color: '#b3202c' }), [60, 62, -200], [90, 330, 0]);
+    const sf = k.add('safety', G(rounded(51, 1, 21, 1, mat('#2f7a52')), box(7, .9, 7, mat('#23272e'), 0, 1.45, 0)), [-10, 62, -240], [0, 280, 0]);
+    // dock, in front of the nose
+    const dk0 = -352;
+    k.add('dock', G(B(320, 420, 26, mat(gr), 0, dk0 - 210, 0), B(180, 250, 24, mat(dk), 0, dk0 - 135, 26)), [0, 0, 0], [0, 0, 320]);
+    k.add('hood', G(B(300, 300, 8, gl(wh), 0, dk0 - 260, 190), B(8, 300, 164, gl(wh), -146, dk0 - 260, 26), B(8, 300, 164, gl(wh), 146, dk0 - 260, 26)), [0, 0, 0], [0, 230, 320]);
+    k.add('pads', G([-45, 45].map(x => B(50, 10, 20, metal('#c9a455'), x, dk0 - 4, 32))), [0, 0, 0], [0, 80, 320]);
+    // cables
+    k.wire('w', C.v, 3, [bt, at(0, 90, 90)], [bt, at(0, 140, 95)], [by, at(0, 160, 100)], [by, at(-40, 185, 90)]);
+    for (const x of [-1, 1]) k.wire('w', C.d, 2, [by, at(x * 100, 200, 80)], [mo, at(x * 140, 200, 100)], [mo, at(x * 150, 170, 118)]);
+    k.wire('w', C.a, 1.6, [rt, [0, 3, 0]], [an, at(0, 60, 300)], [an, at(0, 60, 440)]);
+    k.wire('w', C.c, 1.6, [sf, [0, 2, 0]], [sf, [20, 40, 0]], [st, at(0, 240, 230)], [st, at(0, 255, 284)]);
+    return k;
+  },
+};
+
+export const models = { 'desk-orbit': orbit, 'layer-pull': pull, 'toolpath-notary': notary, 'lawn-bot': lawn };

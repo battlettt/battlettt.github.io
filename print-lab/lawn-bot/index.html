@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lawn Bot demo</title>
+  <meta name="description" content="Simulation of an autonomous robot lawn mower mowing a sample lawn in six patterns. Designed and simulated, not built yet.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='20' width='44' height='26' rx='9' fill='%23c6d36a'/%3E%3Ccircle cx='20' cy='48' r='7' fill='%23172016'/%3E%3C/svg%3E">
+  <style>
+    :root { --bg:#172016; --ink:#e8efd8; --muted:#a8b59a; --line:#3a4a34; --accent:#c6d36a; --cut:#6f8f45; --nogo:#7a4038; }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.45 "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:1rem 1.2rem; border-bottom:1px solid var(--line); display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+    main { display:grid; grid-template-columns: minmax(280px, 1fr) 280px; gap:1rem; padding:1rem 1.2rem 2rem; }
+    canvas { width:100%; background:#2b3a24; border:1px solid var(--line); }
+    aside { display:grid; gap:0.7rem; align-content:start; }
+    label, button, select, input { font:inherit; color:var(--ink); }
+    button, select, input { background:#22301c; border:1px solid var(--line); padding:0.35rem 0.5rem; }
+    button { cursor:pointer; background:#3a4c28; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    a { color:var(--accent); }
+    .pl-back { padding:.5rem 1.2rem 0; font-size:.9375rem; }
+    .pl-back a { display:inline-flex; align-items:center; min-height:2.75rem; text-underline-offset:4px; }
+    button, select, input { min-height:2.75rem; }
+    .note { margin:0; padding:.75rem 1.2rem 0; color:var(--muted); max-width:70ch; }
+    .stat { color:var(--muted); }
+    .stat b { color:var(--ink); }
+    .faults { display:grid; gap:0.35rem; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="pl-back" aria-label="Portfolio"><a href="../../#print">Back to the portfolio</a></nav>
+  <header>
+    <h1 style="margin:0;font-size:1.25rem">Lawn Bot demo</h1>
+    <span class="stat">12.3 kg · track 0.414 m · cut 30 to 70 mm · about 3.6 h a charge in light grass (calculated)</span>
+  </header>
+  <p class="note">Designed and simulated, not built. This is a flat 2-D sample lawn with a flower bed (no-go), a tree and a slope. The mower is a dot, so the numbers show the plan, not a real machine.</p>
+  <main>
+    <canvas id="c" width="840" height="560" role="img" aria-label="Top view of a sample lawn. A dot follows the chosen mowing pattern, and mown grass turns a lighter green. A flower bed and a tree are no-go areas, and a shaded patch is a slope."></canvas>
+    <aside aria-label="Controls and readings">
+      <label>Pattern
+        <select id="pattern">
+          <option value="boustrophedon">Stripe (straight rows)</option>
+          <option value="checkerboard">Checkerboard</option>
+          <option value="spiral">Spiral</option>
+          <option value="edge">Edge trim</option>
+          <option value="random">Random natural</option>
+          <option value="alternating">Alternating angle</option>
+        </select>
+      </label>
+      <label>Angle in degrees <input id="angle" type="number" value="20" min="0" max="180"></label>
+      <button id="play" type="button">Play</button>
+      <button id="reset" type="button">Reset</button>
+      <div class="stat">Coverage <b id="cov">0%</b></div>
+      <div class="stat">Time <b id="time">0 s</b></div>
+      <div class="stat">Energy <b id="energy">0 Wh</b></div>
+      <div class="stat">Battery <b id="batt">100%</b></div>
+      <div class="stat">Blade <b id="blade">off</b></div>
+      <div class="stat">Mass <b>12.3 kg</b></div>
+      <div class="stat">Track <b>0.414 m</b></div>
+      <div class="stat">Cut height <b>30 to 70 mm</b></div>
+      <div class="stat">Charge run <b>3.6 h / 740 m² (calculated)</b></div>
+      <div class="faults" role="group" aria-label="Inject a fault">
+        <button type="button" data-fault="lift">Inject lift</button>
+        <button type="button" data-fault="rain">Inject rain</button>
+        <button type="button" data-fault="rtk">Inject lost RTK</button>
+      </div>
+    </aside>
+  </main>
+  <script>
+  const LAWN = [[0,0],[24,0],[24,12],[20,16],[0,16]];
+  const FLOWER = [[2.5,11],[7,11],[7,14.5],[2.5,14.5]];
+  const TREE = {x:16, y:8, r:1.3};
+  const SLOPE = [[10,0.5],[16,0.5],[16,4],[10,4]];
+  const DOCK = {x:1.2, y:1.2};
+  const CUT = 0.22, SPACE = 0.19, SPEED = 0.35;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let path = [], idx = 0, playing = false, t = 0, energy = 0, battery = 100;
+  let blade = false, fault = null, covered = new Set(), session = 0;
+
+  function pip(x,y,poly){
+    let inside=false;
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+      const xi=poly[i][0], yi=poly[i][1], xj=poly[j][0], yj=poly[j][1];
+      const hit=((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi+1e-12)+xi);
+      if(hit) inside=!inside;
+    }
+    return inside;
+  }
+  function inTree(x,y){ return Math.hypot(x-TREE.x,y-TREE.y) < TREE.r; }
+  function inNogo(x,y){ return pip(x,y,FLOWER) || inTree(x,y); }
+  function inLawn(x,y){ return pip(x,y,LAWN); }
+  function mowable(x,y){ return inLawn(x,y) && !inNogo(x,y); }
+
+  function rotate(p, ang, ox, oy){
+    const a = ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+    const x=p[0]-ox, y=p[1]-oy;
+    return [ox + x*c - y*s, oy + x*s + y*c];
+  }
+
+  function stripes(angle){
+    const ox=12, oy=8;
+    const pts=[];
+    const step = SPACE;
+    let dir=1;
+    for(let y=0.3; y<=15.7; y+=step){
+      const row=[];
+      for(let x=0.3; x<=23.7; x+=0.08){
+        const w = rotate([x,y], angle, ox, oy);
+        if(mowable(w[0], w[1])) row.push(w);
+      }
+      if(!row.length) continue;
+      if(dir<0) row.reverse();
+      for(const p of row) pts.push(p);
+      dir *= -1;
+    }
+    return pts;
+  }
+
+  function spiral(){
+    const pts=[];
+    for(let r=0; r<12; r+=SPACE){
+      for(let a=0; a<Math.PI*2; a+=0.08){
+        const x=12+ (11-r)*Math.cos(a), y=8+(7-r*0.6)*Math.sin(a);
+        if(mowable(x,y)) pts.push([x,y]);
+      }
+    }
+    return pts;
+  }
+
+  function edge(){
+    const pts=[];
+    for(let i=0;i<LAWN.length;i++){
+      const a=LAWN[i], b=LAWN[(i+1)%LAWN.length];
+      const n=Math.ceil(Math.hypot(b[0]-a[0], b[1]-a[1])/0.1);
+      for(let k=0;k<=n;k++){
+        const x=a[0]+(b[0]-a[0])*k/n, y=a[1]+(b[1]-a[1])*k/n;
+        pts.push([x,y]);
+      }
+    }
+    return pts;
+  }
+
+  function randomPath(){
+    const pts=[];
+    let seed=7;
+    const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+    for(let i=0;i<900;i++){
+      const x=rnd()*24, y=rnd()*16;
+      if(mowable(x,y)) pts.push([x,y]);
+    }
+    return pts.concat(stripes(rnd()*180));
+  }
+
+  function buildPath(){
+    const pattern=document.getElementById("pattern").value;
+    let angle=Number(document.getElementById("angle").value)||0;
+    if(pattern==="alternating"){ angle = session%2 ? angle+90 : angle; }
+    let pts;
+    if(pattern==="spiral") pts=spiral();
+    else if(pattern==="edge") pts=edge();
+    else if(pattern==="random") pts=randomPath();
+    else if(pattern==="checkerboard") pts=stripes(angle).concat(stripes(angle+90));
+    else pts=stripes(angle);
+    return [[DOCK.x,DOCK.y], ...pts, [DOCK.x,DOCK.y]];
+  }
+
+  function markCoverage(x,y){
+    const r=CUT/2;
+    for(let dx=-r; dx<=r; dx+=0.1){
+      for(let dy=-r; dy<=r; dy+=0.1){
+        const px=x+dx, py=y+dy;
+        if(mowable(px,py)) covered.add(Math.round(px*10)+","+Math.round(py*10));
+      }
+    }
+  }
+  function coveragePct(){
+    let total=0;
+    for(let x=0;x<=24;x+=0.1) for(let y=0;y<=16;y+=0.1) if(mowable(x,y)) total++;
+    return total ? 100*covered.size/total : 0;
+  }
+
+  function worldToScreen(x,y){
+    const pad=24, s=Math.min((canvas.width-pad*2)/24, (canvas.height-pad*2)/16);
+    return [pad+x*s, canvas.height-pad-y*s, s];
+  }
+  function drawPoly(poly, fill, stroke){
+    ctx.beginPath();
+    const p0=worldToScreen(poly[0][0], poly[0][1]);
+    ctx.moveTo(p0[0], p0[1]);
+    for(let i=1;i<poly.length;i++){ const p=worldToScreen(poly[i][0], poly[i][1]); ctx.lineTo(p[0], p[1]); }
+    ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.stroke();
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    drawPoly(LAWN, "#3f5a30", "#c6d36a");
+    drawPoly(SLOPE, "rgba(196,180,90,0.28)", "#c4b45a");
+    drawPoly(FLOWER, "#7a4038", "#d08070");
+    const tc=worldToScreen(TREE.x, TREE.y);
+    ctx.beginPath(); ctx.arc(tc[0], tc[1], TREE.r*tc[2], 0, Math.PI*2);
+    ctx.fillStyle="#5a4030"; ctx.fill();
+    ctx.fillStyle="#6f8f45";
+    covered.forEach(k=>{
+      const [x,y]=k.split(",").map(Number);
+      const p=worldToScreen(x/10,y/10);
+      ctx.fillRect(p[0], p[1], 2, 2);
+    });
+    const d=worldToScreen(DOCK.x, DOCK.y);
+    ctx.fillStyle="#e8efd8"; ctx.fillRect(d[0]-5,d[1]-5,10,10);
+    if(path.length){
+      const i=Math.min(idx, path.length-1);
+      const p=worldToScreen(path[i][0], path[i][1]);
+      ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, Math.PI*2);
+      ctx.fillStyle = blade ? "#f0d36a" : "#d08070";
+      ctx.fill();
+    }
+  }
+
+  function stats(){
+    document.getElementById("cov").textContent = coveragePct().toFixed(1)+"%";
+    document.getElementById("time").textContent = t.toFixed(0)+" s";
+    document.getElementById("energy").textContent = energy.toFixed(1)+" Wh";
+    document.getElementById("batt").textContent = battery.toFixed(1)+"%";
+    document.getElementById("blade").textContent = blade ? "on" : "off";
+  }
+
+  function tick(){
+    if(!playing) return;
+    if(fault){ blade=false; playing=false; stats(); draw(); return; }
+    const stepN = reduced ? 18 : 4;
+    for(let n=0;n<stepN && idx<path.length-1;n++){
+      idx++;
+      const a=path[idx-1], b=path[idx];
+      const dist=Math.hypot(b[0]-a[0], b[1]-a[1]);
+      t += dist/SPEED;
+      const mowing = mowable(b[0], b[1]);
+      blade = mowing && !fault;
+      if(mowing) markCoverage(b[0], b[1]);
+      energy += ((mowing?69:34) * (dist/SPEED))/3600;
+      battery = Math.max(0, 100 - 100*energy/252);
+    }
+    if(idx>=path.length-1){ playing=false; blade=false; session++; }
+    stats(); draw();
+    if(playing){
+      if(reduced) setTimeout(tick, 80);
+      else requestAnimationFrame(tick);
+    }
+  }
+
+  document.getElementById("play").onclick = ()=>{
+    if(!path.length) path=buildPath();
+    fault=null; playing=true; tick();
+  };
+  document.getElementById("reset").onclick = ()=>{
+    playing=false; path=[]; idx=0; t=0; energy=0; battery=100; blade=false; fault=null; covered=new Set();
+    stats(); draw();
+  };
+  document.querySelectorAll("[data-fault]").forEach(btn=>{
+    btn.onclick=()=>{ fault=btn.dataset.fault; blade=false; playing=false; stats(); draw(); };
+  });
+  draw(); stats();
+  </script>
+</body>
+</html>

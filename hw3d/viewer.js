@@ -1,7 +1,7 @@
 // Interactive 3D viewer for the Hardware chapter. Loaded only when someone presses "View in 3D".
 import * as T from './three.module.min.js';
 
-const FILES = { pi: ['maple-trace', 'jamwatch', 'skytruth-live', 'evidence-grade', 'city-watch', 'aurora-picket'], esp: ['sandbag-sense', 'lot-witness', 'lentus-eye', 'permafrost-sentinel'], laptop: ['signature-mirror', 'emcon-mirror', 'codec-ghost'], planned: ['polaris-nav', 'northern-medic', 'spacewatch', 'beaconhunter', 'coldcell', 'iceshield', 'ottawa-protocol', 'emsec-auditor', 'rangerlink'], printlab: ['desk-orbit', 'layer-pull', 'toolpath-notary'] };
+const FILES = { pi: ['maple-trace', 'jamwatch', 'skytruth-live', 'evidence-grade', 'city-watch', 'aurora-picket'], esp: ['sandbag-sense', 'lot-witness', 'lentus-eye', 'permafrost-sentinel'], laptop: ['signature-mirror', 'emcon-mirror', 'codec-ghost'], planned: ['polaris-nav', 'northern-medic', 'spacewatch', 'beaconhunter', 'coldcell', 'iceshield', 'ottawa-protocol', 'emsec-auditor', 'rangerlink'], printlab: ['desk-orbit', 'layer-pull', 'toolpath-notary', 'lawn-bot'] };
 const load = id => {
   if (id === 'filmrail') return import('./models/filmrail.js');
   for (const f in FILES) if (FILES[f].includes(id)) return import(`./models/${f}.js`).then(m => m.models[id]);
