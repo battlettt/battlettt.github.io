@@ -1,0 +1,108 @@
+{
+ "go": "go1.27.5",
+ "builds": [
+  {
+   "id": "correct",
+   "name": "The real engine, unchanged",
+   "file": "wasm/correct.wasm.gz",
+   "raw_bytes": 4567264,
+   "gz_bytes": 1243463
+  },
+  {
+   "id": "m1",
+   "name": "commit does not fsync the log",
+   "file": "wasm/m1.wasm.gz",
+   "raw_bytes": 4567037,
+   "gz_bytes": 1243469,
+   "patch": {
+    "path": "internal/wal/wal.go",
+    "old": "\tif sync {\n\t\treturn w.f.Sync()",
+    "new": "\tif false {\n\t\treturn w.f.Sync()"
+   }
+  },
+  {
+   "id": "m2",
+   "name": "new log's directory entry not fsynced before use",
+   "file": "wasm/m2.wasm.gz",
+   "raw_bytes": 4567053,
+   "gz_bytes": 1243466,
+   "patch": {
+    "path": "db.go",
+    "old": "\t\t\terr = db.fs.SyncDir(db.dir)\n\t\t}\n\t\tif err == nil {\n\t\t\terr = db.wal.Close()",
+    "new": "\t\t\terr = nil\n\t\t}\n\t\tif err == nil {\n\t\t\terr = db.wal.Close()"
+   }
+  },
+  {
+   "id": "m3",
+   "name": "table file contents not fsynced",
+   "file": "wasm/m3.wasm.gz",
+   "raw_bytes": 4567032,
+   "gz_bytes": 1243505,
+   "patch": {
+    "path": "internal/sstable/sstable.go",
+    "old": "\tif err := w.f.Sync(); err != nil {",
+    "new": "\tif err := error(nil); err != nil {"
+   }
+  },
+  {
+   "id": "m4",
+   "name": "new tables' directory entries not fsynced before the manifest names them",
+   "file": "wasm/m4.wasm.gz",
+   "raw_bytes": 4566767,
+   "gz_bytes": 1243381,
+   "patch": {
+    "path": "db.go",
+    "old": "\t\tif err = db.fs.SyncDir(db.dir); err != nil {\n\t\t\treturn nil, err",
+    "new": "\t\tif false {\n\t\t\treturn nil, err"
+   }
+  },
+  {
+   "id": "m5",
+   "name": "manifest temp file not fsynced before rename",
+   "file": "wasm/m5.wasm.gz",
+   "raw_bytes": 4566993,
+   "gz_bytes": 1243524,
+   "patch": {
+    "path": "manifest.go",
+    "old": "\tif err := f.Sync(); err != nil {",
+    "new": "\tif err := error(nil); err != nil {"
+   }
+  },
+  {
+   "id": "m6",
+   "name": "manifest rename not made durable",
+   "file": "wasm/m6.wasm.gz",
+   "raw_bytes": 4567136,
+   "gz_bytes": 1243450,
+   "patch": {
+    "path": "manifest.go",
+    "old": "\treturn fs.SyncDir(dir)\n}",
+    "new": "\treturn nil\n}"
+   }
+  },
+  {
+   "id": "m7",
+   "name": "old log deleted before the manifest stops needing it",
+   "file": "wasm/m7.wasm.gz",
+   "raw_bytes": 4567320,
+   "gz_bytes": 1243493,
+   "patch": {
+    "path": "db.go",
+    "old": "\tts, err := db.writeTables(imm.NewIter(), false, 0)\n\tif err != nil {\n\t\treturn err\n\t}\n",
+    "new": "\tts, err := db.writeTables(imm.NewIter(), false, 0)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdb.removeLogsBefore(logNum)\n"
+   }
+  },
+  {
+   "id": "m8",
+   "name": "recovery creates the new log before recording it in the manifest",
+   "file": "wasm/m8.wasm.gz",
+   "raw_bytes": 4567270,
+   "gz_bytes": 1243535,
+   "patch": {
+    "path": "db.go",
+    "old": "\tif err := writeManifest(db.fs, db.dir, v.manifest(db.nextFile, newLog)); err != nil {\n\t\tv.unref()\n\t\treturn err\n\t}\n\tf, err := db.fs.Create(db.path(logName(newLog)))\n\tif err == nil {\n\t\terr = db.fs.SyncDir(db.dir)\n\t}\n\tif err != nil {\n\t\tv.unref()\n\t\treturn err\n\t}\n",
+    "new": "\tf, err := db.fs.Create(db.path(logName(newLog)))\n\tif err == nil {\n\t\terr = db.fs.SyncDir(db.dir)\n\t}\n\tif err != nil {\n\t\tv.unref()\n\t\treturn err\n\t}\n\tif err := writeManifest(db.fs, db.dir, v.manifest(db.nextFile, newLog)); err != nil {\n\t\tv.unref()\n\t\treturn err\n\t}\n"
+   }
+  }
+ ]
+}

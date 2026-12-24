@@ -1,0 +1,88 @@
+{
+ "sigkill": {
+  "mode": "sigkill",
+  "seed": 46109288698,
+  "rounds": 500,
+  "workers": 8,
+  "acked_writes": 2252637,
+  "keys_checked": 7143561,
+  "in_doubt_writes_that_landed": 1940,
+  "torn_tails_injected": {
+   "bad_checksum": 58,
+   "random_bytes": 53,
+   "short_record": 52,
+   "zero_fill": 49
+  },
+  "torn_bytes_injected": 202370,
+  "table_entries_checksummed": 8112394,
+  "recovery_ms_p50": 5.245,
+  "recovery_ms_p99": 14.614,
+  "recovery_ms_max": 74.318,
+  "log_ops_replayed": 472873,
+  "kill_after_ms_min": 20,
+  "kill_after_ms_max": 800,
+  "elapsed_seconds": 221.539302354,
+  "failures": 0
+ },
+ "powerloss": {
+  "mode": "powerloss",
+  "seed": 46109288698,
+  "iterations": 25000,
+  "acked_writes": 17899388,
+  "keys_checked": 27007857,
+  "in_doubt_writes_that_landed": 1637,
+  "crashes_during_recovery": 3703,
+  "torn_tails": 2133,
+  "partial_tails": 3213,
+  "dropped_tails": 4270,
+  "lost_directory_entries": 61465,
+  "recoveries_that_skipped_a_torn_log_tail": 4880,
+  "flushes": 173924,
+  "compactions": 61039,
+  "table_entries_checksummed": 29203540,
+  "elapsed_seconds": 246.724173664,
+  "failures": 0
+ },
+ "mutations": [
+  {
+   "name": "commit does not fsync the log",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 1 (seed 1): key \"w02/k000132\": want \"e=1 w=2 n=509\" (296 bytes), got <absent> (worker 2 last acked n=509 in epoch 1)"
+  },
+  {
+   "name": "new log's directory entry not fsynced before use",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 17 (seed 1): key \"w01/k000063\": want \"e=17 w=1 n=78\" (124 bytes), got \"e=16 w=1 n=18\" (238 bytes) (worker 1 last acked n=78 in epoch 17)"
+  },
+  {
+   "name": "table file contents not fsynced",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 1: recovery failed: opening level-0 table 59: sstable: corrupt: bad magic"
+  },
+  {
+   "name": "new tables' directory entries not fsynced before the manifest names them",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 409: recovery failed: opening level-0 table 24970: /data/024970.sst: file does not exist"
+  },
+  {
+   "name": "manifest temp file not fsynced before rename",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 1: recovery failed: sstable: corrupt: manifest length mismatch"
+  },
+  {
+   "name": "manifest rename not made durable",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 1: recovery failed: opening level-0 table 42: /data/000042.sst: file does not exist"
+  },
+  {
+   "name": "old log deleted before the manifest stops needing it",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 5 (seed 1): key \"w00/k000006\": want \"e=5 w=0 n=37\" (274 bytes), got \"e=3 w=0 n=13\" (259 bytes) (worker 0 last acked n=65 in epoch 5)"
+  },
+  {
+   "name": "recovery creates the new log before recording it in the manifest",
+   "result": "caught",
+   "detail": "powerloss_test.go:26: round 44: recovery failed: sstable: corrupt: log 2633 is not the newest but has 48 unreadable bytes (checksum mismatch at offset 11464)"
+  }
+ ]
+}

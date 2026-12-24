@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>brownout: pull the plug</title>
+<meta name="description" content="A key-value database that promises every write it acknowledges survives a power cut. Its real code runs here on a simulated disk. Pull the plug and check.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/slowly.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="bar">
+  <p class="lede"><b class="name">brownout</b> is a key-value database that promises one thing: a write it answered <q>OK</q> survives the power going out. This is its real code, compiled to WebAssembly, writing to a simulated disk. <strong>Pull the plug</strong> and see.</p>
+  <div class="bar-tools">
+    <button class="tool" id="sound" type="button" aria-pressed="false" title="Sound is off until you turn it on">Sound off</button>
+    <button class="tool" id="theme" type="button" title="Switch light or dark">Dark bench</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="bench" id="bench" aria-label="The bench: a server, its open disk, and its mains plug">
+  <svg class="cord" id="cord" aria-hidden="true" preserveAspectRatio="xMinYMin meet"></svg>
+
+  <div class="server" id="server">
+    <div class="chassis">
+      <div class="faceplate">
+        <span class="screw"></span>
+        <div class="lcd" id="lcd" role="status" aria-live="polite"><span id="lcd1">Starting the engine</span><span id="lcd2">loading WebAssembly</span></div>
+        <div class="leds" aria-hidden="true">
+          <span class="led pwr" id="led-pwr"></span><span class="ledlab">power</span>
+          <span class="led dsk" id="led-dsk"></span><span class="ledlab">disk</span>
+        </div>
+        <span class="vents" aria-hidden="true"></span>
+        <span class="screw"></span>
+      </div>
+      <div class="bay">
+        <div class="ram" aria-label="Memory">
+          <div class="dimm"><span class="dimm-label">memtable, in RAM</span><div class="chips" id="ram"></div></div>
+          <p class="ram-note" id="ram-note">Acknowledged writes not yet in a table. Each is also in the log, which is what makes it safe.</p>
+          <dl class="counters" id="counters" aria-label="The running database's own counters"></dl>
+        </div>
+        <div class="drive" id="drive-wrap">
+          <div class="drive-head">
+            <span class="drive-label">Drive 0, lid off</span>
+            <span class="legend" aria-hidden="true">
+              <i class="k k-synced"></i>fsynced
+              <i class="k k-cache"></i>written, not fsynced
+              <i class="k k-torn"></i>torn
+            </span>
+          </div>
+          <ol class="files" id="files" aria-label="Files on the disk, drawn from their bytes"></ol>
+          <p class="pending" id="pending"></p>
+        </div>
+      </div>
+    </div>
+    <div class="tape" id="tape-wrap">
+      <span class="tape-label">System calls</span>
+      <ol class="tape-row" id="tape" aria-label="Recent system calls, newest last"></ol>
+      <div class="stepper" id="stepper" hidden>
+        <p id="held-text"></p>
+        <button type="button" class="key" id="b-step">Let it run <kbd>S</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mains" id="mains">
+    <div class="strip" id="strip">
+      <svg viewBox="0 0 300 150" class="strip-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-strip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--strip-hi)"/><stop offset=".55" stop-color="var(--strip)"/><stop offset="1" stop-color="var(--strip-lo)"/>
+          </linearGradient>
+          <linearGradient id="g-rocker" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#b82a12"/>
+          </linearGradient>
+          <radialGradient id="g-face" cx=".5" cy=".4" r=".7">
+            <stop offset="0" stop-color="var(--face-hi)"/><stop offset="1" stop-color="var(--face)"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="18" width="288" height="114" rx="16" fill="url(#g-strip)" stroke="var(--strip-edge)" stroke-width="1.5"/>
+        <rect x="14" y="26" width="272" height="98" rx="11" fill="none" stroke="var(--strip-hi)" stroke-opacity=".5"/>
+        <g id="rocker">
+          <rect x="24" y="52" width="34" height="46" rx="5" fill="#2a2a2a"/>
+          <rect x="28" y="56" width="26" height="38" rx="3" fill="url(#g-rocker)" class="rocker-lit"/>
+          <text x="41" y="80" text-anchor="middle" class="rocker-txt">I</text>
+        </g>
+        <g class="outlet" transform="translate(104 75)">
+          <rect x="-34" y="-38" width="68" height="76" rx="14" fill="url(#g-face)" stroke="var(--strip-edge)"/>
+          <rect x="-17" y="-20" width="6" height="19" rx="1.5" fill="#1b1b1b"/>
+          <rect x="11" y="-20" width="6" height="23" rx="1.5" fill="#1b1b1b"/>
+          <path d="M-6 14 a6 6 0 0 1 12 0 v7 h-12z" fill="#1b1b1b"/>
+        </g>
+        <g class="outlet" transform="translate(214 75)">
+          <rect x="-34" y="-38" width="68" height="76" rx="14" fill="url(#g-face)" stroke="var(--strip-edge)"/>
+          <rect x="-17" y="-20" width="6" height="19" rx="1.5" fill="#1b1b1b"/>
+          <rect x="11" y="-20" width="6" height="23" rx="1.5" fill="#1b1b1b"/>
+          <path d="M-6 14 a6 6 0 0 1 12 0 v7 h-12z" fill="#1b1b1b"/>
+        </g>
+      </svg>
+      <button type="button" class="plug" id="plug" aria-pressed="true" aria-describedby="plug-help">
+        <svg viewBox="0 0 120 170" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-plug" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#151515"/><stop offset=".35" stop-color="#3a3a3a"/><stop offset=".6" stop-color="#262626"/><stop offset="1" stop-color="#0d0d0d"/>
+            </linearGradient>
+            <linearGradient id="g-blade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8d7a3c"/><stop offset=".45" stop-color="#f1df9c"/><stop offset="1" stop-color="#9c8540"/>
+            </linearGradient>
+          </defs>
+          <g class="blades">
+            <rect x="35" y="0" width="7" height="30" rx="1" fill="url(#g-blade)"/>
+            <rect x="78" y="0" width="7" height="30" rx="1" fill="url(#g-blade)"/>
+            <rect x="56" y="6" width="8" height="26" rx="4" fill="url(#g-blade)"/>
+          </g>
+          <path d="M18 30 h84 a8 8 0 0 1 8 8 v58 q0 26 -26 34 l-10 3 h-28 l-10 -3 q-26 -8 -26 -34 v-58 a8 8 0 0 1 8 -8z" fill="url(#g-plug)"/>
+          <g stroke="#000" stroke-opacity=".55" stroke-width="2">
+            <path d="M24 50 h72 M24 60 h72 M24 70 h72 M24 80 h72"/>
+          </g>
+          <g stroke="#fff" stroke-opacity=".09" stroke-width="1.5">
+            <path d="M24 52 h72 M24 62 h72 M24 72 h72 M24 82 h72"/>
+          </g>
+          <rect x="46" y="133" width="28" height="22" rx="4" fill="#1c1c1c"/>
+          <rect x="52" y="152" width="16" height="18" fill="#111"/>
+        </svg>
+        <span class="sr" id="plug-state">Plug: in the socket. Press to pull it out.</span>
+      </button>
+      <p class="plug-help" id="plug-help">Drag the plug out, or press it.</p>
+    </div>
+    <div class="pull">
+      <slowly-break primary id="break">Pull the plug</slowly-break>
+      <button type="button" class="key plug-back" id="plug-back" hidden>Push the plug back in</button>
+      <p class="pull-note" id="pull-note">Any instant. Press <kbd>B</kbd> too.</p>
+    </div>
+
+    <div class="receipt" id="receipt-wrap">
+      <p class="receipt-head">Answers the database gave, newest last</p>
+      <ol class="receipt-lines" id="receipt" aria-live="off"></ol>
+      <div class="stamp" id="stamp" hidden></div>
+    </div>
+  </div>
+
+  <div class="deck" id="deck" aria-label="Bench controls">
+    <div class="ctl">
+      <span class="ctl-name" id="l-stream">Clients A, B, C</span>
+      <button type="button" class="switch" id="t-stream" role="switch" aria-checked="true" aria-labelledby="l-stream"><span class="lever"></span><span class="sw-txt">writing</span></button>
+    </div>
+    <div class="ctl">
+      <span class="ctl-name" id="l-step">One call at a time</span>
+      <button type="button" class="switch" id="t-step" role="switch" aria-checked="false" aria-labelledby="l-step"><span class="lever"></span><span class="sw-txt">off</span></button>
+    </div>
+    <div class="ctl" role="radiogroup" aria-labelledby="l-speed">
+      <span class="ctl-name" id="l-speed">Disk speed</span>
+      <div class="seg" id="speed">
+        <button type="button" role="radio" data-v="0.4" aria-checked="false">slow</button>
+        <button type="button" role="radio" data-v="1" aria-checked="true">normal</button>
+        <button type="button" role="radio" data-v="4" aria-checked="false">fast</button>
+      </div>
+    </div>
+    <div class="ctl ctl-wide" role="radiogroup" aria-labelledby="l-mood">
+      <span class="ctl-name" id="l-mood">When the power dies, unsynced bytes are</span>
+      <div class="seg" id="mood">
+        <button type="button" role="radio" data-v="random" aria-checked="true" title="What the crash harness does: per file, drop, cut short, tear or keep, at random; unsynced directory changes survive as a random subset">random, like the harness</button>
+        <button type="button" role="radio" data-v="lose" aria-checked="false" title="Every unsynced byte and directory change is lost">all lost</button>
+        <button type="button" role="radio" data-v="tear" aria-checked="false" title="Every unsynced tail is cut at a random point and ends in garbage">torn</button>
+        <button type="button" role="radio" data-v="keep" aria-checked="false" title="The kindest disk: everything written survives">all kept</button>
+      </div>
+    </div>
+    <form class="ctl ctl-write" id="write-form" autocomplete="off">
+      <label class="ctl-name" for="w-key">Your own write (a blank value deletes)</label>
+      <div class="console">
+        <input id="w-key" name="key" maxlength="40" placeholder="key" spellcheck="false" aria-label="Key">
+        <span class="eq" aria-hidden="true">=</span>
+        <input id="w-val" name="value" maxlength="160" placeholder="value" spellcheck="false" aria-label="Value">
+        <button type="submit" class="key">Send</button>
+      </div>
+      <p class="write-msg" id="write-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="below" aria-label="Results and depth">
+  <div class="logbook" id="logbook">
+    <h2>The count</h2>
+    <p class="count-live"><slowly-tag kind="live"></slowly-tag> <span id="tally-live">This session: no plug pulled yet.</span></p>
+    <p class="count-rec"><slowly-tag kind="recorded"></slowly-tag> <span id="tally-rec">Loading recorded results.</span></p>
+    <p class="count-note">The session count lives only in this tab and starts again when you reload. The recorded runs come from the repository's <a href="https://github.com/battlettt/brownout/blob/main/docs/results/powerloss.json">proving-ground results</a>.</p>
+  </div>
+
+  <div class="recovery" id="recovery" hidden>
+    <h2>Last recovery <slowly-tag kind="live"></slowly-tag></h2>
+    <div id="recovery-body"></div>
+  </div>
+
+  <section class="inspector" id="inspector" aria-labelledby="insp-title">
+    <h2 id="insp-title">Byte inspector</h2>
+    <p class="insp-hint" id="insp-hint">Pick any file on the drive to see its bytes. After a power cut, the newest log opens here by itself if its tail is torn.</p>
+    <div id="insp-body"></div>
+  </section>
+
+  <section class="builds" id="builds" aria-labelledby="builds-title">
+    <h2 id="builds-title">Swap in a broken engine</h2>
+    <p>A crash test that never fails proves nothing, so CI breaks the engine on purpose eight ways and requires the harness to catch each one. These are those eight builds, compiled from the same patches <a href="https://github.com/battlettt/brownout/blob/main/scripts/mutate.py">scripts/mutate.py</a> applies. Load one, then hunt for a lost write by hand, or run the harness here and let it hunt.</p>
+    <p class="current-build" id="current-build"></p>
+    <div class="build-wrap">
+      <ol class="build-list" id="build-list" aria-label="The builds"></ol>
+      <div class="build-detail" id="build-detail" aria-live="polite"></div>
+    </div>
+    <div class="harness" id="harness">
+      <h3>Run the crash harness in this tab</h3>
+      <p>This calls <code>RunPowerLoss</code>, the function behind <code>go test -run TestPowerLoss</code>, with the same settings: 4 writers, 300 keys each, power cut at a random call in every round, and cut again during recovery 15% of the time. It runs in its own worker, against the build loaded above.</p>
+      <div class="harness-row">
+        <div class="seg" id="h-rounds" role="radiogroup" aria-label="Rounds">
+          <button type="button" role="radio" data-v="100" aria-checked="true">100 rounds</button>
+          <button type="button" role="radio" data-v="500" aria-checked="false">500</button>
+          <button type="button" role="radio" data-v="1500" aria-checked="false">1500, as CI</button>
+        </div>
+        <button type="button" class="key" id="h-run">Run it</button>
+      </div>
+      <div id="h-out" role="status"></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is real here</h2>
+    <ul>
+      <li><b>The engine is the repository's own Go code</b>, unchanged, compiled to WebAssembly: write-ahead log, group commit, memtable, sorted tables, compaction, manifest and recovery. The page draws the disk from the bytes of each file through <code>brownout.Inspect</code>, the same report <code>brownout inspect DIR</code> prints.</li>
+      <li><b>The disk is <a href="https://github.com/battlettt/brownout/blob/main/vfs/crashfs.go">CrashFS</a></b>, the simulated disk the power-loss harness uses: bytes are durable only after fsync, and directory changes only after a directory fsync.</li>
+      <li><b>What is slowed down:</b> every system call waits a little (an fsync about 240 ms at normal speed) so a person can land a cut between a write and its fsync. On the CI runner a whole durable write, fsync included, took 541 µs at the 99th percentile (<a href="https://github.com/battlettt/brownout/blob/main/docs/results/bench.md">bench results</a>). The order of calls is the engine's own.</li>
+      <li><b>The checker</b> uses the harnesses' rule: each key must hold its last acknowledged value, or a value whose write was still in flight when the power went.</li>
+      <li><b>Limits:</b> the simulated disk is a model. It does not lie about flushing its cache and does not rot bits that were already synced. The memtable and tables here are tiny (1 KiB) so flushes and compactions happen every few seconds.</li>
+    </ul>
+    <p class="links">More: <a href="https://github.com/battlettt/brownout#readme">README</a>, <a href="https://github.com/battlettt/brownout/blob/main/docs/crash-testing.md">how the crash tests work</a>, <a href="https://github.com/battlettt/brownout/blob/main/docs/adr/0003-durability-protocol.md">the durability protocol</a>, <a href="https://github.com/battlettt/brownout/blob/main/docs/benchmarks.md">benchmarks</a>, <a href="https://github.com/battlettt/brownout/blob/main/docs/instrument.md">how this page works</a>.</p>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <slowly-plate project="brownout" mark="Selected 04" proof="25,500 crashes, 0 acknowledged writes lost" source="https://github.com/battlettt/brownout" rev="2026-12-24"></slowly-plate>
+</footer>
+<noscript><p class="noscript">This page runs the database in your browser and needs JavaScript and WebAssembly.</p></noscript>
+</body>
+</html>
