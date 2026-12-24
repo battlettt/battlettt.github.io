@@ -293,6 +293,12 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 .sx{display:grid;gap:1.5rem 3rem;padding:2.25rem 0;border-top:1px dashed var(--line)}
 .sx:last-child{border-bottom:1px dashed var(--line)}
 @media (min-width:62rem){.sx{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.sx__shot{display:block;margin:0 0 1.25rem;border:1px solid var(--line);overflow:hidden}
+.sx__shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sx__shot:hover{border-color:var(--g)}
+.sx__shot:hover img{transform:scale(1.02)}
+.sx__shot:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.sx__shot img{transition:none}.sx__shot:hover img{transform:none}}
 .sx__idx{color:var(--dim);font-size:.8125rem}
 .sx__idx b{color:var(--g);font-weight:400}
 .sx h3{margin:.35rem 0 .3rem;font-family:"Space Mono",monospace;font-size:clamp(1.5rem,3.2vw,2.25rem);font-weight:700;line-height:1.15;letter-spacing:-.03em;color:#eef7f1}
@@ -1820,7 +1826,7 @@ html{scroll-padding-top:4.5rem}
     </div>
     <div class="hero__aside">
       <dl class="ledger">
-        <div><dt data-count="9">9</dt><dd>live demos and labs you can open from this page</dd></div>
+        <div><dt data-count="10">10</dt><dd>live demos and labs you can open from this page</dd></div>
         <div><dt data-count="4282">4282</dt><dd>passing tests across the repositories</dd></div>
       </dl>
       <p class="ledger__note">Where a hardware or sensor result is simulated rather than captured on physical parts, the card and repository say so.</p>
@@ -1835,20 +1841,20 @@ html{scroll-padding-top:4.5rem}
       <header class="fx-head">
         <p class="fx-kick">The spotlight</p>
         <h2 id="fx-h">Five flagship builds.</h2>
-        <p>Agent supply-chain auditing, prompt-injection defence, distributed consensus verification, offline phishing detection, and model evaluation. All five are live in the browser, with trade-offs and honest limits inside every card.</p>
+        <p>Agent supply-chain auditing, prompt-injection defence, distributed consensus verification, offline phishing detection, and model evaluation. All five are instruments you can operate and break in the browser, with trade-offs and honest limits inside every card.</p>
       </header>
 
       <div class="fx-wall">
         <article class="fx-ex anim-rv" data-ex="a">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/plugin-warden/">
-              <img src="featured/plugin-warden.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Plugin Warden home page styled as a customs inspection bay: a hazard-striped header, the headline Know what a plugin will run before your team installs it, a repository check box, and an x-ray panel of what a real plugin marketplace runs at session start, on each prompt and around tool calls.">
+              <img src="featured/plugin-warden.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Plugin Warden as an airport X-ray bay: a translucent blue flight case holds glowing keys, funnels, padlocks and bundles, each one a risky component of a plugin, with Pass, Hold and Open stamps below.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>A</b></p>
             <h3><a href="https://battlettt.github.io/plugin-warden/">Plugin Warden</a></h3>
-            <p class="gist">Audits an AI coding plugin or MCP server for risky behaviour before you install it.</p>
+            <p class="gist">Put an AI plugin through an airport X-ray and see what it would run before you install it. Then work a six-case shift against the real scanner.</p>
             <p class="try"><button type="button" data-try="a">Try it here<span class="sr">: Plugin Warden</span></button></p>
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/plugin-warden/">Live site</a></li>
@@ -1874,14 +1880,14 @@ html{scroll-padding-top:4.5rem}
         <article class="fx-ex anim-rv" data-ex="b">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/lure/">
-              <img src="featured/lure.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Lure home page in dark mode: the headline Hide one sentence in a web page, watch the agent obey it, beside a replaying episode where an invoice email carries a highlighted hidden instruction and the agent sends 940 dollars to the attacker account, marked HIJACKED, before paying the real invoice.">
+              <img src="featured/lure.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Lure as a cross-section of water: an angler in a boat above, an agent fish swimming between an inbox, an invoice and a bank sluice on the riverbed, beside the real tool-call trace marked Hijacked.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>B</b></p>
             <h3><a href="https://battlettt.github.io/lure/">Lure</a></h3>
-            <p class="gist">A test arena where hidden instructions try to hijack tool-using AI agents, judged strictly by sandbox actions.</p>
-            <p class="try"><a class="try-link" href="https://battlettt.github.io/lure/">Open live arena<span class="sr">: Lure</span></a></p>
+            <p class="gist">Cast a hidden instruction into the water and watch whether the AI agent takes the bait. Lower a net and cast again.</p>
+            <p class="try"><a class="try-link" href="https://battlettt.github.io/lure/">Cast a lure<span class="sr">: Lure</span></a></p>
             <ul class="fx-go">
               <li><a href="https://github.com/battlettt/lure">Source</a></li>
               <li><a href="https://github.com/battlettt/lure#readme">README</a></li>
@@ -1906,14 +1912,14 @@ html{scroll-padding-top:4.5rem}
         <article class="fx-ex anim-rv" data-ex="c">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/faultline/">
-              <img src="featured/faultline.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Faultline lab in dark mode: a three-node Raft cluster where node n1 is cut off by a partition, its links drawn as red dashed lines with crosses, beside a red Violation card reporting a linearizability failure and a seismograph timeline of node activity and faults below.">
+              <img src="featured/faultline.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Faultline: a slab of rock split in two with three server towers on it. An orange line ties the checker’s verdict, Linearizability broken, to the tower that answered a read with an old value.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>C</b></p>
             <h3><a href="https://battlettt.github.io/faultline/">Faultline</a></h3>
-            <p class="gist">A deterministic distributed-systems lab that breaks Raft, VR, and Multi-Paxos on purpose and checks linearizability.</p>
-            <p class="try"><a class="try-link" href="https://battlettt.github.io/faultline/">Open live lab<span class="sr">: Faultline</span></a></p>
+            <p class="gist">Split the ground under a cluster of servers and see whether they still agree. A real checker finds the one that lies.</p>
+            <p class="try"><a class="try-link" href="https://battlettt.github.io/faultline/">Split the ground<span class="sr">: Faultline</span></a></p>
             <ul class="fx-go">
               <li><a href="https://github.com/battlettt/faultline">Source</a></li>
               <li><a href="https://github.com/battlettt/faultline#readme">README</a></li>
@@ -1922,7 +1928,7 @@ html{scroll-padding-top:4.5rem}
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Run cluster in deterministic sim</li><li>Inject network, disk, clock faults</li><li>Record every read and write</li><li>Run linearizability &amp; model checkers</li><li>Shrink and replay failing seed</li></ol>
             <p class="fx-med">Rust, WebAssembly, Raft / VR / Multi-Paxos, GitHub Actions</p>
-            <p class="fx-note">Implements Raft, Viewstamped Replication, and Multi-Paxos from scratch under one deterministic simulator owning network, disks, and clocks in the browser. Verifies safety and liveness via a linearizability checker, an Elle-style strict serializability checker, and bounded model checking across membership changes, damaged disks, and clock jumps, validated against 80 chaos rounds on real etcd servers.</p>
+            <p class="fx-note">Implements Raft, Viewstamped Replication, and Multi-Paxos from scratch under one deterministic simulator owning network, disks, and clocks in the browser. Verifies safety and liveness via a linearizability checker, an Elle-style strict serializability checker, and bounded model checking across membership changes, damaged disks, and clock jumps, validated against 80 chaos rounds on real etcd servers. <code>faultline link</code> prints a URL that opens any failing run at the moment it broke.</p>
             <div class="tradeoff">
               <p class="tradeoff__h">Trade-offs and limits</p>
               <p>Owning the scheduler, disk, and clock gives byte-for-byte reproducible shrinking and caught a VR bug random testing hit once in 20,000 runs, but sacrifices real OS thread and kernel noise. To close that gap, the checker itself was cross-checked on 102 real etcd histories against Porcupine and tested on 69 deliberately injected protocol mutations.</p>
@@ -1946,7 +1952,7 @@ html{scroll-padding-top:4.5rem}
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>D</b></p>
             <h3><a href="https://battlettt.github.io/smishield/">Smishield</a></h3>
-            <p class="gist">Offline SMS phishing detection with word-level explanations across iOS, macOS, Node, and the browser.</p>
+            <p class="gist">A polygraph for text messages. It reads a scam word by word, offline, and shows which words gave it away.</p>
             <p class="try"><button type="button" data-try="e">Try it here<span class="sr">: Smishield</span></button></p>
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/smishield/">Live demo</a></li>
@@ -1956,7 +1962,7 @@ html{scroll-padding-top:4.5rem}
             <p class="flow-h">How it works</p>
             <ol class="flow"><li>Text message</li><li>Tokenize locally on device</li><li>Score with exported weights</li><li>Attribute risky words</li><li>Explain verdict offline</li></ol>
             <p class="fx-med">Swift iOS filter, macOS Quick Action, Node CLI, browser</p>
-            <p class="fx-note">An offline scam detector running inside an iOS <code>ILMessageFilterExtension</code>, macOS Swift CLI and Quick Action, Node CLI, and browser demo. The Swift scorer matches scikit-learn to within <code>2.22e-16</code> on 100 held-out messages, and no message text ever leaves the device.</p>
+            <p class="fx-note">An offline scam detector running inside an iOS <code>ILMessageFilterExtension</code>, macOS Swift CLI and Quick Action, Node CLI, and browser demo. The Swift scorer matches scikit-learn to within <code>2.22e-16</code> on 100 held-out messages, and no message text ever leaves the device. A shared normaliser undoes disguised spellings: against invisible characters, recall rose from 4% to 95%.</p>
             <div class="tradeoff">
               <p class="tradeoff__h">Trade-offs and limits</p>
               <p>Zero-network local inference guarantees strict message privacy and fast iOS extension execution, trading away live cloud URL-reputation feeds. The bundled model was trained on a 2012-era SMS dataset, so modern conversational scam phrasing can slip past without periodic retraining.</p>
@@ -1972,13 +1978,13 @@ html{scroll-padding-top:4.5rem}
         <article class="fx-ex anim-rv" data-ex="e">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/model-scout/">
-              <img src="featured/model-scout.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Model Scout results styled as a draft board: top pick for contract review with score out of 100 and estimated monthly cost, beside team priority weights and a sensitivity note showing what weight shift would change the ranking.">
+              <img src="featured/model-scout.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Model Scout as a relief map on a desk: carved coloured terraces show which AI model wins at each mix of quality, speed and cost, with a pin marking the current choice and a thread to the nearest border.">
             </a>
           </div>
           <div class="fx-label">
             <p class="fx-no">Exhibit <b>E</b></p>
             <h3><a href="https://battlettt.github.io/model-scout/">Model Scout</a></h3>
-            <p class="gist">Scores and stress-tests LLM choices for a task, with monthly cost, sensitivity bounds, and confidence.</p>
+            <p class="gist">A map of which AI model wins for what you care about. Move the pin, or pull the winner and see who takes its ground.</p>
             <p class="try"><button type="button" data-try="d">Try it here<span class="sr">: Model Scout</span></button></p>
             <ul class="fx-go">
               <li><a href="https://battlettt.github.io/model-scout/">Live app</a></li>
@@ -1991,11 +1997,11 @@ html{scroll-padding-top:4.5rem}
             <p class="fx-note">One zero-dependency ranking engine shared across a web app, Node CLI, 4-tool stdio MCP server, and CI GitHub Action. Instead of outputting an opaque single score, it runs 300 weight-perturbation trials to report how stable the winner is and exactly what priority change would flip the pick.</p>
             <div class="tradeoff">
               <p class="tradeoff__h">Trade-offs and limits</p>
-              <p>A dated, sourced local catalog keeps scoring deterministic, auditable, and free to run in CI without API keys. The trade-off is staleness: prices and model capabilities drift quickly unless the catalog is refreshed on a schedule, and public benchmarks do not replace domain-specific evals.</p>
+              <p>A dated, sourced local catalog keeps scoring deterministic, auditable, and free to run in CI without API keys. A scheduled job re-reads OpenRouter, Hugging Face, and models.dev every six hours, so prices stay current, but public benchmarks do not replace domain-specific evals.</p>
             </div>
             <dl class="fx-figs">
               <div><dt>300</dt><dd>reruns behind each pick to measure ranking stability</dd></div>
-              <div><dt>36</dt><dd>reviewed models, each sourced and dated</dd></div>
+              <div><dt>41</dt><dd>models, each sourced and dated</dd></div>
             </dl>
             </div></details>
           </div>
@@ -2059,9 +2065,9 @@ html{scroll-padding-top:4.5rem}
       <article class="sx rv" data-cat="security">
         <div>
           <span class="sx__idx"><b>02</b> / offense, defense, grc</span>
-          <h3><a href="https://github.com/battlettt/cybersecurity-portfolio" data-scramble>Cybersecurity Portfolio</a></h3>
-          <p class="sx__meta">9 projects &middot; live SIEM dashboard &amp; public deep dive</p>
-          <p class="gist">Nine end-to-end security projects spanning AppSec exploitation and fixes, SIEM detection, cloud IaC scanning, and GRC.</p>
+          <h3><a href="https://battlettt.github.io/cybersecurity-portfolio/" data-scramble>Cybersecurity Portfolio</a></h3>
+          <p class="sx__meta">9 projects &middot; live cyber range, SIEM dashboard &amp; public deep dive</p>
+          <p class="gist">Nine security projects, built as one office at night. Break in at the front desk, watch the alarm fire upstairs, then lock the door and try again.</p>
           <details class="more"><summary>More<span class="sr"> about Cybersecurity Portfolio</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Find a weakness</li><li>Exploit it with proof</li><li>Fix it</li><li>Exploit again</li><li>Proof the fix holds</li></ol>
@@ -2079,6 +2085,7 @@ html{scroll-padding-top:4.5rem}
           </div></details>
         </div>
         <div>
+          <a class="sx__shot" href="https://battlettt.github.io/cybersecurity-portfolio/"><img src="featured/cybersecurity-portfolio.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A three-storey office at night with its front wall removed. Nine lit rooms, the front desk and security room glowing red after an attack fired from a van parked outside."></a>
           <div class="report">
             <p class="report__h">scan report: cybersecurity-portfolio</p>
             <ul>
@@ -2088,6 +2095,7 @@ html{scroll-padding-top:4.5rem}
             </ul>
           </div>
           <ul class="go">
+            <li><a href="https://battlettt.github.io/cybersecurity-portfolio/">enter-the-range</a></li>
             <li><a href="https://github.com/battlettt/cybersecurity-portfolio">source</a></li>
             <li><a href="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">deep-dive</a></li>
             <li><a href="https://cybersecurity-portfolio-siem-dashboard.onrender.com" title="Free-tier instance, may take about 30s to wake on first visit">siem-dashboard</a></li>
@@ -2137,9 +2145,9 @@ html{scroll-padding-top:4.5rem}
       <article class="sx rv" data-cat="security">
         <div>
           <span class="sx__idx"><b>04</b> / go storage engine</span>
-          <h3><a href="https://github.com/battlettt/brownout" data-scramble>brownout</a></h3>
+          <h3><a href="https://battlettt.github.io/brownout/" data-scramble>brownout</a></h3>
           <p class="sx__meta">Go &middot; LSM tree, checksummed WAL, Redis RESP &amp; CrashFS verifier</p>
-          <p class="gist">A key-value database built from scratch in Go, then crashed 25,500 times to prove every acknowledged write survives.</p>
+          <p class="gist">A database built from scratch in Go. Pull its plug mid-write, right in your browser, then plug it back in and check that nothing it promised was lost.</p>
           <details class="more"><summary>More<span class="sr"> about brownout</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Write arrives via RESP</li><li>Checksummed WAL fsync</li><li>Lock-free skiplist &amp; SSTables</li><li>CrashFS tears &amp; drops disk writes</li><li>Byte-for-byte recovery audit</li></ol>
@@ -2158,6 +2166,7 @@ html{scroll-padding-top:4.5rem}
           </div></details>
         </div>
         <div>
+          <a class="sx__shot" href="https://battlettt.github.io/brownout/"><img src="featured/brownout.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A database server drawn as an open rack unit: every byte on its drive shows as a coloured cell, with a wall socket and a plug you can pull, and a receipt of the answers it gave."></a>
           <div class="report">
             <p class="report__h">scan report: brownout</p>
             <ul>
@@ -2167,6 +2176,7 @@ html{scroll-padding-top:4.5rem}
             </ul>
           </div>
           <ul class="go">
+            <li><a href="https://battlettt.github.io/brownout/">pull-the-plug</a></li>
             <li><a href="https://github.com/battlettt/brownout">source</a></li>
             <li><a href="https://github.com/battlettt/brownout/blob/main/docs/crash-testing.md">crash-results</a></li>
           </ul>
@@ -2176,9 +2186,9 @@ html{scroll-padding-top:4.5rem}
       <article class="sx rv" data-cat="security">
         <div>
           <span class="sx__idx"><b>05</b> / enterprise integration sandbox</span>
-          <h3><a href="https://fake-company-in-a-box.vercel.app" data-scramble>Fake Company in a Box</a></h3>
+          <h3><a href="https://battlettt.github.io/fake-company-in-a-box/" data-scramble>Fake Company in a Box</a></h3>
           <p class="sx__meta">fakeco CLI, MCP server, GitHub Action &amp; Next.js &middot; live beta</p>
-          <p class="gist">Generates a realistic, messy fake company to test Stripe, QuickBooks, and HubSpot integrations safely without touching production.</p>
+          <p class="gist">Cut the tape and a whole made-up company goes to work inside. Use it to test Stripe, QuickBooks, and HubSpot integrations without touching real data.</p>
           <p class="sx-try"><button type="button" data-try="c">Try it here<span class="sr">: Fake Company in a Box</span></button></p>
           <details class="more"><summary>More<span class="sr"> about Fake Company in a Box</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
@@ -2197,6 +2207,7 @@ html{scroll-padding-top:4.5rem}
           </div></details>
         </div>
         <div>
+          <a class="sx__shot" href="https://battlettt.github.io/fake-company-in-a-box/"><img src="featured/fake-company-in-a-box.webp" width="1280" height="800" loading="lazy" decoding="async" alt="An open cardboard box with a tiny paper company inside: crowds of wooden pegs for customers, a cash drawer of green notes, a red bin of failed payments and a skyline of weekly revenue."></a>
           <div class="report">
             <p class="report__h">scan report: fake-company-in-a-box</p>
             <ul>
@@ -2206,7 +2217,8 @@ html{scroll-padding-top:4.5rem}
             </ul>
           </div>
           <ul class="go">
-            <li><a href="https://fake-company-in-a-box.vercel.app">open-app</a></li>
+            <li><a href="https://battlettt.github.io/fake-company-in-a-box/">open-the-box</a></li>
+            <li><a href="https://fake-company-in-a-box.vercel.app">app</a></li>
             <li><a href="https://fake-company-in-a-box.vercel.app/docs">docs</a></li>
             <li><a href="https://fake-company-in-a-box.vercel.app/security">security</a></li>
           </ul>
