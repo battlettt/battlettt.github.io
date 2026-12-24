@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project kit</title><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<style>body{margin:0;padding:3rem 1.25rem;font:1rem/1.6 Georgia,serif;background:#e9e8e2;color:#141413;display:grid;gap:2rem;justify-items:start}@media(prefers-color-scheme:dark){body{background:#0e0e0d;color:#ecebe6}}h1{margin:0;font-weight:500;letter-spacing:-.02em}p{margin:0;max-width:60ch}.row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}</style>
+<script src="slowly.js"></script></head><body>
+<h1>The project kit</h1><p>Every project on this portfolio looks different on purpose. These three pieces are the same in all of them. Press the button, or B: the plate slips along its fault, then closes when the system holds.</p>
+<div class="row"><slowly-break primary>Break it</slowly-break><slowly-tag kind="live"></slowly-tag><slowly-tag kind="recorded"></slowly-tag><slowly-tag kind="simulated"></slowly-tag></div>
+<slowly-plate project="brownout" mark="Selected 04" proof="25,500 crashes, 0 lost writes" source="https://github.com/battlettt/brownout" rev="2026-12-24"></slowly-plate>
+<script>document.addEventListener('slowly-break',function(){Slowly.state('broken','Broken');setTimeout(function(){Slowly.state('held','Held')},1400)})</script></body></html>
