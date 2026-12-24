@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open the box · Fake Company in a Box</title>
+  <meta name="description" content="Cut the tape on a generated company. Every figure, envelope and parcel is a real record from the fakeco engine.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./box.css">
+</head>
+<body>
+  <a class="skip" href="#cut">Skip to the tape</a>
+  <canvas id="view" width="1440" height="900" aria-label="Cardboard shipping box on a wooden bench"></canvas>
+  <div id="fallback" class="fallback" hidden>
+    <p>This browser has no WebGL. The same company is listed on the packing slips.</p>
+  </div>
+
+  <header class="bar">
+    <h1>Fake Company in a Box</h1>
+    <details id="pack" name="tools">
+      <summary>Pack another</summary>
+      <form id="pack-form" class="sheet">
+        <label class="seed-line">Seed <input id="seed" name="seed" value="crate-0042" maxlength="64" autocomplete="off" spellcheck="false"></label>
+        <div class="stamps" id="template-stamps" role="group" aria-label="Business"></div>
+        <input type="hidden" id="template" name="template" value="saas">
+        <div class="stamps" role="group" aria-label="Size">
+          <button type="button" class="stamp-btn on" data-size="small">Small</button>
+          <button type="button" class="stamp-btn" data-size="medium">Medium</button>
+        </div>
+        <input type="hidden" id="size" name="size" value="small">
+        <div class="stamps" role="group" aria-label="Mess">
+          <button type="button" class="stamp-btn" data-mess="clean">Clean</button>
+          <button type="button" class="stamp-btn on" data-mess="realistic">Realistic</button>
+          <button type="button" class="stamp-btn" data-mess="chaos">Chaos</button>
+        </div>
+        <input type="hidden" id="mess" name="mess" value="realistic">
+        <button type="submit" class="repack">Pack it</button>
+        <p class="small">The same seed always packs the same company.</p>
+      </form>
+    </details>
+    <details id="slips" name="tools">
+      <summary>Read the records</summary>
+      <div class="sheet">
+      <p class="small">The latest 80 records as of the day on the ruler.</p>
+      <ol id="slip-list"></ol>
+      </div>
+    </details>
+    <details id="game" name="tools">
+      <summary>Beat the answer key</summary>
+      <div class="sheet">
+      <p class="small">Every company ships with planted problems and the answers. Mark the ones you find, or work out the true net revenue.</p>
+      <div class="game-row">
+        <button type="button" id="hunt-start">Start the hunt</button>
+        <button type="button" id="hunt-grade" disabled>Grade the hunt</button>
+      </div>
+      <p id="hunt-score" class="score" hidden></p>
+      <label class="seed-line">Net revenue in USD <input id="rev-guess" inputmode="decimal"></label>
+      <button type="button" id="rev-grade">Grade the books</button>
+      <p id="rev-score" class="score" hidden></p>
+      <p class="small">Or grade a careless sync: this copies the company into QuickBooks as is and scores the copy with the engine behind <code>fakeco check</code>.</p>
+      <button type="button" id="run-check">Grade a straight copy</button>
+      <pre id="check-report" hidden></pre>
+      </div>
+    </details>
+  </header>
+
+  <aside class="label" aria-label="Shipping label">
+    <div class="label-top"><span>Contents: one company</span><span id="asof-label">2026-10-22</span></div>
+    <p class="from-k">From</p>
+    <p class="company" id="company-name">Packing…</p>
+    <p class="domain" id="company-domain"></p>
+    <dl class="manifest" id="manifest"></dl>
+    <div class="label-foot">
+      <div>
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="track" id="track"></p>
+      </div>
+      <p class="stamp" aria-hidden="true">FAKE</p>
+    </div>
+    <p class="live-line"><slowly-tag kind="live"></slowly-tag> Generated in this page</p>
+  </aside>
+
+  <div class="opener">
+    <button type="button" id="cut" class="knife">Cut the tape</button>
+    <p class="hint" id="hint">Drag along the tape, or press the button.</p>
+  </div>
+
+  <section class="ruler" aria-label="Company calendar">
+    <button type="button" id="play" class="ruler-btn">Play</button>
+    <span id="day-read" class="ruler-day"></span>
+    <input id="day" type="range" min="0" max="1" value="1" aria-label="Day of the company">
+  </section>
+
+  <aside class="slip empty" id="inspect" aria-live="polite">
+    <p id="inspect-empty">Click anything in the office.</p>
+    <div id="inspect-body" hidden></div>
+  </aside>
+
+  <section class="break-row">
+    <slowly-break primary>Count failed charges</slowly-break>
+    <button type="button" id="recheck" hidden>Check the books</button>
+    <p id="break-note" class="small"></p>
+  </section>
+
+  <nav class="deeper" aria-label="Rest of the project">
+    <a href="https://fake-company-in-a-box.vercel.app/">Dashboard</a>
+    <a href="https://fake-company-in-a-box.vercel.app/docs">Docs</a>
+    <a href="https://github.com/battlettt/fake-company-in-a-box">Source</a>
+  </nav>
+
+  <div class="plate-row">
+    <slowly-plate project="Fake Company in a Box" mark="Selected 05" proof="Same seed, same company" source="https://github.com/battlettt/fake-company-in-a-box" rev="2026-12-24"></slowly-plate>
+  </div>
+
+  <p class="tip" id="tip" hidden aria-hidden="true"></p>
+  <p class="sr" id="live" role="status"></p>
+  <script src="./vendor/slowly.js"></script>
+  <script type="module" src="./box.js"></script>
+</body>
+</html>
