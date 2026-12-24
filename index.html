@@ -1826,7 +1826,7 @@ html{scroll-padding-top:4.5rem}
     </div>
     <div class="hero__aside">
       <dl class="ledger">
-        <div><dt data-count="10">10</dt><dd>live demos and labs you can open from this page</dd></div>
+        <div><dt data-count="11">11</dt><dd>live demos and labs you can open from this page</dd></div>
         <div><dt data-count="4282">4282</dt><dd>passing tests across the repositories</dd></div>
       </dl>
       <p class="ledger__note">Where a hardware or sensor result is simulated rather than captured on physical parts, the card and repository say so.</p>
@@ -1946,7 +1946,7 @@ html{scroll-padding-top:4.5rem}
         <article class="fx-ex anim-rv" data-ex="d">
           <div class="fx-hang">
             <a class="fx-frame" href="https://battlettt.github.io/smishield/">
-              <img src="featured/smishield.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smishield examining a fake USPS parcel-fee text: a polygraph-style suspicion trace climbs past the 50 percent threshold and settles at 93.7 percent, a stamp reads Deception indicated, and the risky words in the message are circled and numbered.">
+              <img src="featured/smishield.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Smishield as a green field polygraph in a leather case, wired to a phone showing a scam text. The filter cartridge is pulled out, the needle has dropped to 9.5 percent, and the chart paper is stamped Fooled.">
             </a>
           </div>
           <div class="fx-label">
@@ -2023,9 +2023,9 @@ html{scroll-padding-top:4.5rem}
       <article class="sx rv" data-cat="security">
         <div>
           <span class="sx__idx"><b>01</b> / agent runtime firewall</span>
-          <h3><a href="https://github.com/battlettt/cagemcp" data-scramble>CageMCP</a></h3>
+          <h3><a href="https://battlettt.github.io/cagemcp/" data-scramble>CageMCP</a></h3>
           <p class="sx__meta">Go &middot; macOS Seatbelt, MCP JSON-RPC proxy &amp; flight recorder &middot; shipped v1</p>
-          <p class="gist">Wraps any MCP server inside an OS sandbox, catches mid-session rug-pulls, blocks credential leaks, and records a hash-chained replay.</p>
+          <p class="gist">You are the hostile tool server, locked in a concrete cell. Pick an escape plan, push it at the wall, and see which part of the real firewall stops you, or doesn&rsquo;t.</p>
           <details class="more"><summary>More<span class="sr"> about CageMCP</span></summary><div class="more__in">
           <p class="flow-h">How it works</p>
           <ol class="flow"><li>Wrap MCP server command</li><li>Apply OS Seatbelt sandbox</li><li>Pin SHA-256 tool schema hashes</li><li>Inspect args &amp; responses live</li><li>Write hash-chained HTML replay</li></ol>
@@ -2036,16 +2036,18 @@ html{scroll-padding-top:4.5rem}
             access. At the protocol layer it hashes every tool definition on <code>tools/list</code> to catch
             and quarantine mid-session <em>rug-pulls</em>, strips poisoned metadata and invisible Unicode, blocks
             sensitive path arguments with JSON-RPC <code>-32050</code>, redacts leaked credentials in responses,
-            and records every event in a SHA-256 hash-chained flight recorder with standalone HTML replay.
+            and records every event in a SHA-256 hash-chained flight recorder with standalone HTML replay. Playing the
+            attacker in the browser cell turned up 21 messages that slipped past the first version; all 21 are now stopped.
           </p>
           <div class="tradeoff">
             <p class="tradeoff__h">Trade-offs and limits</p>
-            <p>Targeting macOS Seatbelt gives zero-dependency kernel enforcement on developer laptops without Docker overhead, trading Linux seccomp and Windows AppContainer portability for immediate local protection. Regex redaction on responses catches standard credential formats, not custom obfuscated exfiltration.</p>
+            <p>Targeting macOS Seatbelt gives zero-dependency kernel enforcement on developer laptops without Docker overhead, trading Linux seccomp and Windows AppContainer portability for immediate local protection. Split, encoded, and reversed keys are caught, but a secret with no known format, or one sent as character codes, still gets out, and the cell lets you prove it.</p>
           </div>
           <ul class="tags"><li>Go</li><li>MCP security</li><li>macOS Seatbelt</li><li>Flight recorder</li><li>Zero deps</li></ul>
           </div></details>
         </div>
         <div>
+          <a class="sx__shot" href="https://battlettt.github.io/cagemcp/"><img src="featured/cagemcp.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A concrete cell drawn in cross-section holding a hostile server. Steel hatch, barred window and filtered ducts face an agent and a host with three keys, above an orange flight recorder printing a tape of every message."></a>
           <div class="report">
             <p class="report__h">scan report: cagemcp</p>
             <ul>
@@ -2055,6 +2057,7 @@ html{scroll-padding-top:4.5rem}
             </ul>
           </div>
           <ul class="go">
+            <li><a href="https://battlettt.github.io/cagemcp/">try-to-escape</a></li>
             <li><a href="https://github.com/battlettt/cagemcp">source</a></li>
             <li><a href="https://github.com/battlettt/cagemcp/blob/main/README.md">README</a></li>
             <li><a href="https://github.com/battlettt/cagemcp/blob/main/cmd/evil-mcp/main.go">evil-mcp-fixture</a></li>
