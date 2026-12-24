@@ -576,7 +576,8 @@
     }
     if (r.belowBar) fit *= 0.8;
     r.fit = fit;
-    r.total = round(100 * sum * fit, 1);
+    r.raw = 100 * sum * fit;      // unrounded, only for drawing the territory map
+    r.total = round(r.raw, 1);
     return r;
   }
 
@@ -2162,6 +2163,389 @@
     return bits.length ? "Internet registry (models.dev): " + bits.join("; ") + "." : "";
   }
 
+  // ---------- territory map: who wins at each mix of three priorities ----------
+  var MAP_AXES_DEFAULT = ["quality", "cost", "latency"];
+  var MAP_RES_DEFAULT = 60;
+  var MAP_DISPUTED = 1.0; // score points: a lead this small is drawn as disputed ground
+  var MAP_LABELS = { cost: "Cost", quality: "Quality", latency: "Speed", context: "Context", privacy: "Privacy" };
+
+  function copyProfile(p) {
+    var q = {}, k;
+    for (k in p) if (Object.prototype.hasOwnProperty.call(p, k)) q[k] = p[k];
+    if (p && p.needs) q.needs = { tools: !!p.needs.tools, json: !!p.needs.json, reasoning: !!p.needs.reasoning };
+    return q;
+  }
+
+  function validAxes(axes) {
+    var a = Array.isArray(axes) ? axes.slice(0, 3) : MAP_AXES_DEFAULT.slice();
+    var seen = {}, out = [];
+    a.forEach(function (k) {
+      if (FACTORS.indexOf(k) >= 0 && !seen[k]) { seen[k] = true; out.push(k); }
+    });
+    MAP_AXES_DEFAULT.concat(FACTORS).forEach(function (k) {
+      if (out.length < 3 && !seen[k]) { seen[k] = true; out.push(k); }
+    });
+    return out;
+  }
+
+  /** Mix three mapped axes. The other two factors keep the shares they have in baseW. */
+  function mapWeights(baseW, axes, bary) {
+    var ax = validAxes(axes), w0 = baseW || {}, rest = 0, i, k, sum = 0, out = {};
+    FACTORS.forEach(function (f) { out[f] = 0; });
+    FACTORS.forEach(function (f) {
+      if (ax.indexOf(f) < 0) { out[f] = isNum(w0[f]) && w0[f] > 0 ? w0[f] : 0; rest += out[f]; }
+    });
+    var mapped = rest < 1 ? 1 - rest : 1;
+    if (rest >= 1) FACTORS.forEach(function (f) { if (ax.indexOf(f) < 0) out[f] = 0; });
+    for (i = 0; i < 3; i++) sum += Math.max(0, bary[i] || 0);
+    if (!(sum > 0)) sum = 1;
+    for (i = 0; i < 3; i++) out[ax[i]] = mapped * Math.max(0, bary[i] || 0) / sum;
+    var tot = 0;
+    FACTORS.forEach(function (f) { tot += out[f]; });
+    if (tot > 0) FACTORS.forEach(function (f) { out[f] = out[f] / tot; });
+    return out;
+  }
+
+  function baryFromWeights(weights, axes) {
+    var ax = validAxes(axes), b = [0, 0, 0], s = 0, i;
+    for (i = 0; i < 3; i++) { b[i] = Math.max(0, weights[ax[i]] || 0); s += b[i]; }
+    if (!(s > 0)) return [1 / 3, 1 / 3, 1 / 3];
+    return [b[0] / s, b[1] / s, b[2] / s];
+  }
+
+  function baryToXY(bary) {
+    var b = bary[1], c = bary[2];
+    return { x: b + c * 0.5, y: c * Math.sqrt(3) / 2 };
+  }
+
+  function xyToBary(x, y) {
+    var c = y / (Math.sqrt(3) / 2), b = x - c * 0.5, a = 1 - b - c;
+    if (a < 0) a = 0; if (b < 0) b = 0; if (c < 0) c = 0;
+    var s = a + b + c;
+    return s > 0 ? [a / s, b / s, c / s] : [1 / 3, 1 / 3, 1 / 3];
+  }
+
+  function rankAtWeights(models, p, now, weights) {
+    var q = copyProfile(p);
+    q.weights = weights;
+    var list = models;
+    if (p && p.excludeIds && p.excludeIds.length) {
+      list = models.filter(function (m) { return p.excludeIds.indexOf(m.id) < 0; });
+    }
+    return rankModels(list, q, now);
+  }
+
+  function cellWinner(res) {
+    if (!res.ranked.length) return { flooded: true, winnerId: null, winnerName: null, score: null, runnerId: null, runnerName: null, margin: 0 };
+    var top = res.ranked[0], ru = res.ranked[1];
+    return {
+      flooded: false,
+      winnerId: top.model.id,
+      winnerName: top.model.model,
+      score: top.total,
+      runnerId: ru ? ru.model.id : null,
+      runnerName: ru ? ru.model.model : null,
+      close: res.ranked.slice(0, 7).map(function (r) { return [r.model.id, round(r.raw, 4)]; }),
+      margin: ru ? round(top.total - ru.total, 1) : 100
+    };
+  }
+
+  /**
+   * Score every point of a triangular grid with the real ranker. Each cell is a mix of the three
+   * mapped axes; the other two factors keep the profile's current shares. Winner, margin and
+   * runner-up come from rankModels, never from a separate formula.
+   */
+  function territoryGrid(models, p, now, opts) {
+    opts = opts || {};
+    var axes = validAxes(opts.axes);
+    var resN = isNum(opts.res) ? clamp(Math.round(opts.res), 8, 80) : MAP_RES_DEFAULT;
+    var baseW = computeWeights(p);
+    var cells = [], winners = {}, i, j, k, bary, w, ranked, info, xy;
+    for (i = 0; i <= resN; i++) {
+      for (j = 0; j <= resN - i; j++) {
+        k = resN - i - j;
+        bary = [i / resN, j / resN, k / resN];
+        w = mapWeights(baseW, axes, bary);
+        ranked = rankAtWeights(models, p, now, w);
+        info = cellWinner(ranked);
+        xy = baryToXY(bary);
+        cells.push({
+          i: i, j: j, k: k, bary: bary, x: xy.x, y: xy.y, weights: w,
+          flooded: info.flooded, winnerId: info.winnerId, winnerName: info.winnerName,
+          score: info.score, runnerId: info.runnerId, runnerName: info.runnerName,
+          close: info.close, margin: info.margin, disputed: !info.flooded && info.margin <= MAP_DISPUTED
+        });
+        if (info.winnerId) winners[info.winnerId] = (winners[info.winnerId] || 0) + 1;
+      }
+    }
+    var labels = [];
+    Object.keys(winners).forEach(function (id) {
+      var sx = 0, sy = 0, n = 0, name = id;
+      cells.forEach(function (c) {
+        if (c.winnerId === id) { sx += c.x; sy += c.y; n++; name = c.winnerName; }
+      });
+      if (n) labels.push({ id: id, name: name, x: sx / n, y: sy / n, cells: n });
+    });
+    labels.sort(function (a, b) { return b.cells - a.cells; });
+    return {
+      res: resN, axes: axes, axisLabels: axes.map(function (a) { return MAP_LABELS[a]; }),
+      baseWeights: baseW, cells: cells, winners: winners, labels: labels,
+      disputed: MAP_DISPUTED, catalogCount: models.length
+    };
+  }
+
+  function nearestCell(grid, bary) {
+    var best = null, bestD = Infinity, i, c, d;
+    for (i = 0; i < grid.cells.length; i++) {
+      c = grid.cells[i];
+      d = (c.bary[0] - bary[0]) * (c.bary[0] - bary[0]) + (c.bary[1] - bary[1]) * (c.bary[1] - bary[1]) + (c.bary[2] - bary[2]) * (c.bary[2] - bary[2]);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    return best;
+  }
+
+  /** Distance on the mapped triangle from the current mix to the nearest cell with a different winner. */
+  function borderDistance(grid, weights) {
+    if (!grid || !grid.cells || !grid.cells.length) return null;
+    var bary = baryFromWeights(weights, grid.axes);
+    var here = nearestCell(grid, bary);
+    if (!here) return null;
+    var best = null, bestD = Infinity, i, c, d, dx, dy, xy = baryToXY(bary);
+    for (i = 0; i < grid.cells.length; i++) {
+      c = grid.cells[i];
+      if (c.winnerId === here.winnerId && c.flooded === here.flooded) continue;
+      dx = c.x - xy.x; dy = c.y - xy.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    var step = 1 / grid.res;
+    return {
+      distance: best ? round(bestD, 4) : null,
+      steps: best ? round(bestD / (step * Math.sqrt(3) / 2) * (Math.sqrt(3) / 2), 2) : null,
+      share: best ? round(bestD, 4) : null,
+      winnerId: here.winnerId,
+      winnerName: here.winnerName,
+      challengerId: best ? best.winnerId : null,
+      challengerName: best ? best.winnerName : null,
+      flooded: here.flooded,
+      margin: here.margin,
+      disputed: here.disputed,
+      at: { bary: bary, cell: { i: here.i, j: here.j, k: here.k } }
+    };
+  }
+
+  function territoryAt(models, p, now, axes, bary) {
+    var w = mapWeights(computeWeights(p), axes, bary);
+    var res = rankAtWeights(models, p, now, w);
+    var info = cellWinner(res);
+    info.weights = w;
+    info.ranked = res.ranked;
+    return info;
+  }
+
+  function mapCacheKey(models, p, axes, resN) {
+    var needs = p.needs || {};
+    return [
+      models.length, models[0] && models[0].id, models[models.length - 1] && models[models.length - 1].id,
+      p.taskType, p.modality, p.quality, p.latency, p.contextNeed, p.budget, p.monthlyCap,
+      p.localOnly ? 1 : 0, p.zdr ? 1 : 0, p.backupHost ? 1 : 0, p.useBatch ? 1 : 0, p.cacheShare,
+      p.inputTokens, p.outputTokens, needs.tools ? 1 : 0, needs.json ? 1 : 0, needs.reasoning ? 1 : 0,
+      (axes || MAP_AXES_DEFAULT).join(","), resN,
+      (p.excludeIds || []).join(",")
+    ].join("|");
+  }
+
+  function cellKey(i, j, k) { return i + "," + j + "," + k; }
+
+  function gridIndex(grid) {
+    var by = {};
+    grid.cells.forEach(function (c) { by[cellKey(c.i, c.j, c.k)] = c; });
+    return by;
+  }
+
+  /** Small triangles of the barycentric mesh, each with its three corner cells. */
+  function meshTriangles(grid) {
+    var by = gridIndex(grid), resN = grid.res, out = [], i, j, k, a, b, c, d;
+    for (i = 0; i <= resN; i++) {
+      for (j = 0; j <= resN - i; j++) {
+        k = resN - i - j;
+        a = by[cellKey(i, j, k)];
+        if (k >= 1) {
+          b = by[cellKey(i + 1, j, k - 1)];
+          c = by[cellKey(i, j + 1, k - 1)];
+          if (a && b && c) out.push([a, b, c]);
+        }
+        if (k >= 2) {
+          b = by[cellKey(i + 1, j, k - 1)];
+          c = by[cellKey(i + 1, j + 1, k - 2)];
+          d = by[cellKey(i, j + 1, k - 1)];
+          if (b && c && d) out.push([b, c, d]);
+        }
+      }
+    }
+    return out;
+  }
+
+  function majorityWinner(tri) {
+    if (tri[0].winnerId && tri[0].winnerId === tri[1].winnerId) return tri[0];
+    if (tri[0].winnerId && tri[0].winnerId === tri[2].winnerId) return tri[0];
+    if (tri[1].winnerId && tri[1].winnerId === tri[2].winnerId) return tri[1];
+    return tri[0];
+  }
+
+  /** Contour polylines of the winner's lead, from marching the mesh edges. */
+  function contourLines(grid, level) {
+    var segs = [];
+    meshTriangles(grid).forEach(function (tri) {
+      var pts = [];
+      for (var e = 0; e < 3; e++) {
+        var p = tri[e], q = tri[(e + 1) % 3];
+        var mp = p.flooded ? -1 : p.margin, mq = q.flooded ? -1 : q.margin;
+        if ((mp - level) * (mq - level) > 0) continue;
+        var t = Math.abs(mq - mp) < 1e-9 ? 0.5 : (level - mp) / (mq - mp);
+        t = clamp(t, 0, 1);
+        pts.push({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
+      }
+      if (pts.length >= 2) segs.push([pts[0], pts[1]]);
+    });
+    return segs;
+  }
+
+  function borderSegments(grid) {
+    var segs = [];
+    meshTriangles(grid).forEach(function (tri) {
+      for (var e = 0; e < 3; e++) {
+        var p = tri[e], q = tri[(e + 1) % 3];
+        if (p.winnerId === q.winnerId && p.flooded === q.flooded) continue;
+        segs.push([{ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, p, q]);
+      }
+    });
+    return segs;
+  }
+
+  /** Binary search the mix where the winner changes between two barycentric points. */
+  function refineBorder(models, p, now, axes, baryA, baryB) {
+    var lo = baryA.slice(), hi = baryB.slice(), i, mid, a, b;
+    a = territoryAt(models, p, now, axes, lo);
+    b = territoryAt(models, p, now, axes, hi);
+    if (a.winnerId === b.winnerId && a.flooded === b.flooded) return { bary: hi, winnerId: b.winnerId };
+    for (i = 0; i < 14; i++) {
+      mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+      var m = territoryAt(models, p, now, axes, mid);
+      if (m.winnerId === a.winnerId && m.flooded === a.flooded) lo = mid;
+      else hi = mid;
+    }
+    return { bary: hi, from: a, to: territoryAt(models, p, now, axes, hi) };
+  }
+
+  function terraceHeight(cell) {
+    if (!cell || cell.flooded) return 0;
+    var m = Math.max(0, cell.margin || 0);
+    if (m <= MAP_DISPUTED) return 0.04;
+    if (m < 3) return 0.10;
+    if (m < 6) return 0.18;
+    if (m < 10) return 0.26;
+    return 0.34;
+  }
+
+  var MAP_INK = ["#1f4d38", "#8a4b12", "#1e3f6b", "#6b2d4a", "#3d5a1f", "#7a3b1d", "#24555a", "#4a3d6b", "#5a4a1a", "#2f4a3a"];
+
+  function winnerColor(id, ids) {
+    var i = ids.indexOf(id);
+    if (i < 0) i = 0;
+    return MAP_INK[i % MAP_INK.length];
+  }
+
+  /** SVG survey sheet of a computed grid. Used by the CLI export and as a text-equivalent source. */
+  function territorySvg(grid, opts) {
+    opts = opts || {};
+    var W = opts.width || 720, H = opts.height || 640, pad = 56;
+    var ids = Object.keys(grid.winners).sort(function (a, b) { return grid.winners[b] - grid.winners[a]; });
+    var sx = (W - pad * 2), sy = (H - pad * 2) / (Math.sqrt(3) / 2);
+    var scale = Math.min(sx, sy);
+    function X(x) { return pad + x * scale; }
+    function Y(y) { return H - pad - y * scale; }
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="map-title map-desc">');
+    parts.push('<title id="map-title">Territory map of model picks</title>');
+    parts.push('<desc id="map-desc">Each point is a mix of ' + grid.axisLabels.join(", ") + ". Colour is the model the ranking engine puts first.</desc>");
+    parts.push('<rect width="' + W + '" height="' + H + '" fill="#e7eadf"/>');
+    meshTriangles(grid).forEach(function (tri) {
+      var win = majorityWinner(tri);
+      var fill = win.flooded ? "#9bb0c4" : winnerColor(win.winnerId, ids);
+      var op = win.flooded ? 0.7 : 0.55 + 0.4 * Math.min(1, (win.margin || 0) / 12);
+      parts.push('<polygon points="' + tri.map(function (c) { return X(c.x).toFixed(1) + "," + Y(c.y).toFixed(1); }).join(" ") + '" fill="' + fill + '" fill-opacity="' + op.toFixed(2) + '"/>');
+    });
+    [2, 5, 9].forEach(function (level) {
+      contourLines(grid, level).forEach(function (seg) {
+        parts.push('<line x1="' + X(seg[0].x).toFixed(1) + '" y1="' + Y(seg[0].y).toFixed(1) + '" x2="' + X(seg[1].x).toFixed(1) + '" y2="' + Y(seg[1].y).toFixed(1) + '" stroke="#1a241c" stroke-opacity="0.35" stroke-width="0.8"/>');
+      });
+    });
+    var corners = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(baryToXY);
+    parts.push('<polygon points="' + corners.map(function (p) { return X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1); }).join(" ") + '" fill="none" stroke="#1a241c" stroke-width="1.6"/>');
+    parts.push('<text x="' + X(corners[0].x).toFixed(1) + '" y="' + (Y(corners[0].y) + 22).toFixed(1) + '" text-anchor="middle" font-size="13" fill="#1a241c">' + escXml(grid.axisLabels[0]) + "</text>");
+    parts.push('<text x="' + X(corners[1].x).toFixed(1) + '" y="' + (Y(corners[1].y) + 22).toFixed(1) + '" text-anchor="middle" font-size="13" fill="#1a241c">' + escXml(grid.axisLabels[1]) + "</text>");
+    parts.push('<text x="' + X(corners[2].x).toFixed(1) + '" y="' + (Y(corners[2].y) - 12).toFixed(1) + '" text-anchor="middle" font-size="13" fill="#1a241c">' + escXml(grid.axisLabels[2]) + "</text>");
+    grid.labels.slice(0, 8).forEach(function (lb) {
+      parts.push('<text x="' + X(lb.x).toFixed(1) + '" y="' + Y(lb.y).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#101610">' + escXml(lb.name) + "</text>");
+    });
+    parts.push("</svg>");
+    return parts.join("");
+  }
+
+  function escXml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  var ANSI = ["32", "33", "34", "35", "36", "31", "92", "93", "94", "95"];
+
+  /** Colour territory map for a terminal. Each glyph is one grid cell; the letter is the winner. */
+  function territoryAscii(grid, opts) {
+    opts = opts || {};
+    var color = !!opts.color;
+    var ids = Object.keys(grid.winners).sort(function (a, b) { return grid.winners[b] - grid.winners[a]; });
+    var letters = {};
+    ids.forEach(function (id, i) { letters[id] = String.fromCharCode(65 + (i % 26)); });
+    var rows = [], k, j, line, c, ch, code;
+    var byKey = {};
+    grid.cells.forEach(function (cell) { byKey[cell.i + "," + cell.j + "," + cell.k] = cell; });
+    for (k = grid.res; k >= 0; k--) {
+      line = new Array(grid.res - k + 1).join(" ");
+      for (j = 0; j <= grid.res - k; j++) {
+        c = byKey[(grid.res - k - j) + "," + j + "," + k];
+        if (!c) { line += " "; continue; }
+        if (c.flooded) ch = "~";
+        else if (c.disputed) ch = ":";
+        else ch = letters[c.winnerId] || "?";
+        if (color && !c.flooded) {
+          code = ANSI[ids.indexOf(c.winnerId) % ANSI.length];
+          line += "\x1b[" + code + "m" + ch + "\x1b[0m";
+        } else line += ch;
+      }
+      rows.push(line);
+    }
+    var legend = ids.map(function (id, i) {
+      var name = id;
+      grid.labels.forEach(function (lb) { if (lb.id === id) name = lb.name; });
+      return letters[id] + "  " + name + "  (" + grid.winners[id] + " cells)";
+    });
+    return {
+      text: rows.join("\n") + "\n\n" + grid.axisLabels[0] + " at lower left, " + grid.axisLabels[1] + " at lower right, " + grid.axisLabels[2] + " at the top.\n" +
+        "~ flooded (no model passes the constraints)   : disputed (lead of " + grid.disputed + " point or less)\n\n" + legend.join("\n") + "\n",
+      letters: letters
+    };
+  }
+
+  function borderSentence(bd) {
+    if (!bd) return "";
+    if (bd.flooded) return "No model holds this ground: every candidate is ruled out by the current constraints.";
+    if (bd.distance == null) return (bd.winnerName || "The top pick") + " holds the whole mapped triangle under these constraints.";
+    var pct = Math.round(bd.distance * 1000) / 10;
+    return (bd.winnerName || "The top pick") + " holds this ground. The nearest border is " + pct +
+      " percent of the triangle away" + (bd.challengerName ? ", where " + bd.challengerName + " takes over." : ".");
+  }
+
   var api = {
     STALE_AFTER_DAYS: STALE_AFTER_DAYS, REQUIRED_FIELDS: REQUIRED_FIELDS, SWITCH_MARGIN: SWITCH_MARGIN,
     monthlyCost: monthlyCost, blendedPrice: blendedPrice, staleStatus: staleStatus, validateEntry: validateEntry,
@@ -2182,9 +2566,17 @@
     DEFAULT_CHAT_MODEL: DEFAULT_CHAT_MODEL, FEATURED_CHAT_MODELS: FEATURED_CHAT_MODELS, KEY_STORAGE: KEY_STORAGE,
     buildChatRequest: buildChatRequest, chatText: chatText, httpErrorText: httpErrorText, localModeCheck: localModeCheck,
     takeLines: takeLines, streamDelta: streamDelta, sendChat: sendChat, runCompare: runCompare,
-    sideColumnHtml: sideColumnHtml, askTarget: askTarget, readKey: readKey, saveKey: saveKey, forgetKey: forgetKey
+    sideColumnHtml: sideColumnHtml, askTarget: askTarget, readKey: readKey, saveKey: saveKey, forgetKey: forgetKey,
+    MAP_AXES_DEFAULT: MAP_AXES_DEFAULT, MAP_RES_DEFAULT: MAP_RES_DEFAULT, MAP_DISPUTED: MAP_DISPUTED, MAP_LABELS: MAP_LABELS,
+    mapWeights: mapWeights, baryFromWeights: baryFromWeights, baryToXY: baryToXY, xyToBary: xyToBary,
+    territoryGrid: territoryGrid, territoryAt: territoryAt, nearestCell: nearestCell, borderDistance: borderDistance,
+    mapCacheKey: mapCacheKey, territorySvg: territorySvg, territoryAscii: territoryAscii, borderSentence: borderSentence,
+    rankAtWeights: rankAtWeights, validAxes: validAxes,
+    meshTriangles: meshTriangles, contourLines: contourLines, borderSegments: borderSegments,
+    refineBorder: refineBorder, terraceHeight: terraceHeight, majorityWinner: majorityWinner
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else if (typeof document === "undefined") { root.ModelScout = api; return; }
   if (typeof document === "undefined") return;
 
   // =====================================================================
@@ -2194,7 +2586,7 @@
   var state = { catalog: null, catalogOrigin: "", base: [], liveOnly: [], live: null, liveIds: null, now: new Date(), lastOrder: null,
     touched: false, showAllCards: false, linkNote: "", compare: [], lastRes: null, lastProfile: null,
     customWeights: null, editWeights: false, mwOpen: { fresh: false, retire: false },
-    routeId: "", routeShare: 0.5, routeTouched: false, pin: null, hostChecks: {} };
+    routeId: "", routeShare: 0.5, routeTouched: false, pin: null, hostChecks: {}, pulled: [] };
   var COMPARE_MAX = 3;
   var TIP_ROWS = 4;
 
@@ -2248,7 +2640,11 @@
   }
 
   function candidates() {
-    return $("include-live").checked ? state.base.concat(state.liveOnly) : state.base;
+    var list = $("include-live").checked ? state.base.concat(state.liveOnly) : state.base;
+    if (state.pulled && state.pulled.length) {
+      list = list.filter(function (m) { return state.pulled.indexOf(m.id) < 0; });
+    }
+    return list;
   }
 
   function pct(x) { return Math.round(x * 100); }
@@ -2616,6 +3012,9 @@
     renderSnippet();
     renderPin(res, p);
     syncUrl();
+    try {
+      document.dispatchEvent(new CustomEvent("model-scout-ranked", { detail: { res: res, profile: p } }));
+    } catch (e) { /* CustomEvent missing in very old engines */ }
   }
 
   /** "Cheaper option within 5 points" under the top pick. */
@@ -3872,6 +4271,23 @@
   }
 
   function init() {
+    window.ModelScoutEngine = api;
+    window.ModelScoutProfile = function () { return state.lastProfile || readProfile(); };
+    window.ModelScoutModels = function () { return candidates(); };
+    window.ModelScoutNow = function () { return state.now; };
+    window.ModelScoutSetWeights = function (pct) {
+      state.customWeights = pct;
+      state.editWeights = false;
+      render();
+    };
+    window.ModelScoutPull = function (id) {
+      if (id && state.pulled.indexOf(id) < 0) state.pulled.push(id);
+      render();
+    };
+    window.ModelScoutRestoreMarket = function () {
+      state.pulled = [];
+      render();
+    };
     var form = $("profile");
     function edited(e) {
       var id = e && e.target && e.target.id;
