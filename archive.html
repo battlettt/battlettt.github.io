@@ -2945,9 +2945,9 @@ html{scroll-padding-top:4.5rem}
           <h3>Twin</h3>
           <p class="meta">A simulated person's digital twin on a real 3D map, and the chest puck that would feed it</p>
           <p class="gist">Imagines a copy of a person walking a real 3D map of their neighbourhood, then shows how far into the future that copy can be trusted.</p>
-          <p class="hw-status">Shown with a simulated person on real public map data. Puck firmware never compiled, phone app never run on a phone.</p>
+          <p class="hw-status">Shown with a simulated person on real public map data. Puck firmware compiles but has never run on a board, phone app never run on a phone.</p>
           <figure class="tw-cover">
-            <img src="featured/twin.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Twin sandbox set to October 2027: a low-poly aerial view of grey and cream campus-style buildings on green ground with two yellow construction cranes, a time bar along the bottom, a small map at the lower left and a column of panel buttons (Body, Health, People, Phone, Plan, Future, You, Settings) at the right.">
+            <img src="featured/twin.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Twin sandbox set to October 2027: an aerial view of grey and cream campus-style buildings on green ground with two yellow construction cranes, a time bar along the bottom, a small map at the lower left and a column of panel buttons (Body, Health, People, Phone, Plan, Future, You, Settings) at the right.">
             <figcaption>A simulated person's twin wound forward to October 2027, over buildings from public OpenStreetMap data, with cranes where public records list new construction.</figcaption>
           </figure>
           <p class="hw-3d" hidden><button type="button" data-hw3d="twin-puck" aria-label="View the Twin puck in 3D">View the puck in 3D</button><span></span></p>
@@ -2974,7 +2974,7 @@ html{scroll-padding-top:4.5rem}
           </p>
           <div class="tradeoff">
             <p class="tradeoff__h">Trade-offs and limits</p>
-            <p>On simulated data the two-week forecast beats "last value persists" on 20 of 29 measures and does not beat it on the other 9, including walking speed, cadence and screen time. Over years the bands are mostly population spread, the population priors are approximate and unchecked, and the health scores are hand-weighted, not calibrated. The puck firmware is written but has never been compiled or flashed, the iPhone and Watch app has never been built in Xcode, the cough, snore and fall detectors have only passed on simulated data, and nobody has worn it yet. The sandbox is stylised low-poly, not photoreal.</p>
+            <p>On simulated data the two-week forecast beats "last value persists" on 20 of 29 measures and does not beat it on the other 9, including walking speed, cadence and screen time. Over years the bands are mostly population spread, the population priors are approximate and unchecked, and the health scores are hand-weighted, not calibrated. The puck firmware compiles but has never been flashed or run on a board, the iPhone and Watch app has never been built in Xcode, the cough, snore and fall detectors have only passed on simulated data, and nobody has worn it yet. The sandbox uses real aerial imagery, building footprints and PBR materials, so from the air it reads close to a photo, but at street level it looks like a good game, not a photograph, and the avatar is still a stand-in.</p>
           </div>
           <ul class="ai-stats">
             <li><b>16</b><span>kinds of sample the server accepts, from gait and heart to mood check-ins and phone metadata</span></li>
