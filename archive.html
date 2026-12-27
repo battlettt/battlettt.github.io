@@ -550,6 +550,27 @@ h1{margin:0 0 1.75rem;font-family:var(--serif);font-weight:500;font-size:clamp(3
 #applied-ai .ai-card .go a{color:var(--pen);text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:.35em;text-underline-offset:-.12em;text-decoration-skip-ink:none}
 #applied-ai .ai-card .go a:hover{color:var(--fg)}
 @media (max-width:40rem){#applied-ai .ai-stats{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}}
+/* Twin: cover, 3D button and parts list sit inside the Applied AI paper style */
+#applied-ai .ai-card .hw-status{margin:-.25rem 0 1rem;max-width:62ch;font-family:"Ubuntu Mono",var(--mono);font-size:.875rem;color:var(--dim)}
+#applied-ai .tw-cover{margin:0 0 1.25rem;max-width:34rem}
+#applied-ai .tw-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #e1d9c6;box-shadow:3px 3px 0 #efe7d3}
+#applied-ai .tw-cover figcaption{margin-top:.5rem;max-width:62ch;font-family:var(--serif);font-style:italic;font-size:.9375rem;line-height:1.45;color:var(--dim)}
+#applied-ai .hw-3d{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1rem}
+#applied-ai .hw-3d[hidden]{display:none}
+#applied-ai .hw-3d button{min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:3px;background:var(--pen);color:#fff;font:600 .9375rem var(--sans);cursor:pointer;transition:background .2s ease}
+#applied-ai .hw-3d button:hover{background:var(--fg)}
+#applied-ai .hw-3d button[aria-busy=true]{opacity:.7}
+#applied-ai .hw-3d span{color:var(--dim);font-size:.875rem;flex:1 1 12rem}
+#applied-ai .hw-3d span:empty{display:none}
+#applied-ai .tradeoff{border-left-color:var(--pen);background:rgba(194,24,122,.05)}
+#applied-ai .tradeoff__h{color:var(--pen)}
+#applied-ai .tradeoff p:last-child{color:#2c2a36}
+#applied-ai .hw-bom-h{margin:1.25rem 0 .45rem;font:600 .875rem var(--sans);color:var(--fg)}
+#applied-ai .hw-bom{margin:0 0 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));column-gap:1.5rem}
+#applied-ai .hw-bom div{display:grid;grid-template-columns:3.25rem minmax(0,1fr);gap:.65rem;padding:.5rem 0;border-bottom:1px dotted #cfc6b0}
+#applied-ai .hw-bom dt{align-self:start;border:1px solid var(--pen);border-radius:2px;text-align:center;font:400 .75rem/1.6 "Ubuntu Mono",var(--mono);color:var(--pen)}
+#applied-ai .hw-bom dd{margin:0;font-size:.875rem;line-height:1.45;color:var(--dim)}
+#applied-ai .hw-bom dd b{display:block;font-weight:600;color:var(--fg)}
 
 /* ════════════════════════════════════════════════════════════════════
    06  MUSIC  ·  vinyl on a lit stage, tracklist rhythm
@@ -2031,7 +2052,7 @@ html{scroll-padding-top:4.5rem}
             <li><span>Security</span><b>5</b></li>
             <li><span>Data</span><b>5</b></li>
             <li><span>Hardware</span><b>4</b></li>
-            <li><span>Applied AI</span><b>4</b></li>
+            <li><span>Applied AI</span><b>5</b></li>
             <li><span>Print Lab</span><b>3</b></li>
             <li><span>Product</span><b>3</b></li>
             <li><span>Money Tools</span><b>2</b></li>
@@ -2074,7 +2095,7 @@ html{scroll-padding-top:4.5rem}
       <a href="#security" style="--sw:var(--c-sec)"><i></i>Security <small>5</small></a>
       <a href="#ai" style="--sw:var(--c-ai)"><i></i>AI/ML <small>6</small></a>
       <a href="#data" style="--sw:var(--c-data)"><i></i>Data <small>5</small></a>
-      <a href="#applied-ai" style="--sw:var(--c-aai)"><i></i>Applied AI <small>4</small></a>
+      <a href="#applied-ai" style="--sw:var(--c-aai)"><i></i>Applied AI <small>5</small></a>
       <a href="#music" style="--sw:var(--c-mus)"><i></i>Music <small>1</small></a>
       <a href="#entrepreneurship" style="--sw:var(--c-ent)"><i></i>Entrepreneurship <small>1</small></a>
       <a href="#money" style="--sw:var(--c-mon)"><i></i>Money Tools <small>2</small></a>
@@ -2770,7 +2791,7 @@ html{scroll-padding-top:4.5rem}
       <div class="ai-open rv">
         <p class="fig">Fig. 2 <b>&bull;</b> retrieval, not recall</p>
         <h2 id="aai-h">An answer you can <span>check.</span></h2>
-        <p class="thesis">A chatbot will answer from memory and sound sure either way. This one answers only from your notes, cites the exact chunks it used, and says plainly when your notes do not cover the question. Three more applied AI tools now sit alongside it: a scam detector built for seniors, a codebase atlas, and a marketplace trust toolkit.</p>
+        <p class="thesis">A chatbot will answer from memory and sound sure either way. This one answers only from your notes, cites the exact chunks it used, and says plainly when your notes do not cover the question. Four more applied AI tools now sit alongside it: a scam detector built for seniors, a codebase atlas, a marketplace trust toolkit, and a digital twin of a simulated person that labels every guess about the future by how it is known.</p>
         <svg class="aai-fig" viewBox="0 0 320 280" role="img" aria-labelledby="aai-fig-t aai-fig-d" xmlns="http://www.w3.org/2000/svg">
           <title id="aai-fig-t">An answer page with its claims checked against source notes</title>
           <desc id="aai-fig-d">Illustration only, not data. A ruled notebook page holds an answer drawn as grey lines of text. Three highlighted claims end in citation brackets numbered 1 to 3. Each cited line has a check mark in the margin and a dashed thread to a matching numbered source-note card on the right.</desc>
@@ -2919,6 +2940,62 @@ html{scroll-padding-top:4.5rem}
             <li><a href="https://github.com/battlettt/marketplace-trust">Source</a></li>
           </ul>
         </article>
+        <article class="ai-card anim-rv" data-cat="ai" id="twin">
+          <span class="idx">25 / python applied ai &middot; wearable</span>
+          <h3>Twin</h3>
+          <p class="meta">A simulated person's digital twin on a real 3D map, and the chest puck that would feed it</p>
+          <p class="gist">Imagines a copy of a person walking a real 3D map of their neighbourhood, then shows how far into the future that copy can be trusted.</p>
+          <p class="hw-status">Shown with a simulated person on real public map data. Puck firmware never compiled, phone app never run on a phone.</p>
+          <figure class="tw-cover">
+            <img src="featured/twin.webp" width="960" height="540" loading="lazy" decoding="async" alt="The Twin sandbox set to October 2027: a low-poly aerial view of grey and cream campus-style buildings on green ground with two yellow construction cranes, a time bar along the bottom, a small map at the lower left and a column of panel buttons (Body, Health, People, Phone, Plan, Future, You, Settings) at the right.">
+            <figcaption>A simulated person's twin wound forward to October 2027, over buildings from public OpenStreetMap data, with cranes where public records list new construction.</figcaption>
+          </figure>
+          <p class="hw-3d" hidden><button type="button" data-hw3d="twin-puck" aria-label="View the Twin puck in 3D">View the puck in 3D</button><span></span></p>
+          <details class="more"><summary>More<span class="sr"> about Twin</span></summary><div class="more__in">
+          <p class="flow-h">How it works</p>
+          <ol class="flow"><li>Wear the puck, carry the phone</li><li>Sound becomes numbers on the device</li><li>Everything lands on one home server</li><li>A learner builds the routine and habits</li><li>A 3D map runs a copy, forward in time</li></ol>
+          <p class="desc">
+            Twin is a design for a personal digital twin. A chest-clip puck and a phone would log how one
+            person moves, breathes, sleeps, speaks and spends time, and where they go. A home server learns
+            the routine, and a Three.js sandbox built from real public map data runs a copy of that person
+            through it. A time control pushes the year forward: the twin ages, health indicators drift along
+            population trends, and the world changes using real public plans, from OpenStreetMap construction
+            tags and city building permits to Ontario highway programs and rocket launches. Anything past
+            today is labelled by how it is known, never presented as a plan when it is a guess.
+          </p>
+          <p class="desc">
+            Everything you see here comes from a <em>simulated</em> person produced by the project's own
+            simulator (150 days with drifts, a cold, exam stress, family calls and phone use) placed on real
+            public map data around Waterloo. Several privacy rules are enforced in code: the puck turns each
+            32 ms of sound into numbers and discards the audio, phone data is metadata only, other people
+            appear only through your own time with them, map requests carry only rounded boxes, and health
+            output is a risk trend with ranges, never a diagnosis, and only after you switch it on. The
+            source is not published, because the project is built around personal data.
+          </p>
+          <div class="tradeoff">
+            <p class="tradeoff__h">Trade-offs and limits</p>
+            <p>On simulated data the two-week forecast beats "last value persists" on 20 of 29 measures and does not beat it on the other 9, including walking speed, cadence and screen time. Over years the bands are mostly population spread, the population priors are approximate and unchecked, and the health scores are hand-weighted, not calibrated. The puck firmware is written but has never been compiled or flashed, the iPhone and Watch app has never been built in Xcode, the cough, snore and fall detectors have only passed on simulated data, and nobody has worn it yet. The sandbox is stylised low-poly, not photoreal.</p>
+          </div>
+          <ul class="ai-stats">
+            <li><b>16</b><span>kinds of sample the server accepts, from gait and heart to mood check-ins and phone metadata</span></li>
+            <li><b>150 days</b><span>of a simulated person used to test the learner, forecast and map</span></li>
+            <li><b>20 of 29</b><span>measures where the 2-week forecast beats "no change", on simulated data</span></li>
+            <li><b>15,287</b><span>buildings, plus 11,482 roads and 18,561 trees, drawn from public OpenStreetMap data</span></li>
+          </ul>
+          <p class="hw-bom-h">How the puck's hardware would be used</p>
+          <dl class="hw-bom">
+            <div><dt>U1</dt><dd><b>ESP32-S3 board</b>Reduces motion and sound to numbers, queues them, and uploads over home Wi-Fi only</dd></div>
+            <div><dt>U2</dt><dd><b>LSM6DSOX motion sensor</b>Steps, stride, restless sleep, resting breathing and fall candidates</dd></div>
+            <div><dt>MK1</dt><dd><b>PDM microphone</b>Pitch, loudness and pace; the sound itself is never stored</dd></div>
+            <div><dt>U3</dt><dd><b>MAX-M10S GPS</b>Places and routes, switched on in short bursts to save power</dd></div>
+            <div><dt>U4&ndash;U6</dt><dd><b>BME280, LTR390, MAX30102</b>Air pressure and humidity, light and UV, and an optional pulse-oxygen trend</dd></div>
+            <div><dt>BT1</dt><dd><b>LiPo battery and USB-C charger</b>About 20 hours estimated from datasheets, never measured</dd></div>
+            <div><dt>M1&ndash;M3</dt><dd><b>Printed case and chest clip</b>Meant to be printed at the university's Rapid Prototyping Centre; not waterproof</dd></div>
+            <div><dt>S1</dt><dd><b>Polar H10 chest strap</b>The main heart signal, over Bluetooth; separate from the puck and not in the 3D model</dd></div>
+          </dl>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Three.js</li><li>ESP32-S3</li><li>Swift</li><li>Local LLM (Ollama)</li><li>OpenStreetMap</li></ul>
+          </div></details>
+        </article>
       </div>
     </div>
   </section>
@@ -3008,7 +3085,7 @@ html{scroll-padding-top:4.5rem}
         </div>
 
         <article class="ai-card anim-rv" data-cat="music">
-          <span class="idx">25 / python music</span>
+          <span class="idx">26 / python music</span>
           <h3><a href="https://github.com/battlettt/playlist-analyzer">Playlist Analyzer</a></h3>
           <p class="meta">Playlist analysis &amp; harmonic mixing &middot; Rekordbox, local tags, Spotify &amp; Chrome MV3</p>
           <p class="gist">Shows which songs in a playlist blend or clash, and writes back a better order across Rekordbox, local folders, Spotify, and browser tabs.</p>
@@ -3086,7 +3163,7 @@ html{scroll-padding-top:4.5rem}
         </div>
 
         <article class="ai-card anim-rv" data-cat="entrepreneurship">
-          <span class="idx">26 / python entrepreneurship</span>
+          <span class="idx">27 / python entrepreneurship</span>
           <h3><a href="https://github.com/battlettt/startup-cost-calculator">Startup Cost Calculator</a></h3>
           <p class="meta">Startup cost estimation &middot; CLI, live-formula .xlsx &amp; browser</p>
           <p class="gist">Turns costs and three guesses into live-formula Excel/Sheets workbooks and the numbers that decide if a small business survives.</p>
@@ -3163,7 +3240,7 @@ html{scroll-padding-top:4.5rem}
         </div>
 
         <article class="ai-card anim-rv" data-cat="money">
-          <span class="idx">27 / python money tools</span>
+          <span class="idx">28 / python money tools</span>
           <h3><a href="https://github.com/battlettt/coop-offer-comparator">Co-op Offer Comparator</a></h3>
           <p class="meta">Co-op offer comparison &middot; WaterlooWorks Chrome extension, CLI &amp; shareable web</p>
           <p class="gist">Ranks job offers by what you actually keep after tax, rent and moving, right on WaterlooWorks postings.</p>
@@ -3194,7 +3271,7 @@ html{scroll-padding-top:4.5rem}
         </article>
 
         <article class="ai-card anim-rv" data-cat="money">
-          <span class="idx">28 / node &amp; chrome mv3</span>
+          <span class="idx">29 / node &amp; chrome mv3</span>
           <h3><a href="https://github.com/battlettt/coopsignal">CoopSignal</a></h3>
           <p class="meta">Verified co-op comp &amp; hiring-cycle intelligence &middot; Node SQLite + WaterlooWorks MV3 &middot; shipped v1</p>
           <p class="gist">Privacy-preserving @uwaterloo.ca-verified co-op pay, J-1 cross-border take-home math, and live hiring-cycle signals right inside WaterlooWorks.</p>
@@ -3235,7 +3312,7 @@ html{scroll-padding-top:4.5rem}
         <p class="thesis">One CLI that catches a breaking change before it becomes a release-note apology.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">29 / typescript devtools</span>
+          <span class="idx">30 / typescript devtools</span>
           <h3><a href="https://github.com/battlettt/semver-guard">Semver Guard</a></h3>
           <p class="meta">Breaking-change detection &middot; shipped v6</p>
           <p class="gist">Stops a code release that would break the people using it.</p>
@@ -3269,7 +3346,7 @@ html{scroll-padding-top:4.5rem}
         <p class="thesis">A small pipeline that turns public schedule and realtime feeds into an auditable reliability report.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">30 / python data pipeline</span>
+          <span class="idx">31 / python data pipeline</span>
           <h3><a href="https://github.com/battlettt/transit-pulse">Transit Pulse</a></h3>
           <p class="meta">GTFS reliability analytics &middot; shipped v3</p>
           <p class="gist">Measures what bus riders really experienced, not what the timetable promised.</p>
@@ -3297,7 +3374,7 @@ html{scroll-padding-top:4.5rem}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">31 / python automation</span>
+          <span class="idx">32 / python automation</span>
           <h3><a href="https://github.com/battlettt/pagepilot">PagePilot</a></h3>
           <p class="meta">Browser automation agent &middot; MCP server, Chrome Side Panel &amp; CLI</p>
           <p class="gist">A plan-first browser helper for humans (Chrome Side Panel) and coding agents (MCP) that asks before anything risky.</p>
@@ -3324,7 +3401,7 @@ html{scroll-padding-top:4.5rem}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">32 / python git history</span>
+          <span class="idx">33 / python git history</span>
           <h3><a href="https://github.com/battlettt/gitwhy">GitWhy</a></h3>
           <p class="meta">Code history reader &middot; VS Code extension, MCP server &amp; CLI</p>
           <p class="gist">Answers why a line of code exists right inside VS Code, Cursor, coding agents (MCP), or the terminal.</p>
@@ -3357,7 +3434,7 @@ html{scroll-padding-top:4.5rem}
         <p class="thesis">A fraud detector built to be killed, and the platform that keeps proving it survives.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">33 / go streaming</span>
+          <span class="idx">34 / go streaming</span>
           <h3><a href="https://github.com/battlettt/cardsharp">cardsharp</a></h3>
           <p class="meta">Real-time card fraud detection on Kafka &middot; exactly-once</p>
           <p class="gist">Spots credit card fraud as it happens and explains each decision.</p>
@@ -3387,7 +3464,7 @@ html{scroll-padding-top:4.5rem}
           </ul>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">34 / kubernetes platform</span>
+          <span class="idx">35 / kubernetes platform</span>
           <h3><a href="https://github.com/battlettt/nightshift">nightshift</a></h3>
           <p class="meta">GitOps platform for cardsharp &middot; SLOs, autoscaling, chaos</p>
           <p class="gist">Runs cardsharp like a real service that heals, scales and alerts on its own.</p>
@@ -3424,7 +3501,7 @@ html{scroll-padding-top:4.5rem}
         <p class="thesis">A shared whiteboard where a dropped connection costs nobody their work.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">35 / typescript realtime</span>
+          <span class="idx">36 / typescript realtime</span>
           <h3><a href="https://github.com/battlettt/scrawl">scrawl</a></h3>
           <p class="meta">Live multiplayer whiteboard &middot; hand-written CRDT &middot; live on Render</p>
           <p class="gist">A shared whiteboard that keeps working when your Wi-Fi drops.</p>
@@ -3462,7 +3539,7 @@ html{scroll-padding-top:4.5rem}
         <p class="thesis">Four field and radio-sensing builds designed for flood walls, city rooftops, fire-prone hillsides, and window-sill GPS jamming monitoring, plus nine planned hardware footprints in 3D.</p>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">36 / python flood sensing</span>
+          <span class="idx">37 / python flood sensing</span>
           <h3><a href="https://github.com/battlettt/sandbag-sense">Sandbag Sense</a></h3>
           <p class="meta">Seepage and creep alarms for temporary flood walls &middot; real 2019 Ottawa River levels, simulated wall</p>
           <p class="gist">Sensors that warn when a flood wall starts to leak or lean.</p>
@@ -3501,7 +3578,7 @@ html{scroll-padding-top:4.5rem}
           </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">37 / python acoustic sensing</span>
+          <span class="idx">38 / python acoustic sensing</span>
           <h3><a href="https://github.com/battlettt/city-watch">City Watch</a></h3>
           <p class="meta">Passive drone detection on rooftops &middot; simulated fly-bys, node build and ESP32 firmware written</p>
           <p class="gist">Rooftop sensors that detect drones from their broadcast, Wi-Fi and sound.</p>
@@ -3540,7 +3617,7 @@ html{scroll-padding-top:4.5rem}
           </div></details>
         </article>
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">38 / python early warning</span>
+          <span class="idx">39 / python early warning</span>
           <h3><a href="https://github.com/battlettt/lentus-eye">Lentus Eye</a></h3>
           <p class="meta">Solar fire and flash-flood post &middot; real air and stream data, simulated fires, firmware compiles</p>
           <p class="gist">A solar post that watches a hillside for fire, smoke and flash floods.</p>
@@ -3581,7 +3658,7 @@ html{scroll-padding-top:4.5rem}
         </article>
 
         <article class="ai-card anim-rv" data-cat="engineering">
-          <span class="idx">39 / python window observatory</span>
+          <span class="idx">40 / python window observatory</span>
           <h3><a href="https://github.com/battlettt/skytruth-live">SkyTruth Live</a></h3>
           <p class="meta">24/7 window-sill GNSS jamming observatory &middot; local 1090 MHz ADS-B, public feeds &amp; NOTAMs</p>
           <p class="gist">Turns a $45 window-mounted 1090 MHz radio and public ADS-B feeds into an always-on GPS jamming map cross-checked against FAA and NAV CANADA NOTAMs.</p>
@@ -3650,7 +3727,7 @@ html{scroll-padding-top:4.5rem}
 
       <div class="bento bento--three">
         <article class="bx b-2 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">40</span><span class="badge live">Live</span></div>
+          <div class="bx__top"><span class="bx__idx">41</span><span class="badge live">Live</span></div>
           <h3><a href="https://memory-time.vercel.app">Memory Time</a></h3>
           <p class="meta">React Native, Expo, Supabase</p>
           <p class="gist">Helps families practise memories with a loved one, at a gentle pace.</p>
@@ -3678,7 +3755,7 @@ html{scroll-padding-top:4.5rem}
         </article>
 
         <article class="bx b-3 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">41</span><span class="badge">In delivery</span></div>
+          <div class="bx__top"><span class="bx__idx">42</span><span class="badge">In delivery</span></div>
           <h3><a href="https://github.com/battlettt/departure-handover">Departure Handover</a></h3>
           <p class="meta">Python knowledge extraction</p>
           <p class="gist">Turns what a leaving employee knows into a ready handover pack.</p>
@@ -3704,7 +3781,7 @@ html{scroll-padding-top:4.5rem}
         </article>
 
         <article class="bx b-4 rv" data-cat="product">
-          <div class="bx__top"><span class="bx__idx">42</span><span class="badge">Prototype</span></div>
+          <div class="bx__top"><span class="bx__idx">43</span><span class="badge">Prototype</span></div>
           <h3><a href="https://battlettt.github.io/proximity-bar-hunter/">Proximity Bar Hunter</a></h3>
           <p class="meta">Expo mobile geofencing, Telegram/SMS bot &amp; PostGIS</p>
           <p class="gist">Shows what a drink costs before you walk into the bar, with background pocket geofencing and 3-second price reporting.</p>
@@ -3799,7 +3876,7 @@ html{scroll-padding-top:4.5rem}
       </div>
 
       <article class="ai-card anim-rv" data-cat="focus">
-          <span class="idx">43 / python focus</span>
+          <span class="idx">44 / python focus</span>
           <h3><a href="https://github.com/battlettt/focus-session-tracker">Focus Session Tracker</a></h3>
           <p class="meta">macOS Swift Menu Bar, Raycast, tmux, VS Code &amp; CLI</p>
           <p class="gist">Tracks focus time right from your macOS menu bar, editor, or terminal without streaks, grades or guilt.</p>
